@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>تنيم ڤيو: جولة داخل الشقة</title>
+<meta name="description" content="ادخل شقة 08 في تنيم ڤيو من الواجهة حتى غرفة النوم، ثم تجوّل فيها بزاوية 360 درجة.">
+<meta property="og:title" content="تنيم ڤيو: جولة داخل الشقة">
+<meta property="og:image" content="img/living.webp">
+<meta name="theme-color" content="#1b1410">
+<link rel="icon" href="../img/icon.png">
+<link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="stylesheet" href="view.css">
+</head>
+<body>
+<a class="skip" href="#tour" data-en="Skip to the 360° tour">انتقل إلى جولة 360</a>
+<header id="top">
+  <a href="../index.html" class="logo"><img src="../img/logo.svg" alt="تنيم" width="116" height="46"></a>
+  <nav>
+    <a href="#film" data-go="orbit" data-en="The plan">المخطط</a>
+    <a href="#tour" data-en="360° tour">جولة 360</a>
+    <a href="#rooms" data-en="Gallery">الصور</a>
+  </nav>
+  <button id="lang" lang="en">English</button>
+  <a class="btn" data-wa href="#" data-en="Book a viewing">احجز زيارة</a>
+</header>
+
+<main>
+<section id="film" aria-label="جولة سينمائية" data-en-label="Cinematic walkthrough">
+  <div class="stage" id="stage">
+    <div class="facade" id="facade">
+      <div class="shot" id="shot">
+        <img src="img/facade.webp" alt="واجهة تنيم ڤيو وقت الغروب" data-en-alt="Taneem View at dusk" width="1448" height="1086" fetchpriority="high">
+        <svg viewBox="0 0 1448 1086" aria-hidden="true">
+          <defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe3b4"/><stop offset="1" stop-color="#f0ae5e"/></linearGradient></defs>
+          <path id="lit" d="M997 550L1033 548L1059 562L1060 726L1033 721L998 723Z" fill="url(#g)"/>
+          <path id="mul" d="M1033 548V721M997 550L1033 548L1059 562L1060 726L1033 721L998 723Z" fill="none" stroke="#1d1713" stroke-width="3"/>
+        </svg>
+      </div>
+      <i class="dusk"></i>
+    </div>
+    <canvas id="cv"></canvas>
+    <i class="veil" id="veil"></i>
+
+    <div class="hero" id="hero">
+      <h1 data-en="Taneem View">تنيم ڤيو</h1>
+      <p data-en="Scroll, and the camera takes you from the façade into apartment 08.">انزل بالصفحة، والكاميرا تأخذك من الواجهة إلى داخل شقة 08.</p>
+      <a class="btn" href="#tour" data-en="Start the 360° tour">ابدأ جولة 360</a>
+    </div>
+    <div class="tag" id="tag"><b data-en="Apartment 08">شقة 08</b><span data-en="First floor, corner">الدور الأول، ركنية</span></div>
+
+    <aside class="spec" id="spec">
+      <h2 data-en="Apartment 08">شقة 08</h2>
+      <dl>
+        <div><dd>80 <small data-en="m²">م²</small></dd><dt data-en="Approx. gross area">مساحة إجمالية تقريبية</dt></div>
+        <div><dd>1</dd><dt data-en="Bedroom">غرفة نوم</dt></div>
+        <div><dd>1</dd><dt data-en="Majlis">مجلس</dt></div>
+        <div><dd>3</dd><dt data-en="Bathrooms">دورات مياه</dt></div>
+      </dl>
+      <ul id="roomlist"></ul>
+    </aside>
+    <div id="labels" aria-hidden="true"></div>
+    <div class="cap" id="cap" aria-live="polite"><h2></h2><b dir="ltr"></b><p></p></div>
+    <div class="steps" id="steps" role="group" aria-label="محطات الجولة" data-en-label="Tour stops"></div>
+    <div class="load" id="load"><i></i></div>
+  </div>
+</section>
+
+<section id="tour">
+  <div class="head">
+    <h2 data-en="Now look around yourself">الآن تجوّل بنفسك</h2>
+    <p data-en="Drag to look in any direction, and tap a circle on the floor to walk to the next room.">اسحب لتنظر في أي اتجاه، واضغط على الدائرة على الأرض لتنتقل إلى الغرفة التالية.</p>
+  </div>
+  <div class="pano" id="pano" tabindex="0" role="application" aria-label="جولة 360 داخل الشقة" data-en-label="360° apartment tour">
+    <canvas id="gl"></canvas>
+    <div id="hots"></div>
+    <div class="where" id="where"></div>
+    <div class="map" id="map"></div>
+    <button id="full" aria-label="ملء الشاشة" data-en-label="Full screen"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"/></svg></button>
+    <p class="wait" id="wait" data-en="Opening the room…">جارٍ فتح الغرفة…</p>
+  </div>
+  <div class="tabs" id="tabs" role="group" aria-label="الغرف" data-en-label="Rooms"></div>
+</section>
+
+<section id="rooms">
+  <h2 data-en="Room by room">غرفة غرفة</h2>
+  <div class="grid" id="grid"></div>
+  <p class="fine" data-en="Interior images are computer renders built from the apartment plan. Furniture, décor and the window view are illustrative, and areas are approximate.">الصور الداخلية رندر مبني على مخطط الشقة. الأثاث والديكور والإطلالة للتوضيح، والمساحات تقريبية.</p>
+</section>
+
+<section class="end">
+  <img src="img/facade.webp" alt="" loading="lazy" width="1448" height="1086">
+  <div>
+    <h2 data-en="Like the apartment?">أعجبتك الشقة؟</h2>
+    <p data-en="Message our team for prices and available units, or to arrange a visit.">تواصل مع فريقنا لمعرفة الأسعار والوحدات المتاحة، أو لترتيب زيارة.</p>
+    <div class="acts"><a class="btn" data-wa href="#" data-en="Book a viewing on WhatsApp">احجز زيارة عبر واتساب</a><a class="btn line" href="../index.html#projects" data-en="Our other projects">مشاريعنا الأخرى</a></div>
+  </div>
+</section>
+</main>
+<script src="view.js"></script>
+</body>
+</html>

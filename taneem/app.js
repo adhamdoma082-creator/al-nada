@@ -8,7 +8,7 @@ const PROJECTS = [
     text: ['فيلا بثلاثة أدوار بواجهة من الحجر الطبيعي ومصعد خاص، منفّذة وجاهزة.', 'A three-storey villa with a natural-stone façade and a private elevator. Built and ready.'],
     facts: [['348', ['م² مساحة الأرض', 'm² land area']], ['10', ['غرف نوم', 'bedrooms']]], more: true },
   { id: 'view', type: 'flat', name: ['تنيم ڤيو', 'Taneem View'], where: ['الرياض', 'Riyadh'],
-    text: ['شقق سكنية للبيع. تواصل معنا لمعرفة المساحات والوحدات المتاحة.', 'Apartments for sale. Contact us for sizes and available units.'], facts: [] },
+    text: ['شقق سكنية للبيع. ادخل شقة 08 من الواجهة وتجوّل في غرفها بزاوية 360 درجة.', 'Apartments for sale. Enter apartment 08 from the façade and look around its rooms in 360°.'], facts: [], tour: 'view/' },
   { id: 'residence', type: 'flat', name: ['تنيم ريزدنس', 'Taneem Residence'], where: ['حي العارض، الرياض', 'Al Arid, Riyadh'],
     text: ['مشروع سكني بتصميم مختلف عن التقليدي ومواقف إضافية، قرب طريق ريحانة وينفذ إلى طريقي أبي بكر الصديق والملك عبدالعزيز.', 'A residential project with an unconventional design and extra parking, near Rehana Road with direct access to Abu Bakr Al-Siddiq and King Abdulaziz roads.'],
     facts: [['920', ['م² مساحة الأرض', 'm² land area']], ['18', ['وحدة سكنية', 'units']]] },
@@ -99,7 +99,7 @@ function info() {
     (p.facts.length ? `<dl>${p.facts.map(([n, l]) => `<div><dt>${t(l)}</dt><dd>${n}</dd></div>`).join('')}</dl>` : '') +
     (p.units ? `<div><p>${t(['اختر الوحدة التي تهمك', 'Pick the unit you are interested in'])}</p><div class="units">${Array.from({ length: p.units }, (_, i) => `<button type="button" data-unit="${i + 1}" aria-label="${t(['وحدة', 'Unit'])} ${i + 1}" aria-pressed="${S.unit === i + 1}">${i + 1}</button>`).join('')}</div></div>` : '') +
     `<div class="acts"><button type="button" class="btn" data-pick="${p.id}">${S.unit && p.units ? t([`سجّل اهتمامك بالوحدة ${S.unit}`, `Register interest in unit ${S.unit}`]) : t(['سجّل اهتمامك', 'Register interest'])}</button>` +
-    (p.more ? `<a class="btn line" href="#nada">${t(['شاهد المخططات', 'See the floor plans'])}</a>` : '') + '</div>';
+    (p.tour ? `<a class="btn line" href="${p.tour}index.html">${t(['ادخل الشقة', 'Step inside'])}</a>` : '') + (p.more ? `<a class="btn line" href="#nada">${t(['شاهد المخططات', 'See the floor plans'])}</a>` : '') + '</div>';
   if (had) $(`[data-unit="${had}"]`)?.focus({ preventScroll: true });
 }
 const turn = d => { const a = Math.min(2, Math.max(0, S.angle + d)); if (a !== S.angle) { S.angle = a; angle(); } };
