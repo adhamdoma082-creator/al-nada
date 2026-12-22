@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>تنيم للتطوير والاستثمار العقاري</title>
+<meta name="description" content="استكشف مشاريع تنيم السكنية في الرياض: شاهد كل مشروع من ثلاث زوايا، وتجوّل في مخططات نُزل الندى، وسجّل اهتمامك.">
+<meta property="og:title" content="تنيم للتطوير والاستثمار العقاري">
+<meta property="og:description" content="التميز يبدأ من التخطيط وينتهي بالجودة">
+<meta property="og:image" content="img/og.jpg">
+<meta name="theme-color" content="#413229">
+<link rel="icon" href="img/icon.png">
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#projects" data-en="Skip to projects">انتقل إلى المشاريع</a>
+<header class="top">
+  <a href="#home" class="logo"><img src="img/logo.svg" alt="تنيم" width="116" height="46"></a>
+  <nav id="nav">
+    <a href="#projects" data-en="Projects">مشاريعنا</a>
+    <a href="#nada" data-en="Al-Nada Inn">نُزل الندى</a>
+    <a href="#about" data-en="About">من نحن</a>
+    <a href="#contact" data-en="Contact">تواصل معنا</a>
+  </nav>
+  <button id="lang" lang="en">English</button>
+  <button id="menu" aria-expanded="false" aria-controls="nav" aria-label="القائمة" data-en-label="Menu"><i></i><i></i></button>
+</header>
+
+<main>
+<section class="hero" id="home">
+  <div class="say">
+    <h1><span data-en="Excellence begins with planning">التميز يبدأ من التخطيط</span> <span data-en="and ends with quality">وينتهي بالجودة</span></h1>
+    <p data-en="Taneem develops homes in Riyadh. Drag the line across the villa to see the drawing become the finished building.">تنيم تطوّر مشاريع سكنية في الرياض. اسحب الخط على الفيلا وشاهد المخطط يتحول إلى مبنى قائم.</p>
+    <div class="acts">
+      <a class="btn" href="#projects" data-en="Explore the projects">استكشف المشاريع</a>
+      <a class="btn line" href="#contact" data-en="Register interest">سجّل اهتمامك</a>
+    </div>
+  </div>
+  <div class="cmp" id="cmp">
+    <img src="img/dusk.webp" alt="فيلا نُزل الندى بعد التنفيذ" data-en-alt="Al-Nada Inn villa, completed" width="1920" height="1280" fetchpriority="high">
+    <img class="draw" src="img/blueprint.webp" alt="" width="1920" height="1280">
+    <span class="bar" aria-hidden="true"><b><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></b></span>
+    <input id="wipe" type="range" min="0" max="100" value="50" step="0.5" dir="ltr" aria-label="المقارنة بين المخطط والمبنى" data-en-label="Compare drawing and building">
+  </div>
+</section>
+
+<section class="band projects" id="projects">
+  <div class="head">
+    <h2 data-en="Our projects">مشاريعنا</h2>
+    <div class="seg" id="filter" role="group" aria-label="نوع المشروع" data-en-label="Project type"></div>
+  </div>
+  <div class="explore">
+    <div class="stage" id="stage" tabindex="0" role="group">
+      <div id="views"></div>
+      <div class="seg dark" id="angles" dir="ltr"></div>
+    </div>
+    <article class="info" id="info" aria-live="polite"></article>
+  </div>
+  <div class="thumbs" id="thumbs"></div>
+</section>
+
+<section class="nada" id="nada">
+  <div class="sky" id="sky">
+    <img data-t="day" src="img/day.webp" alt="نُزل الندى نهارًا" data-en-alt="Al-Nada Inn by day" loading="lazy">
+    <img data-t="dusk" src="img/dusk.webp" alt="نُزل الندى عند الغروب" data-en-alt="Al-Nada Inn at dusk" loading="lazy">
+    <img data-t="night" src="img/night.webp" alt="نُزل الندى ليلًا" data-en-alt="Al-Nada Inn at night" loading="lazy">
+    <div class="over">
+      <div>
+        <h2 data-en="Al-Nada Inn">نُزل الندى</h2>
+        <p data-en="A three-storey villa in Al Nada, Riyadh. Built and ready.">فيلا بثلاثة أدوار في حي الندى بالرياض، منفّذة وجاهزة.</p>
+      </div>
+      <div class="seg dark" id="times" role="group" aria-label="وقت اليوم" data-en-label="Time of day"></div>
+    </div>
+  </div>
+  <dl class="facts">
+    <div><dd>348 <small data-en="m²">م²</small></dd><dt data-en="Land area">مساحة الأرض</dt></div>
+    <div><dd>10</dd><dt data-en="Bedrooms">غرف نوم</dt></div>
+    <div><dd>12</dd><dt data-en="Bathrooms">دورة مياه</dt></div>
+    <div><dd>3</dd><dt data-en="Parking spaces">مواقف سيارات</dt></div>
+    <div><dd>1</dd><dt data-en="Private elevator">مصعد خاص</dt></div>
+  </dl>
+  <div class="band plans">
+    <div class="planbox">
+      <div class="plan" id="plan"><img id="planimg" alt="" loading="lazy"><div id="spots"></div></div>
+      <div class="seg dark" id="mode" role="group" aria-label="طريقة العرض" data-en-label="View mode"></div>
+    </div>
+    <div class="rooms">
+      <h3 data-en="Walk through the floors">تجوّل بين الأدوار</h3>
+      <p data-en="Choose a floor, then tap a room on the plan or in the list.">اختر الدور، ثم اضغط على أي غرفة في المخطط أو القائمة.</p>
+      <div class="seg dark" id="floors" role="group" aria-label="الأدوار" data-en-label="Floors"></div>
+      <p class="sum" id="sum"></p>
+      <ul id="list"></ul>
+      <p class="fine" data-en="Dimensions are in metres; floor areas are approximate, per plan.">الأبعاد بالمتر، ومساحات الأدوار تقريبية وفق المخطط.</p>
+      <div class="acts">
+        <button class="btn" data-pick="nada" data-en="Book a viewing">احجز زيارة</button>
+        <a class="btn line" href="../index.html" data-en="Open the full presentation">افتح العرض الكامل</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band about" id="about">
+  <div class="lead">
+    <h2 data-en="About Taneem">من نحن</h2>
+    <p data-en="We are a real estate development and investment company delivering innovative residential and investment solutions to modern urban standards. We choose strategic locations and apply current technologies in design and construction, from planning and study through to handover.">نحن شركة تطوير واستثمار عقاري، نقدّم حلولًا سكنية واستثمارية مبتكرة وفق أعلى المعايير العمرانية الحديثة. نختار مواقع استراتيجية لمشاريعنا ونطبّق أحدث التقنيات في التصميم والتنفيذ، من التخطيط والدراسة حتى التسليم.</p>
+    <ul class="vals">
+      <li data-en="Quality and excellence">الجودة والإتقان</li>
+      <li data-en="Commitment to timelines">الالتزام بالمواعيد</li>
+      <li data-en="Transparency in dealing">الشفافية في التعامل</li>
+      <li data-en="Sustainability in impact">الاستدامة في الأثر</li>
+    </ul>
+  </div>
+  <div class="acc">
+    <h3 data-en="What we do">مجالات عملنا</h3>
+    <details name="s" open><summary data-en="Real estate development">التطوير العقاري المبتكر</summary><p data-en="We design and build residential, hospitality and mixed-use projects that meet changing market needs and international design standards.">نصمم وننفذ مشاريع سكنية وفندقية ومتعددة الاستخدامات، تلبي احتياجات السوق المتغيرة وتواكب المعايير العالمية في البناء والتصميم.</p></details>
+    <details name="s"><summary data-en="Asset management and operations">إدارة وتشغيل الأصول</summary><p data-en="We raise the investment value of commercial, residential and hotel units through integrated operations.">نعظّم القيمة الاستثمارية للوحدات التجارية والسكنية والفندقية عبر حلول تشغيلية متكاملة.</p></details>
+    <details name="s"><summary data-en="Strategic real estate investment">الاستثمار العقاري الاستراتيجي</summary><p data-en="We acquire and develop distinctive housing and hospitality assets to diversify our portfolio and grow sustainably.">نستحوذ على أصول نوعية في قطاعي الإسكان والضيافة ونطوّرها، لتنويع محفظتنا وتحقيق نمو مستدام.</p></details>
+    <details name="s"><summary data-en="Alliances and partnerships">التحالفات والشراكات</summary><p data-en="We work with the public and private sectors to strengthen our projects and add value for the community.">نتعاون مع القطاعين العام والخاص لتعزيز تنافسية مشاريعنا وتقديم قيمة مضافة للمجتمع.</p></details>
+  </div>
+</section>
+
+<section class="partners">
+  <h2 data-en="Partners of success">شركاء النجاح</h2>
+  <div id="logos"></div>
+</section>
+
+<section class="band contact" id="contact">
+  <div>
+    <h2 data-en="How can we help?">كيف نخدمك؟</h2>
+    <p data-en="Fill in the form and WhatsApp opens with your request ready to send to our team.">عبّئ النموذج ويفتح لك واتساب بطلبك جاهزًا للإرسال إلى فريقنا.</p>
+    <ul class="ways">
+      <li><a href="tel:+966535961383" dir="ltr">+966 53 596 1383</a></li>
+      <li><a href="mailto:Infotaneem@gmail.com" dir="ltr">Infotaneem@gmail.com</a></li>
+      <li data-en="Riyadh, Saudi Arabia">الرياض، المملكة العربية السعودية</li>
+    </ul>
+  </div>
+  <form id="form" novalidate>
+    <div class="seg" id="kinds" role="group" aria-label="نوع الطلب" data-en-label="Request type"></div>
+    <div class="fields" id="fields"></div>
+    <button class="btn" data-en="Continue in WhatsApp">أكمل عبر واتساب</button>
+    <p id="msg" role="status"></p>
+  </form>
+</section>
+</main>
+
+<footer>
+  <img src="img/logo.svg" alt="تنيم" width="116" height="46" loading="lazy">
+  <p data-en="Taneem Real Estate Development and Investment">شركة تنيم للتطوير والاستثمار العقاري</p>
+  <a href="#home" data-en="Back to top">العودة للأعلى</a>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>
