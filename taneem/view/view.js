@@ -17,8 +17,8 @@ const ROOMS = {
 };
 
 /* ===== الفيلم: كل لقطة = [اسم، عدد الفريمات، طول التمرير] ===== */
-const SHOTS = [["orbit", 44, 2.6], ["dive", 26, 1.3], ["living", 46, 3], ["majlis", 14, 1.1], ["bed", 22, 1.6], ["bath", 10, 1.1]];
-const INTRO = 1.7; let at = 0, sc = INTRO;
+const SHOTS = [["orbit", 44, 2.6], ["dive", 26, 1.3], ["living", 46, 3], ["majlis", 14, 1.7], ["bed", 22, 2.2], ["bath", 10, 1.7]];
+const INTRO = 3; let at = 0, sc = INTRO;
 for (const s of SHOTS) { s.f0 = at; s.s0 = sc; at += s[1]; sc += s[2]; }
 const N = at, LEN = sc, film = $("#film"), stage = $("#stage"), cv = $("#cv"), cx = cv.getContext("2d", { alpha: false });
 film.style.height = (LEN + 1) * 100 + "vh";
@@ -35,16 +35,42 @@ function next() {
 for (let i = 0; i < 6; i++) next();
 const near = (i, a, b) => { for (let d = 0; d < N; d++) { if (i - d >= a && imgs[i - d]) return imgs[i - d]; if (i + d <= b && imgs[i + d]) return imgs[i + d]; } };
 
-/* مكان الشباك الركني في صورة الواجهة */
+/* ===== الواجهة واختيار الدور ===== الإحداثيات بمقاس صورة الواجهة: a = مكان البطاقة بالعربي، e = بالإنجليزي */
 const FW = 1448, FH = 1086, WX = 1030, WY = 640;
+const FLOORS = [
+  { f: 3, n: ["الدور الثالث", "Third floor"], d: ["اسأل فريقنا عن الشقق المتاحة هنا.", "Ask our team which apartments are available on this floor."], a: [190, 400], e: [1130, 300] },
+  { f: 2, n: ["الدور الثاني", "Second floor"], d: ["اسأل فريقنا عن الشقق المتاحة هنا.", "Ask our team which apartments are available on this floor."], a: [190, 560], e: [1130, 480] },
+  { f: 1, n: ["الدور الأول", "First floor"], d: ["شقة 08 الركنية: غرفة نوم ومجلس، حوالي 80 م².", "Corner apartment 08: one bedroom and a majlis, about 80 m²."], a: [190, 690], e: [1130, 670], tour: true }
+];
+let floor = 1, auto = !still, view = [0, 0, 1];
+function pick(f) {
+  floor = f; const F = FLOORS.find(x => x.f === f), c = $("#fcard").children, a = c[2];
+  document.querySelectorAll("#hit path").forEach(e => e.classList.toggle("on", +e.dataset.f === f));
+  [...$("#floors").children].forEach(e => e.setAttribute("aria-pressed", +e.dataset.f === f));
+  c[0].textContent = t(F.n); c[1].textContent = t(F.d); a.textContent = t(F.tour ? ["ادخل الشقة", "Enter the apartment"] : ["اسأل عبر واتساب", "Ask on WhatsApp"]);
+  if (F.tour) { a.href = "#film"; a.removeAttribute("target"); }
+  else { a.href = `https://wa.me/${PHONE}?text=${encodeURIComponent(t([`السلام عليكم، أرغب في معرفة الشقق المتاحة في ${F.n[0]} في تنيم ڤيو.`, `Hello, which apartments are available on the ${F.n[1].toLowerCase()} of Taneem View?`]))}`; a.target = "_blank"; a.rel = "noopener"; }
+  card();
+}
+function card() {
+  const F = FLOORS.find(x => x.f === floor), el = $("#fcard"), g = S.en ? F.e : F.a, [x, y, s] = view;
+  const px = vw < 821 ? (vw - el.offsetWidth) / 2 : clamp(x + g[0] * s, 16, vw - el.offsetWidth - 16), py = vw < 821 ? 80 : clamp(y + g[1] * s - el.offsetHeight / 2, 80, vh - el.offsetHeight - 80);
+  el.style.transform = `translate(${px}px,${py}px)`;
+}
+/* نسخة مموّهة من الواجهة: تصغير ثم تكبير، بدون فلتر ثقيل */
+{ const m = new Image(); m.onload = () => { const c = $("#soft").getContext("2d"); c.imageSmoothingQuality = "high"; c.drawImage(m, 0, 0, 181, 136); }; m.src = "img/night.webp"; }
 function facade(p) {
-  const port = vw < vh, base = Math.max(vw / FW, vh / FH) * 1.02, z = Math.pow(port ? 5.2 : 6.5, ease(p)), s = base * z;
-  const tx = port ? .60 : (S.en ? .74 : .36), ex = port ? .3 : .5, k = ease(p * 1.3);
-  let x = mix(vw * tx, vw * ex, k) - WX * s, y = mix(vh * .52, vh * .5, k) - WY * s;
-  x = clamp(x, vw - FW * s, 0); y = clamp(y, vh - FH * s, 0);
+  const port = vw < vh, base = Math.max(vw / FW, vh / FH) * 1.02, z = mix(1, port ? 1.8 : 1.85, ease(p / .62)) * mix(1, 1.12, ease((p - .6) / .4)), s = base * z;
+  const tx = port ? .60 : (S.en ? .74 : .36), k = ease(p * 1.8), iso = ease((p - .4) / .22);
+  let x = mix(vw * tx, vw * .5, k) - mix(WX, port ? WX : 960, k) * s, y = mix(vh * .52, vh * .5, k) - WY * s;
+  x = clamp(x, vw - FW * s, 0); y = clamp(y, vh - FH * s, 0); view = [x, y, s];
   const el = $("#shot"); el.style.width = FW * base + "px"; el.style.height = FH * base + "px"; el.style.transform = `translate(${x}px,${y}px) scale(${z})`;
-  $("#lit").style.opacity = mix(.35, .95, ease(p * 2));
-  const tag = $("#tag"); tag.style.transform = `translate(${Math.min(x + 1066 * s + 34, vw - tag.offsetWidth - 12)}px,${y + WY * s - 32}px)`; tag.style.opacity = ease((p - .06) * 9) * (1 - ease((p - .62) * 7)); 
+  /* الدور الأول ينفصل عن المبنى */
+  $("#soft").style.opacity = iso; $("#slab").style.opacity = ease((p - .3) / .12) * (1 - ease((p - .8) / .14)); $("#slab").style.transform = `scale(${1 + .07 * iso})`; $("#slab").style.filter = `brightness(${1 + .22 * iso})`;
+  $("#lit").style.opacity = ease((p - .34) / .2);
+  const hero = 1 - ease(p * 7); $("#hit").style.opacity = hero; $("#hit").style.pointerEvents = hero > .5 ? "auto" : "none"; if (p > .03 && floor !== 1) pick(1);
+  show($("#fcard"), hero); if (hero > 0) card();
+  const tag = $("#tag"); tag.style.transform = `translate(${Math.min(x + 1078 * s + 34, vw - tag.offsetWidth - 12)}px,${y + WY * s - 32}px)`; show(tag, ease((p - .46) * 9) * (1 - ease((p - .76) * 9)));
 }
 /* مستطيل رسم الفريم: المجسم يُزاح ليترك مكان للمواصفات، والغرف تملأ الشاشة */
 function rect(open) {
@@ -60,20 +86,25 @@ $("#labels").innerHTML = LN.map(() => "<span></span>").join("");
 const spans = [...$("#labels").children];
 function show(el, o) { el.style.opacity = o; el.style.visibility = o > .02 ? "visible" : "hidden"; }
 function draw(m, r, a) { if (!m) return; cx.globalAlpha = a; const e = r[3] > vh ? 0 : 0; cx.drawImage(m, r[0], r[1], r[2], r[3] + e); cx.globalAlpha = 1; }
-let capKey = "";
+let capKey = ""; const SLIDE = .42;
 function render(q) {
-  const pi = q / INTRO, inFilm = ease((pi - .74) / .26);
+  const pi = q / INTRO, inFilm = ease((pi - .8) / .2);
   $("#facade").style.visibility = inFilm < 1 ? "visible" : "hidden"; if (inFilm < 1) facade(clamp(pi / .98));
-  show($("#hero"), 1 - ease(pi * 4)); cv.style.opacity = inFilm;
+  show($("#hero"), 1 - ease(pi * 6)); cv.style.opacity = inFilm;
   let s = SHOTS[0]; for (const c of SHOTS) if (q >= c.s0) s = c;
   const p = clamp((q - s.s0) / s[2]), n = s[0], a = s.f0, b = a + s[1] - 1;
   const open = n === "orbit" ? 0 : n === "dive" ? ease(p * 1.5) : 1, r = rect(open);
   if (inFilm > 0) {
     cx.fillStyle = "#1b1410"; cx.fillRect(0, 0, vw, vh);
     const grow = mix(.55, 1, inFilm), g = inFilm < 1 ? [r[0] + r[2] * (1 - grow) / 2, r[1] + r[3] * (1 - grow) / 2, r[2] * grow, r[3] * grow] : r;
-    const f = a + Math.round(p * (b - a)), cut = ["majlis", "bed", "bath"].includes(n) ? ease(p / .16) : 1;
-    if (cut < 1) draw(near(a - 1, 0, a - 1), r, 1);
-    draw(near(f, a, b), g, cut);
+    /* الغرفة الجديدة تصعد فوق السابقة */
+    const slide = ["majlis", "bed", "bath"].includes(n) ? SLIDE : 0, cut = slide ? clamp(p / slide) : 1, f = a + Math.round(clamp((p - slide) / (1 - slide)) * (b - a));
+    if (cut < 1) {
+      const y0 = Math.max(r[1], 0), h = Math.min(r[1] + r[3], vh) - y0, up = h * (1 - cut);
+      cx.save(); cx.beginPath(); cx.rect(0, y0, vw, h); cx.clip();
+      draw(near(a - 1, 0, a - 1), [r[0], r[1] - h * .22 * cut, r[2], r[3]], 1); cx.fillStyle = `rgba(20,14,11,${.65 * cut})`; cx.fillRect(0, y0, vw, h);
+      cx.beginPath(); cx.rect(0, y0 + up, vw, h); cx.clip(); draw(near(f, a, b), [r[0], r[1] + up, r[2], r[3]], 1); cx.restore();
+    } else draw(near(f, a, b), g, 1);
     if (vw < vh && n !== "orbit") for (const [y0, y1] of [[r[1], r[1] + 60], [r[1] + r[3], r[1] + r[3] - 90]]) { const gr = cx.createLinearGradient(0, y0, 0, y1); gr.addColorStop(0, "#1b1410"); gr.addColorStop(1, "rgba(27,20,16,0)"); cx.fillStyle = gr; cx.fillRect(0, Math.min(y0, y1), vw, Math.abs(y1 - y0) + 1); }
   }
   /* المواصفات وأسماء الغرف */
@@ -88,14 +119,14 @@ function render(q) {
   /* شرح الغرفة */
   let key = "", o = 0;
   if (n === "living") { key = p < .72 ? "living" : "kitchen"; o = key === "living" ? ease((p - .03) * 9) * (1 - ease((p - .6) * 9)) : ease((p - .78) * 9) * (1 - ease((p - .97) * 30)); }
-  else if (ROOMS[n]) { key = n; o = ease((p - .22) * 6) * (n === "bath" ? 1 : 1 - ease((p - .95) * 20)); }
+  else if (ROOMS[n]) { key = n; o = ease((p - SLIDE) * 7) * (n === "bath" ? 1 : 1 - ease((p - .95) * 20)); }
   if (key && key !== capKey) { capKey = key; const c = $("#cap").children, R = ROOMS[key]; c[0].textContent = t(R[0]); c[1].textContent = R[1] + t([" م", " m"]); c[2].textContent = t(R[2]); }
   show($("#cap"), o); $("#veil").style.opacity = Math.max(o, so * (vw < 820)) * (vw < vh ? 0 : 1);
   const stop = q < INTRO * .7 ? 0 : n === "orbit" || n === "dive" && p < .6 ? 1 : n === "dive" || n === "living" && p < .72 ? 2 : { living: 3, majlis: 4, bed: 5, bath: 6 }[n];
   [...$("#steps").children].forEach((e, i) => e.setAttribute("aria-current", i === stop));
 }
 const by = n => SHOTS.find(s => s[0] === n);
-const STOPS = [[["الواجهة", "Façade"], 0], [["المخطط", "Plan"], by("orbit").s0 + .7], [["الصالة", "Living"], by("living").s0 + .6], [ROOMS.kitchen[0], by("living").s0 + 2.8], [ROOMS.majlis[0], by("majlis").s0 + .8], [["النوم", "Bedroom"], by("bed").s0 + 1.2], [["الحمام", "Bath"], by("bath").s0 + .9]];
+const STOPS = [[["الواجهة", "Façade"], 0], [["المخطط", "Plan"], by("orbit").s0 + .7], [["الصالة", "Living"], by("living").s0 + .6], [ROOMS.kitchen[0], by("living").s0 + 2.8], [ROOMS.majlis[0], by("majlis").s0 + 1.2], [["النوم", "Bedroom"], by("bed").s0 + 1.6], [["الحمام", "Bath"], by("bath").s0 + 1.6]];
 const jump = q => scrollTo({ top: film.offsetTop + q * innerHeight, behavior: still ? "auto" : "smooth" });
 function size() {
   vw = stage.clientWidth; vh = stage.clientHeight; const d = Math.min(devicePixelRatio || 1, 2); cv.width = vw * d; cv.height = vh * d; cx.setTransform(d, 0, 0, d, 0, 0); cx.imageSmoothingQuality = "high"; dirty = true;
@@ -191,8 +222,15 @@ function language(en) {
   $("#steps").innerHTML = STOPS.map(s => `<button>${t(s[0])}</button>`).join(""); spans.forEach((e, i) => e.textContent = t(LN[i]));
   $("#roomlist").innerHTML = ["living", "kitchen", "majlis", "bed", "bath", "bath2", "powder"].map(k => `<li><span>${t(ROOMS[k][0])}</span><b>${ROOMS[k][1]}${t([" م", " m"])}</b></li>`).join("");
   $("#grid").innerHTML = SHOW.map(s => `<button><img src="img/${s[0]}.webp" alt="" loading="lazy" width="1920" height="1080"><span>${t(s[1])}</span></button>`).join("");
-  if (P.id) { ui(); hots(); } capKey = ""; dirty = true;
+  if (P.id) { ui(); hots(); }
+  $("#floors").innerHTML = FLOORS.map(F => `<button data-f="${F.f}">${t(F.n)}</button>`).join(""); pick(floor); capKey = ""; dirty = true;
 }
+/* اختيار الدور: يتنقل وحده حتى أول لمسة من الزائر */
+const hand = e => { const b = e.target.closest("[data-f]"); if (b) { auto = false; pick(+b.dataset.f); } };
+$("#hit").addEventListener("pointerover", hand); $("#hit").addEventListener("click", hand); $("#floors").addEventListener("click", hand);
+for (const n of ["pointerenter", "focusin"]) $("#fcard").addEventListener(n, () => { auto = false; });
+$("#fcard a").addEventListener("click", e => { if (floor === 1) { e.preventDefault(); jump(STOPS[1][1]); } });
+setInterval(() => { if (auto && scrollY < 20 && !document.hidden) pick(floor % 3 + 1); }, 2600);
 $("#steps").addEventListener("click", e => { const i = [...$("#steps").children].indexOf(e.target.closest("button")); if (i >= 0) jump(STOPS[i][1]); });
 document.querySelector("[data-go]").addEventListener("click", e => { e.preventDefault(); jump(STOPS[1][1]); });
 $("#lang").addEventListener("click", () => { language(!S.en); try { localStorage.setItem("taneem-lang", S.en ? "en" : "ar"); } catch { /* التخزين معطل */ } });

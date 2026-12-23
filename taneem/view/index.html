@@ -30,11 +30,21 @@
   <div class="stage" id="stage">
     <div class="facade" id="facade">
       <div class="shot" id="shot">
-        <img src="img/facade.webp" alt="واجهة تنيم ڤيو وقت الغروب" data-en-alt="Taneem View at dusk" width="1448" height="1086" fetchpriority="high">
-        <svg viewBox="0 0 1448 1086" aria-hidden="true">
-          <defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe3b4"/><stop offset="1" stop-color="#f0ae5e"/></linearGradient></defs>
-          <path id="lit" d="M997 550L1033 548L1059 562L1060 726L1033 721L998 723Z" fill="url(#g)"/>
-          <path id="mul" d="M1033 548V721M997 550L1033 548L1059 562L1060 726L1033 721L998 723Z" fill="none" stroke="#1d1713" stroke-width="3"/>
+        <img src="img/night.webp" alt="واجهة تنيم ڤيو ليلًا" data-en-alt="Taneem View at night" width="1448" height="1086" fetchpriority="high">
+        <canvas id="soft" width="181" height="136" aria-hidden="true"></canvas>
+        <div id="slab" style="clip-path:polygon(11.12% 59.85%,20.51% 57.92%,40.40% 53.50%,50.21% 51.38%,68.51% 47.88%,73.07% 48.25%,79.07% 53.41%,92.13% 62.80%,92.40% 76.06%,73.55% 70.35%,69.06% 69.71%,51.45% 70.72%,15.19% 73.48%,11.05% 73.85%)"><img src="img/night.webp" alt="" width="1448" height="1086">
+          <svg viewBox="0 0 1448 1086" aria-hidden="true">
+            <defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe3b4"/><stop offset="1" stop-color="#e79a4a"/></linearGradient></defs>
+            <clipPath id="win"><path d="M997 550L1033 548L1059 562L1060 726L1033 721L998 723Z"/></clipPath>
+            <g id="lit" clip-path="url(#win)"><image href="img/majlis.webp" x="786" y="546" width="323" height="182"/><path d="M997 550L1033 548L1059 562L1060 726L1033 721L998 723Z" fill="url(#g)" opacity=".22"/></g>
+            <path d="M1033 548V721M997 550L1033 548L1059 562L1060 726L1033 721L998 723Z" fill="none" stroke="#1d1713" stroke-width="3"/>
+            <path class="edge" d="M161 652L297 631L585 583L727 560L992 522L1058 526L1145 582L1334 684M160 800L220 796L745 766L1000 755L1065 762L1338 824"/>
+          </svg>
+        </div>
+        <svg id="hit" viewBox="0 0 1448 1086" aria-hidden="true">
+          <path data-f="3" d="M163 430L341 372L341 264L690 104L676 152L955 28L1015 66L1325 458L1330 535L1145 375L1055 302L990 288L727 346L585 387L297 467L163 500Z"/>
+          <path data-f="2" d="M163 500L297 467L585 387L727 346L990 288L1055 302L1145 375L1330 535L1334 682L1145 580L1058 524L992 520L727 558L585 581L297 629L161 650Z"/>
+          <path data-f="1" d="M161 650L297 629L585 581L727 558L992 520L1058 524L1145 580L1334 682L1338 826L1065 764L1000 757L745 768L220 798L160 802Z"/>
         </svg>
       </div>
       <i class="dusk"></i>
@@ -44,10 +54,11 @@
 
     <div class="hero" id="hero">
       <h1 data-en="Taneem View">تنيم ڤيو</h1>
-      <p data-en="Scroll, and the camera takes you from the façade into apartment 08.">انزل بالصفحة، والكاميرا تأخذك من الواجهة إلى داخل شقة 08.</p>
-      <a class="btn" href="#tour" data-en="Start the 360° tour">ابدأ جولة 360</a>
+      <p data-en="Choose a floor, or scroll to enter apartment 08.">اختر الدور، أو انزل بالصفحة لتدخل شقة 08.</p>
+      <div class="floors" id="floors" role="group" aria-label="اختر الدور" data-en-label="Choose a floor"></div>
     </div>
     <div class="tag" id="tag"><b data-en="Apartment 08">شقة 08</b><span data-en="First floor, corner">الدور الأول، ركنية</span></div>
+    <div class="fcard" id="fcard"><b></b><span></span><a class="btn" href="#film"></a></div>
 
     <aside class="spec" id="spec">
       <h2 data-en="Apartment 08">شقة 08</h2>
