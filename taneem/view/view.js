@@ -17,7 +17,9 @@ const ROOMS = {
 };
 
 /* ===== الفيلم: كل لقطة = [اسم، عدد الفريمات، طول التمرير] ===== */
-const SHOTS = [["orbit", 44, 2.6], ["dive", 26, 1.3], ["living", 46, 3], ["majlis", 14, 1.7], ["bed", 22, 2.2], ["bath", 10, 1.7]];
+/* بعد المجسم يمشي الزائر داخل الشقة (walk.js). بدون WebGL2 تعمل اللقطات الجاهزة */
+const WALK = Walk.ok;
+const SHOTS = WALK ? [["orbit", 44, 2.6], ["dive", 26, 1.3], ["walk", 0, Walk.LEN]] : [["orbit", 44, 2.6], ["dive", 26, 1.3], ["living", 46, 3], ["majlis", 14, 1.7], ["bed", 22, 2.2], ["bath", 10, 1.7]];
 const INTRO = 3; let at = 0, sc = INTRO;
 for (const s of SHOTS) { s.f0 = at; s.s0 = sc; at += s[1]; sc += s[2]; }
 const N = at, LEN = sc, film = $("#film"), stage = $("#stage"), cv = $("#cv"), cx = cv.getContext("2d", { alpha: false });
@@ -33,6 +35,7 @@ function next() {
   m.onload = () => (m.decode ? m.decode() : Promise.resolve()).then(() => fin(true), () => fin(true)); m.onerror = () => fin(false);
 }
 for (let i = 0; i < 6; i++) next();
+if (WALK) { Walk.change = () => { dirty = true; }; Walk.load(); }
 const near = (i, a, b) => { for (let d = 0; d < N; d++) { if (i - d >= a && imgs[i - d]) return imgs[i - d]; if (i + d <= b && imgs[i + d]) return imgs[i + d]; } };
 
 /* ===== الواجهة واختيار الدور ===== الإحداثيات بمقاس صورة الواجهة: a = مكان البطاقة بالعربي، e = بالإنجليزي */
@@ -87,14 +90,25 @@ const spans = [...$("#labels").children];
 function show(el, o) { el.style.opacity = o; el.style.visibility = o > .02 ? "visible" : "hidden"; }
 function draw(m, r, a) { if (!m) return; cx.globalAlpha = a; const e = r[3] > vh ? 0 : 0; cx.drawImage(m, r[0], r[1], r[2], r[3] + e); cx.globalAlpha = 1; }
 let capKey = ""; const SLIDE = .42;
+/* شرح كل غرفة: [بداية، نهاية] على مسار المشي */
+const TALK = [["living", 1.5, 4], ["kitchen", 4.9, 6.2], ["majlis", 8.5, 10], ["bed", 13.5, 15], ["bath", 16.5, 99]];
+const eye = { yaw: 0, pit: 0, down: null };
+function walk(q, s0) {
+  const v = q - s0, o = ease((v + .3) / .3) * (Walk.ready > 1); show($("#walk"), o); const bl = Walk.ready > 1 && o < 1 && v > -.3 ? `blur(${(48 * o * (1 - o)).toFixed(1)}px)` : ""; $("#walk").style.filter = cv.style.filter = bl; $("#walk").style.pointerEvents = o > .9 ? "auto" : "none";
+  show($("#here"), v > .2 ? ease((v - .2) * 4) : 0); show($("#look"), ease((v - 1.6) * 5) * (1 - ease((v - 3) * 4)) * !eye.used); if (o <= 0) return;
+  const c = Walk.at(v); c[4] += eye.yaw; c[5] = clamp(c[5] + eye.pit, -60, 60); if (vw < vh) c[5] -= 4;
+  if (Walk.draw(c, vw, vh, Math.min(devicePixelRatio || 1, small ? 1.5 : 1.6))) dirty = true;
+  const g = $("#herecone"); if (g) g.setAttribute("transform", `translate(${c[1]} ${c[2]}) rotate(${c[4]})`);
+}
 function render(q) {
   const pi = q / INTRO, inFilm = ease((pi - .8) / .2);
   $("#facade").style.visibility = inFilm < 1 ? "visible" : "hidden"; if (inFilm < 1) facade(clamp(pi / .98));
   show($("#hero"), 1 - ease(pi * 6)); cv.style.opacity = inFilm;
   let s = SHOTS[0]; for (const c of SHOTS) if (q >= c.s0) s = c;
-  const p = clamp((q - s.s0) / s[2]), n = s[0], a = s.f0, b = a + s[1] - 1;
+  const p = clamp((q - s.s0) / s[2]), n = s[0], onWalk = n === "walk", a = onWalk ? N - 1 : s.f0, b = onWalk ? a : a + s[1] - 1;
+  if (WALK) walk(q, SHOTS[2].s0);
   const open = n === "orbit" ? 0 : n === "dive" ? ease(p * 1.5) : 1, r = rect(open);
-  if (inFilm > 0) {
+  if (inFilm > 0 && !(onWalk && Walk.ready > 1)) {
     cx.fillStyle = "#1b1410"; cx.fillRect(0, 0, vw, vh);
     const grow = mix(.55, 1, inFilm), g = inFilm < 1 ? [r[0] + r[2] * (1 - grow) / 2, r[1] + r[3] * (1 - grow) / 2, r[2] * grow, r[3] * grow] : r;
     /* الغرفة الجديدة تصعد فوق السابقة */
@@ -119,20 +133,24 @@ function render(q) {
   /* شرح الغرفة */
   let key = "", o = 0;
   if (n === "living") { key = p < .72 ? "living" : "kitchen"; o = key === "living" ? ease((p - .03) * 9) * (1 - ease((p - .6) * 9)) : ease((p - .78) * 9) * (1 - ease((p - .97) * 30)); }
+  else if (onWalk) { const v = q - s.s0, k = TALK.find(e => v > e[1] && v < e[2]); if (k) { key = k[0]; o = ease((v - k[1]) * 4) * (1 - ease((v - k[2] + .3) / .3)); } }
   else if (ROOMS[n]) { key = n; o = ease((p - SLIDE) * 7) * (n === "bath" ? 1 : 1 - ease((p - .95) * 20)); }
   if (key && key !== capKey) { capKey = key; const c = $("#cap").children, R = ROOMS[key]; c[0].textContent = t(R[0]); c[1].textContent = R[1] + t([" م", " m"]); c[2].textContent = t(R[2]); }
-  show($("#cap"), o); $("#veil").style.opacity = Math.max(o, so * (vw < 820)) * (vw < vh ? 0 : 1);
-  const stop = q < INTRO * .7 ? 0 : n === "orbit" || n === "dive" && p < .6 ? 1 : n === "dive" || n === "living" && p < .72 ? 2 : { living: 3, majlis: 4, bed: 5, bath: 6 }[n];
+  show($("#cap"), o); $("#veil").style.opacity = Math.max(o, so * (vw < 820)) * (vw < vh && !onWalk ? 0 : 1);
+  const stop = onWalk ? [4.2, 7, 11.6, 15.6, 99].findIndex(e => q - s.s0 < e) + 2 : q < INTRO * .7 ? 0 : n === "orbit" || n === "dive" && p < .6 ? 1 : n === "dive" || n === "living" && p < .72 ? 2 : { living: 3, majlis: 4, bed: 5, bath: 6 }[n];
   [...$("#steps").children].forEach((e, i) => e.setAttribute("aria-current", i === stop));
 }
 const by = n => SHOTS.find(s => s[0] === n);
-const STOPS = [[["الواجهة", "Façade"], 0], [["المخطط", "Plan"], by("orbit").s0 + .7], [["الصالة", "Living"], by("living").s0 + .6], [ROOMS.kitchen[0], by("living").s0 + 2.8], [ROOMS.majlis[0], by("majlis").s0 + 1.2], [["النوم", "Bedroom"], by("bed").s0 + 1.6], [["الحمام", "Bath"], by("bath").s0 + 1.6]];
+const ST = WALK ? [2.5, 5.6, 9.4, 14.4, 17.6].map(v => by("walk").s0 + v) : [by("living").s0 + .6, by("living").s0 + 2.8, by("majlis").s0 + 1.2, by("bed").s0 + 1.6, by("bath").s0 + 1.6];
+const STOPS = [[["الواجهة", "Façade"], 0], [["المخطط", "Plan"], by("orbit").s0 + .7], [["الصالة", "Living"], ST[0]], [ROOMS.kitchen[0], ST[1]], [ROOMS.majlis[0], ST[2]], [["النوم", "Bedroom"], ST[3]], [["الحمام", "Bath"], ST[4]]];
 const jump = q => scrollTo({ top: film.offsetTop + q * innerHeight, behavior: still ? "auto" : "smooth" });
 function size() {
   vw = stage.clientWidth; vh = stage.clientHeight; const d = Math.min(devicePixelRatio || 1, 2); cv.width = vw * d; cv.height = vh * d; cx.setTransform(d, 0, 0, d, 0, 0); cx.imageSmoothingQuality = "high"; dirty = true;
 }
 function loop() {
   const q = clamp((scrollY - film.offsetTop) / innerHeight, 0, LEN), v = still || cur < 0 ? q : cur + (q - cur) * .14, w = Math.abs(q - v) < .0006 ? q : v;
+  /* النظر يعود تلقائيًا إلى اتجاه المشي عند متابعة التمرير */
+  if (!eye.down && w !== cur && (eye.yaw || eye.pit)) { eye.yaw *= .93; eye.pit *= .93; if (Math.abs(eye.yaw) + Math.abs(eye.pit) < .05) eye.yaw = eye.pit = 0; }
   if ((w !== cur || dirty) && scrollY < film.offsetHeight) { cur = w; dirty = false; render(cur); }
   $("#top").classList.toggle("on", scrollY > film.offsetHeight - 80); if (P.vis) pano(); requestAnimationFrame(loop);
 }
@@ -208,6 +226,12 @@ if (!box.requestFullscreen) $("#full").hidden = true, $("#full").style.display =
 new ResizeObserver(() => { P.dirty = true; }).observe(box);
 new IntersectionObserver(e => { P.vis = e[0].isIntersecting; if (P.vis && !P.id) enter("living"); }, { rootMargin: "300px" }).observe(box);
 if (!gl) $("#tour").hidden = true;
+
+/* السحب أثناء المشي للنظر حولك */
+{ const w = $("#walk"); w.addEventListener("pointerdown", e => { eye.down = [e.clientX, e.clientY, eye.yaw, eye.pit]; eye.used = true; w.classList.add("drag"); w.setPointerCapture(e.pointerId); });
+  w.addEventListener("pointermove", e => { if (!eye.down) return; const k = 62 / vh; eye.yaw = eye.down[2] - (e.clientX - eye.down[0]) * k; if (e.pointerType === "mouse") eye.pit = eye.down[3] + (e.clientY - eye.down[1]) * k; dirty = true; });
+  for (const n of ["pointerup", "pointercancel"]) w.addEventListener(n, () => { eye.down = null; eye.yaw = ((eye.yaw + 180) % 360 + 360) % 360 - 180; w.classList.remove("drag"); }); }
+$("#here").innerHTML = `<svg viewBox="-.1 -.1 8.4 11.3">${PLAN.map(r => `<rect x="${r[1]}" y="${r[2]}" width="${r[3]}" height="${r[4]}" fill="#6d584a"/>`).join("")}<g id="herecone"><path d="M0 0L-1.3-2.2A2.6 2.6 0 0 1 1.3-2.2Z" fill="#f7f3ec" opacity=".55"/><circle r=".34" fill="#d6c5a6"/></g></svg>`;
 
 /* ===== الصور ===== */
 const SHOW = [["living", ["الصالة", "Living room"]], ["living2", ["السفرة من الصالة", "Dining from the living room"]], ["majlis", ROOMS.majlis[0]], ["bedroom", ROOMS.bed[0]], ["kitchen", ROOMS.kitchen[0]]];

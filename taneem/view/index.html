@@ -50,6 +50,7 @@
       <i class="dusk"></i>
     </div>
     <canvas id="cv"></canvas>
+    <canvas id="walk" aria-hidden="true"></canvas>
     <i class="veil" id="veil"></i>
 
     <div class="hero" id="hero">
@@ -72,6 +73,8 @@
     </aside>
     <div id="labels" aria-hidden="true"></div>
     <div class="cap" id="cap" aria-live="polite"><h2></h2><b dir="ltr"></b><p></p></div>
+    <div class="map here" id="here" aria-hidden="true"></div>
+    <p class="look" id="look" data-en="Drag to look around">اسحب لتنظر حولك</p>
     <div class="steps" id="steps" role="group" aria-label="محطات الجولة" data-en-label="Tour stops"></div>
     <div class="load" id="load"><i></i></div>
   </div>
@@ -108,6 +111,7 @@
   </div>
 </section>
 </main>
+<script src="walk.js"></script>
 <script src="view.js"></script>
 </body>
 </html>
