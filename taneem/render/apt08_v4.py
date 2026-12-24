@@ -222,7 +222,7 @@ def sky(name,hdr,strength,az=None):
     m=t.nodes.new('ShaderNodeMapping');m.inputs['Rotation'].default_value=(0,0,math.radians(rot));c=t.nodes.new('ShaderNodeTexCoord');t.links.new(c.outputs['Generated'],m.inputs[0]);t.links.new(m.outputs[0],e.inputs[0]);t.links.new(e.outputs[0],bg.inputs[0]);bg.inputs[1].default_value=strength;return w
 s.world=sky('Day_sky','kloofendal_43d_clear_puresky',1.0,200);night_w=sky('Night_sky','rogland_clear_night',1.0)
 
-VS={'a':((4.95,7.35,1.35),(1.75,10.3),20),'b':((4.75,10.45,1.35),(1.75,6.2),21),'k':((4.45,5.25,1.40),(6.65,6.45),22),'n':((4.62,2.80,1.35),(7.2,1.35),18),'d':((6.05,2.95,1.35),(3.75,1.15),20),'m':((.45,2.98,1.35),(2.75,1.02),17),'c':((2.95,.55,1.35),(1.05,3.4),18),'e':((5.10,3.62,1.40),(6.55,4.50),14),'g':((5.50,7.40,1.35),(6.75,8.12),15),'s':((1.15,10.5,1.0),(2.95,8.75),32),'h':((5.35,2.75,1.0),(7.45,1.45),34)}
+VS={'a':((4.95,7.35,1.35),(1.75,10.3),20),'b':((4.75,9.55,1.35),(1.75,6.2),21),'k':((4.45,5.25,1.40),(6.65,6.45),22),'n':((4.62,2.80,1.35),(7.2,1.35),18),'d':((6.05,2.95,1.35),(3.75,1.15),20),'m':((.45,2.98,1.35),(2.75,1.02),17),'c':((2.95,.55,1.35),(1.05,3.4),18),'e':((5.10,3.62,1.40),(6.55,4.50),14),'g':((5.50,7.40,1.35),(6.75,8.12),15),'s':((1.78,10.35,1.0),(2.95,8.75),32),'h':((5.35,2.75,1.0),(7.45,1.45),34)}
 FOC={'a':3.0,'b':3.6,'k':2.2,'n':2.9,'d':2.6,'m':2.5,'c':2.8,'e':1.5,'g':1.3,'s':1.25,'h':2.2}
 for k,(p,q,ln) in VS.items():
     if VIEW in(k,'all'):
@@ -247,7 +247,7 @@ if 'blend' in arg:
             for sp in ar.spaces:
                 if sp.type=='VIEW_3D':sp.shading.type='MATERIAL';sp.clip_start=.05;sp.overlay.show_extras=False;sp.overlay.show_floor=False;sp.region_3d.view_location=(4,-5.5,0);sp.region_3d.view_distance=15;sp.region_3d.view_rotation=Euler((math.radians(35),0,0)).to_quaternion()
     print('SCREENS',len(bpy.data.screens))
-    s.name='Taneem_Day';night_w.use_fake_user=True;bpy.ops.outliner.orphans_purge(do_recursive=True);s2=s.copy();s2.name='Taneem_Night';s2.world=night_w;s2.view_settings.exposure=1.2;print('SCENES',[q.name for q in bpy.data.scenes]);bpy.ops.wm.save_as_mainfile(filepath=os.path.abspath(arg['blend']),compress=True)
+    s.name='Taneem_Day';night_w.use_fake_user=True;bpy.ops.outliner.orphans_purge(do_recursive=True);s2=s.copy();s2.name='Taneem_Night';s2.use_fake_user=True;s2.world=night_w;s2.view_settings.exposure=1.2;print('SCENES',[q.name for q in bpy.data.scenes]);bpy.ops.wm.save_as_mainfile(filepath=os.path.abspath(arg['blend']),compress=True)
 if 'nor' not in arg:bpy.ops.render.render(write_still=True)
 
 print('DONE',VIEW,round(_t.time()-_T0,1),'s')

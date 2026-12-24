@@ -114,7 +114,12 @@ def kitchen():
     # السفلي خشب غامق: ظهر حمام الضيوف (أدراج - فرن - أدراج) ثم الحوض والغسالة
     base(5.20,5.66,S_,'N');base(6.26,6.59,S_,'N');base(5.66,6.26,S_,'N',drawers=False,body=0);base(6.215,6.495,E_,'W',body=.58,top=.58)
     cab('oven_drawer',lambda lo,hi,m:lo[0]>.608 and hi[0]<1.2405 and hi[1]<-.262 and lo[2]<.12 and lo[1]>-.31 and hi[2]<.5,((.609,1.240),(-.305,.305),(.116,.461)),(5.66,6.26,.60,.115,.262),S_,'N',wood)
-    put('oven_black',5.96,S_-.02,.272,'N',size=(.592,.585,.592));put('washer_grey',5.908,E_-.01,.0,'W',size=(.60,.615,.855))
+    put('oven_black',5.96,S_-.02,.272,'N',size=(.592,.585,.592));W_=put('washer_grey',5.908,E_-.01,.0,'W',size=(.60,.615,.855))
+    # نفس ستانلس الموديل بس رمادي غامق
+    for m in {sl.material for o in W_ for sl in o.material_slots if sl.material and sl.material.name.startswith('Stainless')}:
+        for n in m.node_tree.nodes:
+            for i in n.inputs:
+                if n.type=='MIX' and i.type=='RGBA' and .3<i.default_value[0]<.4:i.default_value=(.075,.077,.08,1)
     # الرخام
     mu=(1.3,False);top_=lambda lo,hi,m:lo[2]>1.4495 and hi[2]<1.4705 and hi[0]-lo[0]>2;spl=lambda lo,hi,m:m==5 and hi[0]<.001;ZT=((.822,.85),(.87,.90));ex=((1.240,-1.239),(-.305,.305),ZT[0]);ed=(5.60,S_,.625,*ZT[1])
     cab('worktop',top_,((-1.240,1.240),(-.013,.305),(1.45,1.47)),(5.185,E_-.625,.625,.87,.90),S_,'N',marble,mu);cab('worktop',lambda lo,hi,m:m==2,ex,ed,E_,'W',marble,mu)
