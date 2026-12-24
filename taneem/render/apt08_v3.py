@@ -172,7 +172,7 @@ def velvet(name,col,m=None):
     v=t.nodes.new('ShaderNodeVectorMath');v.operation='SCALE';v.inputs[0].default_value=col;L(g.outputs[0],v.inputs['Scale']);L(v.outputs[0],q.inputs['Base Color'])
     h=t.nodes.new('ShaderNodeMapRange');h.inputs[1].default_value=.3;h.inputs[2].default_value=.7;h.inputs[3].default_value=.15;h.inputs[4].default_value=.75;L(a.outputs[0],h.inputs[0]);L(h.outputs[0],q.inputs['Sheen Weight'])
     q.inputs['Roughness'].default_value=.75;q.inputs['Sheen Roughness'].default_value=.33;q.inputs['Sheen Tint'].default_value=(1,.88,.72,1);return m
-fab=fabric('boucle_ivory',(.62,.56,.47),.30,tex='wool_boucle',bump=.004);sand=fabric('velvet_sand',(.44,.355,.26),.5,tex='velour_velvet',sheen=.6);olive=fabric('knit_olive',(.088,.088,.052),.35,tex='knitted_fleece',bump=.004);rust=fabric('velvet_rust',(.27,.105,.055),.5,tex='velour_velvet',sheen=.6);olivev=fabric('velvet_olive',(.088,.088,.052),.5,tex='velour_velvet',sheen=.6)
+fab=fabric('boucle_ivory',(.62,.56,.47),.30,tex='wool_boucle',bump=.004);sand=fabric('velvet_sand',(.40,.31,.22),.5,tex='velour_velvet',sheen=.35);olive=fabric('knit_olive',(.088,.088,.052),.35,tex='knitted_fleece',bump=.004);rust=fabric('velvet_rust',(.22,.07,.03),.5,tex='velour_velvet',sheen=.22);olivev=fabric('velvet_olive',(.065,.066,.036),.5,tex='velour_velvet',sheen=.22)
 sheet=fabric('cotton_white',(.74,.71,.66),.35,tex='waffle_pique_cotton',sheen=.3,var=.08,bump=.0015);poplin=fabric('poplin_white',(.76,.74,.70),.5,tex='stretch_poplin',sheen=.3,var=.07,bump=.0006);taupe=fabric('linen_taupe',(.30,.245,.19),.35,tex='rough_linen');char=fabric('linen_charcoal',(.06,.055,.05))
 drape=fabric('curtain_beige',(.66,.585,.475),.45,.965,.8);terry=pbr('terry','curly_teddy_natural',.16,tint=(.76,.72,.65,.7),rough=(.9,1),bump=.0015)
 led=lambda n,e,c=(1,.70,.42):emit(n,c,e)
@@ -385,7 +385,6 @@ def living():
         for o in load(BK('living_sofa_beige_velvet'),(2.72,-8.72,0),0,1,drop=lambda o:re.match('cushion.0(09|11|12)|throw.003',o.name)):
             m_={'cushion.013':olivev,'cushion.010':rust}.get(o.name[:11])
             if m_:o.data.materials.clear();o.data.materials.append(m_)
-        P3('decorative_book_set_01',2.40,9.62,.37,25,.8)
     for o in () if LIB else load(HERE+'sofa/GlamVelvetSofa.gltf',(2.75,-8.78,0),0,1.12):
         for sl in o.material_slots:
             if not re.search('leg|foot|feet',sl.material.name.lower()):velvet('',(.50,.37,.235),sl.material)
@@ -473,11 +472,11 @@ def bed1():
     dressing(lambda a,d:(3.605+d,.46+a),1.98,2)
     for y in(.32,2.62):pb('nightstand',(7.50,y,.30,7.87,y+.40,.50),walnut,.003);pb('nightstand_gap',(7.4985,y+.004,.398,7.501,y+.396,.401),dark)
     lamp(7.68,.50,.50);lamp(7.68,2.84,.50);dk(P3('ceramic_vase_01',7.60,2.70,.50,0,.45),(.42,.36,.28),name='clay_sand')
-    soft((5.22,1.08,.12,5.60,2.20,.44),.085,taupe);[pb('bench_leg',(x,y,0,x+.025,y+.025,.14),black) for x in(5.24,5.53) for y in(1.06,2.2)]
+    if not LIB:soft((5.22,1.08,.12,5.60,2.20,.44),.085,taupe);LIB or [pb('bench_leg',(x,y,0,x+.025,y+.025,.14),black) for x in(5.24,5.53) for y in(1.06,2.2)]
     rugf(6.2,1.64,2.7,2.5,rugm);curtain('y',4.28,4.92,.315,5);curtain('y',6.70,7.30,.315,6);curtain('y',4.85,5.75,.245,7,sheer)
     plant(4.62,.72,.72,30,which='_c') if VIEW!='d' else plant(4.62,.72,.72,30,which='_c')
     picture('art1.png',(6.55,3.185,1.05),(7.2,3.185,1.88),'yy') if 0 else None
-    ac(7.05,3.19,'-y');track(4.75,2.35,7.55,2.35,(.06,.34,.66,.94),((.44,.56),),30);track(4.75,.95,7.55,.95,(.06,.34,.66,.94),((.44,.56),),30)
+    ac(7.2,3.19,'-y',2.35);track(4.75,2.35,7.55,2.35,(.06,.34,.66,.94),((.44,.56),),30);track(4.75,.95,7.55,.95,(.06,.34,.66,.94),((.44,.56),),30)
 # ===== غرفة النوم الثانية (مكان المجلس) =====
 def bed2():
     bed(3.385,1.62,1.40,wide=2.2);bake()
@@ -544,9 +543,10 @@ def bake():
 for q,f_ in(('L',living),('K',kitchen),('1',bed1),('2',bed2),('E',lambda:bathroom(5.0,1,2.19,3.39,4.8)),('G',lambda:bathroom(5.4,1,1.79,7.29,8.39,False,7)),('S',lambda:bathroom(2.1,-1,1.9,3.99,5.39,seed=11))):
     if q in ROOMS:f_()
 # الشمس والسماء: الشبابيك على الواجهة الجانبية
+SKY={'n':305,'h':305,'d':305}
 SUN={'n':(.72,-.8,-.34),'h':(.72,-.8,-.34),'d':(-.5,-.8,-.36),'s':(1,.33,-.36),'b':(1,.33,-.36)}
 sd=Vector(SUN.get(VIEW,(1,-.42,-.30))).normalized();light('SUN',(0,0,3),float(arg.get('sun',9)),(1,.66,.40),sd.to_track_quat('-Z','Y').to_euler(),angle=math.radians(.8))
-w=bpy.data.worlds.new('w');s.world=w;w.use_nodes=True;t=w.node_tree;bg=t.nodes['Background'];e=t.nodes.new('ShaderNodeTexEnvironment');e.image=img(LIB+'/HDRI/sunset_jhbcentral_4k.hdr' if LIB else R+'ph/h/sunset_jhbcentral.hdr');m=t.nodes.new('ShaderNodeMapping');m.inputs['Rotation'].default_value=(0,0,math.radians(float(arg.get('sky',150))));c=t.nodes.new('ShaderNodeTexCoord');t.links.new(c.outputs['Generated'],m.inputs[0]);t.links.new(m.outputs[0],e.inputs[0]);t.links.new(e.outputs[0],bg.inputs[0]);bg.inputs[1].default_value=float(arg.get('env',4))
+w=bpy.data.worlds.new('w');s.world=w;w.use_nodes=True;t=w.node_tree;bg=t.nodes['Background'];e=t.nodes.new('ShaderNodeTexEnvironment');e.image=img(LIB+'/HDRI/sunset_jhbcentral_4k.hdr' if LIB else R+'ph/h/sunset_jhbcentral.hdr');m=t.nodes.new('ShaderNodeMapping');m.inputs['Rotation'].default_value=(0,0,math.radians(float(arg.get('sky',SKY.get(VIEW,150)))));c=t.nodes.new('ShaderNodeTexCoord');t.links.new(c.outputs['Generated'],m.inputs[0]);t.links.new(m.outputs[0],e.inputs[0]);t.links.new(e.outputs[0],bg.inputs[0]);bg.inputs[1].default_value=float(arg.get('env',4))
 
 for m_ in(gl,gsm,glb):symglass(m_)
 VS={'a':((4.95,7.35,1.35),(1.75,10.3),20),'b':((4.75,10.45,1.35),(1.75,6.2),21),'k':((4.45,5.25,1.40),(6.65,6.45),22),'n':((4.45,2.85,1.30),(7.2,1.25),18),'d':((6.05,2.95,1.35),(3.75,1.15),20),'m':((.45,2.98,1.35),(2.75,1.15),17),'c':((2.95,.55,1.35),(1.05,3.4),18),'e':((5.10,3.62,1.40),(6.55,4.50),14),'g':((5.50,7.40,1.35),(6.75,8.12),15),'s':((1.15,10.5,1.0),(2.95,8.75),32),'h':((5.35,2.75,1.0),(7.45,1.45),34)}
