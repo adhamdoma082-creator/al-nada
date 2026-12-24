@@ -247,8 +247,7 @@ if 'blend' in arg:
             for sp in ar.spaces:
                 if sp.type=='VIEW_3D':sp.shading.type='MATERIAL';sp.clip_start=.05;sp.overlay.show_extras=False;sp.overlay.show_floor=False;sp.region_3d.view_location=(4,-5.5,0);sp.region_3d.view_distance=15;sp.region_3d.view_rotation=Euler((math.radians(35),0,0)).to_quaternion()
     print('SCREENS',len(bpy.data.screens))
-    s.name='Taneem_Day';s2=s.copy();s2.name='Taneem_Night';s2.world=night_w;s2.view_settings.exposure=1.2
-    bpy.ops.outliner.orphans_purge(do_recursive=True);bpy.ops.wm.save_as_mainfile(filepath=os.path.abspath(arg['blend']),compress=True)
+    s.name='Taneem_Day';night_w.use_fake_user=True;bpy.ops.outliner.orphans_purge(do_recursive=True);s2=s.copy();s2.name='Taneem_Night';s2.world=night_w;s2.view_settings.exposure=1.2;print('SCENES',[q.name for q in bpy.data.scenes]);bpy.ops.wm.save_as_mainfile(filepath=os.path.abspath(arg['blend']),compress=True)
 if 'nor' not in arg:bpy.ops.render.render(write_still=True)
 
 print('DONE',VIEW,round(_t.time()-_T0,1),'s')

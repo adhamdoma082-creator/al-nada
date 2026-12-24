@@ -110,7 +110,7 @@ def upper(u0,u1,back,face,cuts,z0=1.45,D_=.335):
 def kitchen():
     E_,S_=7.19,7.09
     # الشمال: التلاجة
-    put('fridge_black',5.305,E_-.02,0,'W',1.04)
+    [o.data.materials.append(blackf) for o in put('fridge_black',5.305,E_-.02,0,'W',1.04) if o.name.startswith('Legs') and not o.data.materials]
     # السفلي خشب غامق: ظهر حمام الضيوف (أدراج - فرن - أدراج) ثم الحوض والغسالة
     base(5.20,5.66,S_,'N');base(6.26,6.59,S_,'N');base(5.66,6.26,S_,'N',drawers=False,body=0);base(6.215,6.495,E_,'W',body=.58,top=.58)
     cab('oven_drawer',lambda lo,hi,m:lo[0]>.608 and hi[0]<1.2405 and hi[1]<-.262 and lo[2]<.12 and lo[1]>-.31 and hi[2]<.5,((.609,1.240),(-.305,.305),(.116,.461)),(5.66,6.26,.60,.115,.262),S_,'N',wood)
