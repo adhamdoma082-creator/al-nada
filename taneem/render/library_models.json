@@ -870,6 +870,71 @@
   "type": "resolution_2K",
   "url": "https://www.blenderkit.com/api/v1/downloads/66e87e6d-5bd1-4792-809b-59af0b9616a7/"
  },
+ "door_square": {
+  "name": "Modern door",
+  "id": "41319ccf-e7b6-4a85-a72e-fb39cdc0d277",
+  "lic": "cc_zero",
+  "faces": 36017,
+  "dim": [
+   0.9185,
+   0.176,
+   2.1201
+  ],
+  "type": "blend",
+  "url": "https://www.blenderkit.com/api/v1/downloads/5d9aa64e-9951-4254-bc55-3bf7fa98c8fa/"
+ },
+ "switch_black": {
+  "name": "Black light switch  Socket HausMark Juna",
+  "id": "e8bd9522-d95d-43ec-bdc0-2775b39ca9e5",
+  "lic": "royalty_free",
+  "faces": 216,
+  "dim": [
+   0.085,
+   0.085,
+   0.0106
+  ],
+  "type": "resolution_2K",
+  "url": "https://www.blenderkit.com/api/v1/downloads/f5d4f36f-2e1f-47f8-b056-a7827cc5f827/"
+ },
+ "socket_uk": {
+  "name": "Single UK Type A/C Socket",
+  "id": "1af5066f-748f-449a-afca-76f10681f44a",
+  "lic": "royalty_free",
+  "faces": 3005,
+  "dim": [
+   0.0857,
+   0.086,
+   0.0109
+  ],
+  "type": "blend",
+  "url": "https://www.blenderkit.com/api/v1/downloads/e470cb5d-7be8-4439-a936-c4f4c3b038cd/"
+ },
+ "rug_plain": {
+  "name": "Beige Carpet",
+  "id": "d9ee2d34-d7ab-458f-9dc0-f09e61a52eb4",
+  "lic": "royalty_free",
+  "faces": 76386,
+  "dim": [
+   2.3882,
+   1.8912,
+   0.025
+  ],
+  "type": "resolution_2K",
+  "url": "https://www.blenderkit.com/api/v1/downloads/efe46649-5b46-4e7e-a482-931247cf2e0b/"
+ },
+ "rug_silk": {
+  "name": "Beige simple carpet",
+  "id": "3ab40b69-44ea-4a10-914c-bdd37a690950",
+  "lic": "royalty_free",
+  "faces": 76386,
+  "dim": [
+   1.45,
+   2.3882,
+   0.011
+  ],
+  "type": "blend",
+  "url": "https://www.blenderkit.com/api/v1/downloads/0452a1d2-31c6-4d42-bee5-7d08ea0c67f2/"
+ },
  "mat_marble": {
   "name": "Black and Gold Marble Veining",
   "id": "12eae15e-9f74-40e9-877d-2a2dd5dcfcd5",

@@ -194,6 +194,8 @@ def tiles(name,o,u,v,W_,H_,tw=1.2,th=.6,gap=.002,seed=1):
             i+=1
         j+=1
     mesh(name,V,F,por,uv=U);mesh(name+'_grout',[o,o+u*W_,o+u*W_+v*H_,o+v*H_],[(0,1,2,3)],grout)
+# حوائط بملمس الكتان زي صورة الموقع، بنفس درجة جوتن 1928
+if LIB:wall=fabric('wall_linen_1928',(.70,.655,.575),.42,sheen=.05,var=.11,bump=.0007)
 tiles('floor',(0,-11.1,0),(0,1,0),(-1,0,0),0,0) if 0 else None
 tiles('floor',(8.2,-11.1,0),(0,1,0),(-1,0,0),11.1,8.2,seed=5)
 pb('floor_slab',(0,0,-.1,8.2,11.1,-.004),grout)
