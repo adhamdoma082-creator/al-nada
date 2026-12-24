@@ -128,7 +128,7 @@ def picture(file,a,b,wallaxis):
         for k in((x-.04,y-.02,z-.02,x,Y_+.02,z),(x-.04,y-.02,Z_,x,Y_+.02,Z_+.02),(x-.04,y-.02,z,x,y,Z_),(x-.04,Y_,z,x,Y_+.02,Z_)):pb('pf',k,black,.002)
 lin=bpy.data.materials.new('shade');lin.use_nodes=True;t=lin.node_tree;t.nodes.clear();o=t.nodes.new('ShaderNodeOutputMaterial');a=t.nodes.new('ShaderNodeBsdfTranslucent');a.inputs[0].default_value=(.85,.74,.6,1);b=t.nodes.new('ShaderNodeBsdfDiffuse');b.inputs[0].default_value=(.82,.76,.66,1);m=t.nodes.new('ShaderNodeMixShader');m.inputs[0].default_value=.55;t.links.new(a.outputs[0],m.inputs[1]);t.links.new(b.outputs[0],m.inputs[2]);t.links.new(m.outputs[0],o.inputs[0])
 
-VIEW=arg.get('v','a');ROOMS={'a':'L','b':'LK','k':'LK','n':'1','d':'1','m':'2','c':'2','e':'E','g':'G','all':'LK12EGS'}[VIEW]
+VIEW=arg.get('v','a');ROOMS={'a':'L','b':'LK','k':'LK','n':'1','d':'1','m':'2','c':'2','e':'E','g':'G','s':'LK','h':'1','all':'LK12EGS'}[VIEW]
 T=3.2;H=2.95;D=2.40;WARM=(1,.80,.60)
 def symglass(m):
     # انعكاس متساوي من وشّي الزجاج
@@ -148,9 +148,24 @@ def porc(name,uv=True,size=1.2):
     L(i.outputs[0],b.inputs['Base Color']);r=t.nodes.new('ShaderNodeMapRange');r.inputs[1].default_value=.4;r.inputs[2].default_value=.9;r.inputs[3].default_value=.40;r.inputs[4].default_value=.24;L(i.outputs[0],r.inputs[0]);L(r.outputs[0],b.inputs['Roughness'])
     p=t.nodes.new('ShaderNodeBump');p.inputs['Distance'].default_value=.0004;p.inputs['Strength'].default_value=.35;L(i.outputs[0],p.inputs['Height']);L(p.outputs[0],b.inputs['Normal']);return m
 por=porc('porcelain_60x120');slab=porc('porcelain_slab',False);grout=flat('grout',(.50,.46,.40),.95)
-def fabric(name,col,size=.35,mix_=.9,b_=1,sheen=.25):
-    m=pbr(name,'rough_linen',size,tint=(*col,mix_-.16),rough=(.8,1),nstr=b_,bump=.0022,hsv=(.5,.0,1.0+1.5*max(col)));q=m.node_tree.nodes['Principled BSDF'];q.inputs['Sheen Weight'].default_value=sheen;q.inputs['Sheen Roughness'].default_value=.5;return m
-fab=fabric('linen_ivory',(.70,.64,.55),.30,.88);sand=fabric('linen_sand',(.52,.43,.32));olive=fabric('linen_olive',(.115,.115,.05));rust=fabric('linen_rust',(.33,.115,.045));sheet=fabric('cotton_white',(.80,.78,.74),.5,.95,.4);taupe=fabric('linen_taupe',(.34,.28,.22));char=fabric('linen_charcoal',(.06,.055,.05))
+def fabric(name,col,size=.35,mix_=.9,b_=1,sheen=.25,var=.16):
+    """كتان: اللون ثابت وصورة النسيج بتغمّق وتفتّح حواليه، فالخيط يبان من غير ما اللون يبهت"""
+    m=pbr(name,'rough_linen',size,rough=(.8,1),nstr=b_,bump=.0018,hsv=(.5,0,1));t=m.node_tree;L=t.links.new;q=t.nodes['Principled BSDF'];src=q.inputs['Base Color'].links[0].from_socket
+    g=t.nodes.new('ShaderNodeMapRange');g.inputs[1].default_value=LIN-.22;g.inputs[2].default_value=LIN+.22;g.inputs[3].default_value=1-var*1.6;g.inputs[4].default_value=1+var*1.6;L(src,g.inputs[0])
+    v=t.nodes.new('ShaderNodeVectorMath');v.operation='SCALE';v.inputs[0].default_value=col;L(g.outputs[0],v.inputs['Scale']);L(v.outputs[0],q.inputs['Base Color'])
+    q.inputs['Sheen Weight'].default_value=sheen;q.inputs['Sheen Roughness'].default_value=.5;q.inputs['Sheen Tint'].default_value=(*[min(1,.35+c) for c in col],1);return m
+LIN=float(arg.get('lin',.41))
+def velvet(name,col,m=None):
+    """قطيفة: وبر مفروش في اتجاهات مختلفة (بقع فاتحة وغامقة) + لمعة أطراف"""
+    if m is None:m=flat(name,col)
+    t=m.node_tree;L=t.links.new;q=next(n for n in t.nodes if n.type=='BSDF_PRINCIPLED')
+    for l in list(q.inputs['Base Color'].links):t.links.remove(l)
+    c=t.nodes.new('ShaderNodeTexCoord');a=t.nodes.new('ShaderNodeTexNoise');a.inputs['Scale'].default_value=7;a.inputs['Detail'].default_value=9;a.inputs['Roughness'].default_value=.7;a.inputs['Distortion'].default_value=.45;L(c.outputs['Object'],a.inputs['Vector'])
+    g=t.nodes.new('ShaderNodeMapRange');g.inputs[1].default_value=.32;g.inputs[2].default_value=.68;g.inputs[3].default_value=.80;g.inputs[4].default_value=1.17;L(a.outputs[0],g.inputs[0])
+    v=t.nodes.new('ShaderNodeVectorMath');v.operation='SCALE';v.inputs[0].default_value=col;L(g.outputs[0],v.inputs['Scale']);L(v.outputs[0],q.inputs['Base Color'])
+    h=t.nodes.new('ShaderNodeMapRange');h.inputs[1].default_value=.3;h.inputs[2].default_value=.7;h.inputs[3].default_value=.15;h.inputs[4].default_value=.75;L(a.outputs[0],h.inputs[0]);L(h.outputs[0],q.inputs['Sheen Weight'])
+    q.inputs['Roughness'].default_value=.75;q.inputs['Sheen Roughness'].default_value=.33;q.inputs['Sheen Tint'].default_value=(1,.88,.72,1);return m
+fab=fabric('linen_ivory',(.70,.64,.55),.30,.88);sand=fabric('linen_sand',(.52,.43,.32));olive=fabric('linen_olive',(.088,.088,.052));rust=fabric('linen_rust',(.27,.105,.055));sheet=fabric('cotton_white',(.80,.78,.74),.5,.95,.4);taupe=fabric('linen_taupe',(.34,.28,.22));char=fabric('linen_charcoal',(.06,.055,.05))
 drape=fabric('curtain_beige',(.66,.585,.475),.45,.965,.8);terry=pbr('terry','curly_teddy_natural',.16,tint=(.76,.72,.65,.7),rough=(.9,1),bump=.0015)
 led=lambda n,e,c=(1,.70,.42):emit(n,c,e)
 cove=led('curtain_led',22);bedled=led('bed_led',75);dressled=led('dressing_led',16,(1,.76,.52));diff=emit('track_diffuser',(1,.86,.70),18)
@@ -338,16 +353,10 @@ def living():
     pb('tv',(1.82,10.80,1.08,3.42,10.84,1.99),black,.004);pb('tv_screen',(1.828,10.797,1.088,3.412,10.801,1.982),blackglass)
     for i in range(4):a=.95+i*.8375;pb('tv_unit_front',(a+.0015,10.42,.30,a+.836,10.44,.62),walnut,.0015)
     pb('tv_unit',(.95,10.44,.285,4.3,10.87,.635),walnut,.002)
-    X0,X1,Yb,Yf=1.30,4.15,8.22,9.12
-    soft((X0+.02,Yb+.02,.095,X1-.02,Yf-.04,.27),.03);soft((X0+.012,Yb,.09,X1-.012,Yb+.17,.68),.045);soft((X0,Yb+.02,.09,X0+.18,Yf,.58),.05);soft((X1-.18,Yb+.02,.09,X1,Yf,.58),.05)
-    for x in(X0+.1,X1-.1):
-        for y in(Yb+.1,Yf-.12):pb('sofa_leg',(x-.02,y-.02,0,x+.02,y+.02,.1),black)
-    cw=(X1-X0-.36)/3
-    for i in range(3):
-        x=X0+.18+cw*(i+.5);cushion((x,-(Yb+.53),.355),(cw+.01,.74,.17),press=.35,shrink=-.03);cushion((x,-(Yb+.30),.655),(cw-.005,.17,.44),(math.radians(9),0,random.uniform(-.02,.02)),press=.7,shrink=-.03)
-    bake()
-    for m,loc,ro in((olive,(1.9,-8.68,.45),176),(rust,(3.5,-8.67,.45),186)):
-        for o in load(PH('throw_pillows_01'),loc,ro,.78):o.data.materials.clear();o.data.materials.append(m)
+    for o in load(HERE+'sofa/GlamVelvetSofa.gltf',(2.75,-8.78,0),0,1.12):
+        for sl in o.material_slots:
+            if not re.search('leg|foot|feet',sl.material.name.lower()):velvet('',(.50,.37,.235),sl.material)
+    for o in load(PH('throw_pillows_01'),(3.25,-8.62,.47),-6,.72):o.data.materials.clear();o.data.materials.append(rust)
     rugf(2.7,9.55,3.2,1.75,rugm)
     tx,ty=2.62,-9.80;lathe([(.23,.012),(.24,.03),(.24,.30),(.23,.31)],tx,ty,walnut);lathe([(.42,.31),(.445,.315),(.45,.33),(.45,.355),(.445,.365),(.43,.37)],tx,ty,slab)
     P3('wooden_bowl_01',2.44,9.86,.37,30,.75);dk(P3('ceramic_vase_01',2.78,9.72,.37,0,.6))
@@ -432,7 +441,7 @@ def bed1():
     for y in(.32,2.62):pb('nightstand',(7.50,y,.30,7.87,y+.40,.50),walnut,.003);pb('nightstand_gap',(7.4985,y+.004,.398,7.501,y+.396,.401),dark)
     lamp(7.68,.50,.50);lamp(7.68,2.84,.50);dk(P3('ceramic_vase_01',7.60,2.70,.50,0,.45),(.42,.36,.28),name='clay_sand')
     soft((5.22,1.08,.12,5.60,2.20,.44),.085,taupe);[pb('bench_leg',(x,y,0,x+.025,y+.025,.14),black) for x in(5.24,5.53) for y in(1.06,2.2)]
-    rugf(6.2,1.64,2.7,2.5,rugm);curtain('y',4.28,4.92,.315,5);curtain('y',6.70,7.30,.315,6);curtain('y',4.85,6.8,.245,7,sheer)
+    rugf(6.2,1.64,2.7,2.5,rugm);curtain('y',4.28,4.92,.315,5);curtain('y',6.70,7.30,.315,6);curtain('y',4.85,5.75,.245,7,sheer)
     plant(4.62,.72,.72,30,which='_c') if VIEW!='d' else plant(4.62,.72,.72,30,which='_c')
     picture('art1.png',(6.55,3.185,1.05),(7.2,3.185,1.88),'yy') if 0 else None
     ac(7.05,3.19,'-y');track(4.75,2.35,7.55,2.35,(.06,.34,.66,.94),((.44,.56),),30);track(4.75,.95,7.55,.95,(.06,.34,.66,.94),((.44,.56),),30)
@@ -502,14 +511,17 @@ def bake():
 for q,f_ in(('L',living),('K',kitchen),('1',bed1),('2',bed2),('E',lambda:bathroom(5.0,1,2.19,3.39,4.8)),('G',lambda:bathroom(5.4,1,1.79,7.29,8.39,False,7)),('S',lambda:bathroom(2.1,-1,1.9,3.99,5.39,seed=11))):
     if q in ROOMS:f_()
 # الشمس والسماء: الشبابيك على الواجهة الجانبية
-sd=Vector((1,-.42,-.30)).normalized();light('SUN',(0,0,3),float(arg.get('sun',7)),(1,.72,.48),sd.to_track_quat('-Z','Y').to_euler(),angle=math.radians(.8))
+SUN={'n':(.72,-.8,-.34),'h':(.72,-.8,-.34),'d':(-.5,-.8,-.36),'s':(1,.33,-.36),'b':(1,.33,-.36)}
+sd=Vector(SUN.get(VIEW,(1,-.42,-.30))).normalized();light('SUN',(0,0,3),float(arg.get('sun',9)),(1,.66,.40),sd.to_track_quat('-Z','Y').to_euler(),angle=math.radians(.8))
 w=bpy.data.worlds.new('w');s.world=w;w.use_nodes=True;t=w.node_tree;bg=t.nodes['Background'];e=t.nodes.new('ShaderNodeTexEnvironment');e.image=img(LIB+'/HDRI/sunset_jhbcentral_4k.hdr' if LIB else R+'ph/h/sunset_jhbcentral.hdr');m=t.nodes.new('ShaderNodeMapping');m.inputs['Rotation'].default_value=(0,0,math.radians(float(arg.get('sky',150))));c=t.nodes.new('ShaderNodeTexCoord');t.links.new(c.outputs['Generated'],m.inputs[0]);t.links.new(m.outputs[0],e.inputs[0]);t.links.new(e.outputs[0],bg.inputs[0]);bg.inputs[1].default_value=float(arg.get('env',4))
 
 for m_ in(gl,gsm,glb):symglass(m_)
-VS={'a':((4.95,7.35,1.35),(1.75,10.3),20),'b':((4.75,10.45,1.35),(1.75,6.2),21),'k':((4.45,5.25,1.40),(6.65,6.45),22),'n':((4.45,2.85,1.30),(7.2,1.25),18),'d':((6.05,2.95,1.35),(3.75,1.15),20),'m':((.45,2.98,1.35),(2.75,1.15),17),'c':((2.95,.55,1.35),(1.05,3.4),18),'e':((5.10,3.62,1.40),(6.55,4.50),14),'g':((5.50,7.40,1.35),(6.75,8.12),15)}
+VS={'a':((4.95,7.35,1.35),(1.75,10.3),20),'b':((4.75,10.45,1.35),(1.75,6.2),21),'k':((4.45,5.25,1.40),(6.65,6.45),22),'n':((4.45,2.85,1.30),(7.2,1.25),18),'d':((6.05,2.95,1.35),(3.75,1.15),20),'m':((.45,2.98,1.35),(2.75,1.15),17),'c':((2.95,.55,1.35),(1.05,3.4),18),'e':((5.10,3.62,1.40),(6.55,4.50),14),'g':((5.50,7.40,1.35),(6.75,8.12),15),'s':((1.15,10.5,1.0),(2.95,8.75),32),'h':((5.35,2.75,1.0),(7.45,1.45),34)}
+FOC={'a':3.0,'b':3.6,'k':2.2,'n':2.9,'d':2.6,'m':2.5,'c':2.8,'e':1.5,'g':1.3,'s':1.25,'h':2.2}
 for k,(p,q,ln) in VS.items():
     if VIEW in(k,'all'):
-        cc=bpy.data.cameras.new('cam_'+k);co=bpy.data.objects.new('cam_'+k,cc);C.objects.link(co);s.camera=co;co.location=(p[0],-p[1],p[2]);co.rotation_euler=(Vector((q[0],-q[1],p[2]))-co.location).to_track_quat('-Z','Y').to_euler();co.rotation_euler.x=math.radians(90);cc.shift_y=-.05 if k not in 'eg' else -.09;cc.lens=ln;cc.clip_start=.02
+        cc=bpy.data.cameras.new('cam_'+k);co=bpy.data.objects.new('cam_'+k,cc);C.objects.link(co);s.camera=co;co.location=(p[0],-p[1],p[2]);co.rotation_euler=(Vector((q[0],-q[1],p[2]))-co.location).to_track_quat('-Z','Y').to_euler();co.rotation_euler.x=math.radians(90);cc.shift_y=-.05 if k not in 'eg' else -.09;cc.lens=ln;cc.clip_start=.02;cc.dof.use_dof=True;cc.dof.focus_distance=FOC[k];cc.dof.aperture_fstop=float(arg.get('f',2.8 if k in 'sh' else 2.0));cc.dof.aperture_blades=9
+        if k in 'sh':co.rotation_euler.x=math.radians(82);cc.shift_y=0
 r=s.render;r.engine='CYCLES';cy=s.cycles;cy.samples=SPP;cy.use_adaptive_sampling=True;cy.adaptive_threshold=float(arg.get('th',.018));cy.use_denoising=True;cy.denoiser='OPENIMAGEDENOISE';cy.max_bounces=12;cy.diffuse_bounces=6;cy.transparent_max_bounces=24;cy.sample_clamp_indirect=6;cy.caustics_reflective=False;cy.blur_glossy=.5
 if arg.get('dev')=='GPU':
     pf=bpy.context.preferences.addons['cycles'].preferences;pf.compute_device_type='OPTIX';pf.get_devices()
@@ -518,7 +530,7 @@ if arg.get('dev')=='GPU':
     if 'tile' in arg:cy.use_auto_tile=True;cy.tile_size=int(arg['tile'])
 if 'vs' in arg:cy.texture_limit_render=arg['vs']
 if 't' in arg:r.threads_mode='FIXED';r.threads=int(arg['t'])
-r.resolution_x=W;r.resolution_y=int(W*10/16);vs=s.view_settings;vs.view_transform='AgX';vs.look='AgX - Medium High Contrast';vs.exposure=float(arg.get('ev',.75))+{'k':.55,'d':.15}.get(VIEW,0);vs.use_white_balance=True;vs.white_balance_temperature=float(arg.get('wb',5500));vs.white_balance_tint=8;r.filepath=os.path.abspath(OUT);r.image_settings.file_format='PNG'
+r.resolution_x=W;r.resolution_y=int(W*10/16);vs=s.view_settings;vs.view_transform='AgX';vs.look='AgX - Medium High Contrast';vs.exposure=float(arg.get('ev',.45))+{'k':.55,'d':.25,'e':.2,'g':.2}.get(VIEW,0);vs.use_white_balance=True;vs.white_balance_temperature=float(arg.get('wb',6000));vs.white_balance_tint=8;r.filepath=os.path.abspath(OUT);r.image_settings.file_format='PNG'
 if 'blend' in arg:
     bpy.ops.outliner.orphans_purge(do_recursive=True);bpy.ops.wm.save_as_mainfile(filepath=os.path.abspath(arg['blend']),compress=True)
 if 'nor' not in arg:bpy.ops.render.render(write_still=True)
