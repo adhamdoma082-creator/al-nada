@@ -235,6 +235,15 @@ if 'vs' in arg:cy.texture_limit_render=arg['vs']
 if 't' in arg:r.threads_mode='FIXED';r.threads=int(arg['t'])
 r.resolution_x=W;r.resolution_y=int(W*10/16);vs=s.view_settings;vs.view_transform='AgX';vs.look='AgX - Medium High Contrast';vs.exposure=float(arg.get('ev',.45))+{'k':.95,'d':.25,'e':.2,'g':.2}.get(VIEW,0);vs.use_white_balance=True;vs.white_balance_temperature=float(arg.get('wb',6000));vs.white_balance_tint=8;r.filepath=os.path.abspath(OUT);r.image_settings.file_format='PNG'
 if 'blend' in arg:
+    # يفتح جاهز للمعاينة: السقف مخفي في الفيو بس، ووضع Material Preview، وتخفيف للعرض من غير ما يأثر على الرندر
+    lc=bpy.context.view_layer.layer_collection.children.get('Ceiling')
+    if lc:lc.collection.hide_viewport=True
+    r.use_simplify=True;r.simplify_subdivision=1;r.simplify_subdivision_render=6;r.simplify_child_particles=.05;cy.texture_limit='1024'
+    for sc_ in bpy.data.screens:
+        for ar in sc_.areas:
+            for sp in ar.spaces:
+                if sp.type=='VIEW_3D':sp.shading.type='MATERIAL';sp.clip_start=.05;sp.overlay.show_extras=False;sp.overlay.show_floor=False;sp.region_3d.view_location=(4,-5.5,0);sp.region_3d.view_distance=15;sp.region_3d.view_rotation=Euler((math.radians(35),0,0)).to_quaternion()
+    print('SCREENS',len(bpy.data.screens))
     bpy.ops.outliner.orphans_purge(do_recursive=True);bpy.ops.wm.save_as_mainfile(filepath=os.path.abspath(arg['blend']),compress=True)
 if 'nor' not in arg:bpy.ops.render.render(write_still=True)
 
