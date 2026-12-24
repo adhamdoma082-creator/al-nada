@@ -149,7 +149,7 @@ def porc(name,uv=True,size=1.2):
     p=t.nodes.new('ShaderNodeBump');p.inputs['Distance'].default_value=.0004;p.inputs['Strength'].default_value=.35;L(i.outputs[0],p.inputs['Height']);L(p.outputs[0],b.inputs['Normal']);return m
 por=porc('porcelain_60x120');slab=porc('porcelain_slab',False);grout=flat('grout',(.50,.46,.40),.95)
 def fabric(name,col,size=.35,mix_=.9,b_=1,sheen=.25):
-    m=pbr(name,'rough_linen',size,tint=(*col,mix_),rough=(.8,1),nstr=b_,bump=.0009);q=m.node_tree.nodes['Principled BSDF'];q.inputs['Sheen Weight'].default_value=sheen;q.inputs['Sheen Roughness'].default_value=.5;return m
+    m=pbr(name,'rough_linen',size,tint=(*col,mix_-.16),rough=(.8,1),nstr=b_,bump=.0022,hsv=(.5,.0,1.0+1.5*max(col)));q=m.node_tree.nodes['Principled BSDF'];q.inputs['Sheen Weight'].default_value=sheen;q.inputs['Sheen Roughness'].default_value=.5;return m
 fab=fabric('linen_ivory',(.70,.64,.55),.30,.88);sand=fabric('linen_sand',(.52,.43,.32));olive=fabric('linen_olive',(.115,.115,.05));rust=fabric('linen_rust',(.33,.115,.045));sheet=fabric('cotton_white',(.80,.78,.74),.5,.95,.4);taupe=fabric('linen_taupe',(.34,.28,.22));char=fabric('linen_charcoal',(.06,.055,.05))
 drape=fabric('curtain_beige',(.66,.585,.475),.45,.965,.8);terry=pbr('terry','curly_teddy_natural',.16,tint=(.76,.72,.65,.7),rough=(.9,1),bump=.0015)
 led=lambda n,e,c=(1,.70,.42):emit(n,c,e)
