@@ -220,9 +220,9 @@ def sky(name,hdr,strength,az=None):
     if az is not None:
         i=e.image.copy();i.scale(1024,512);a=np.array(i.pixels[:]).reshape(512,1024,4)[:,:,:3].sum(2);bpy.data.images.remove(i);y,x=np.unravel_index(a.argmax(),a.shape);q=2*math.pi*((x+.5)/1024-.5);azs=math.degrees(math.atan2(math.sin(q),-math.cos(q)));rot=azs-az;print('SUN',name,'elev',round((y+.5)/512*180-90,1),'rot',round(rot,1))
     m=t.nodes.new('ShaderNodeMapping');m.inputs['Rotation'].default_value=(0,0,math.radians(rot));c=t.nodes.new('ShaderNodeTexCoord');t.links.new(c.outputs['Generated'],m.inputs[0]);t.links.new(m.outputs[0],e.inputs[0]);t.links.new(e.outputs[0],bg.inputs[0]);bg.inputs[1].default_value=strength;return w
-s.world=sky('Day_sky','kloofendal_43d_clear_puresky',3.5,200);night_w=sky('Night_sky','rogland_clear_night',1.0)
+s.world=sky('Day_sky','kloofendal_43d_clear_puresky',3.5,222);night_w=sky('Night_sky','rogland_clear_night',1.0)
 # شمس بنفس اتجاه شمس السما المصورة (الصورة بتقص شدتها) وفي مشهد النهار بس
-C=bpy.data.collections.new('Sun_Day');s.collection.children.link(C);SA,SE=math.radians(200),math.radians(43.1);light('SUN',(-6,-8,8),float(arg.get('sun',14)),(1,.90,.77),(-Vector((math.cos(SE)*math.cos(SA),math.cos(SE)*math.sin(SA),math.sin(SE)))).to_track_quat('-Z','Y').to_euler(),angle=math.radians(.53))
+C=bpy.data.collections.new('Sun_Day');s.collection.children.link(C);SA,SE=math.radians(222),math.radians(43.1);light('SUN',(-6,-8,8),float(arg.get('sun',30)),(1,.90,.77),(-Vector((math.cos(SE)*math.cos(SA),math.cos(SE)*math.sin(SA),math.sin(SE)))).to_track_quat('-Z','Y').to_euler(),angle=math.radians(.53))
 
 VS={'a':((4.95,7.35,1.35),(1.75,10.3),20),'b':((4.75,9.55,1.35),(1.75,6.2),21),'k':((4.45,5.25,1.40),(6.65,6.45),22),'n':((4.62,2.80,1.35),(7.2,1.35),18),'d':((6.05,2.95,1.35),(3.75,1.15),20),'m':((.45,2.98,1.35),(2.75,1.02),17),'c':((2.95,.55,1.35),(1.05,3.4),18),'e':((5.10,3.62,1.40),(6.55,4.50),14),'g':((5.50,7.40,1.35),(6.75,8.12),15),'s':((1.78,10.35,1.0),(2.95,8.75),32),'h':((5.35,2.75,1.0),(7.45,1.45),34)}
 FOC={'a':3.0,'b':3.6,'k':2.2,'n':2.9,'d':2.6,'m':2.5,'c':2.8,'e':1.5,'g':1.3,'s':1.25,'h':2.2}

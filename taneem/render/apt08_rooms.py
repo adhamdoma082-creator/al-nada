@@ -70,6 +70,14 @@ def bar(name,k,out,led=None):
         if led and 'lamp' in sl.material.name.lower():sl.link='OBJECT';sl.material=led
         elif not led:sl.link='OBJECT';sl.material=metalb
     return o
+doorwood=wood.copy();doorwood.name='door_walnut'
+def _lift(m,v):
+    # نفس خشب المكتبة بس أفتح درجة زي صور الأبواب في الموقع
+    t=m.node_tree;q=next(n for n in t.nodes if n.type=='BSDF_PRINCIPLED').inputs['Base Color'];h=t.nodes.new('ShaderNodeHueSaturation');h.inputs['Value'].default_value=v;h.inputs['Saturation'].default_value=.92
+    if q.links:t.links.new(q.links[0].from_socket,h.inputs['Color'])
+    else:h.inputs['Color'].default_value=q.default_value
+    t.links.new(h.outputs[0],q)
+_lift(doorwood,2.1)
 ORIG='E:/تنيم/3D/Taneem View/interior/apt08/Apt08_final.blend'
 def orig(rx,skip='sled frame'):
     """قطع من ملف الشقة الأصلي في مكانها بالظبط"""
@@ -161,7 +169,7 @@ def door(face,u,at,w,latch):
             bpy.context.view_layer.update();me=o.data=o.data.copy();mw=o.matrix_world;l=me.uv_layers.active or me.uv_layers.new()
             for p in me.polygons:
                 for i in p.loop_indices:c=mw@me.vertices[me.loops[i].vertex_index].co;l.data[i].uv=(c.z/1.2,(c.x+c.y)/1.2)
-            me.uv_layers.active=l;l.active_render=True;[o.modifiers.remove(q) for q in list(o.modifiers) if q.type=='NODES'] ;o.data.materials.clear();o.data.materials.append(wood)
+            me.uv_layers.active=l;l.active_render=True;[o.modifiers.remove(q) for q in list(o.modifiers) if q.type=='NODES'] ;o.data.materials.clear();o.data.materials.append(doorwood)
     rec('door_'+face,M)
     # أوكرة وردة مربعة سودا
     sg={'S':1,'N':-1,'E':-1,'W':1}[face];o_={'S':-1,'N':1,'E':-1,'W':1}[face];h=put('door_square',u+latch*(w/2-.115),at+o_*.115,1.0,face,only='^handle');paint(h,metalb)
@@ -256,8 +264,10 @@ def living():
     rug(2.7,9.70,3.4,1.8);stand('coffee_travertine',2.70,9.92,.0)
     for o in orig(r'^Decor \| Coffee table'):o.location.z+=.0
     orig(r'^Decor \| (Dining bowl|Ledge|Living plant|TV unit)|^Dining \| Floating ledge|^Living \| Lounge chair William 1|^Skirting shadow \| Living')
+    for o in bpy.data.objects:
+        if o.name.startswith('Dining | Floating ledge'):o.data.materials.clear();o.data.materials.append(doorwood);uvm(o.data)
     for a,b,q in((5.95,6.39,1),(7.51,7.95,-1),(8.90,9.32,1),(10.36,10.78,-1)):curtain('x',a,b,.325,flip=q)
-    stand('floorlamp',.56,9.05,0,0,1.12);light('POINT',(.56,-9.05,1.46),8,(1,.64,.38),shadow_soft_size=.11)
+    stand('floorlamp',.56,9.05,0,0,1.12,drop='(?i)wire|plug|cable|curve');light('POINT',(.56,-9.05,1.46),8,(1,.64,.38),shadow_soft_size=.11)
     paint(stand('table_round',2.55,6.87,size=(1.0,1.0,.75)),wood,'marble')
     for dx,dy,r_ in((0,.68,0),(.68,0,90),(-.68,0,270),(0,-.68,180)):
         for o in load(BKP('dining_chair_upholstered'),(2.55+dx,-6.87-dy,0),r_+180,1):
