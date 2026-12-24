@@ -332,7 +332,7 @@ def bake():
         # شال زيتي مطوي على طرف السرير يتبع نفس تموجات اللحاف
         me=o.data;fs=[p for p in me.polygons if X0+.12<p.center.x+.03*math.sin(p.center.y*2.3)<X0+.62];vs=sorted({i for p in fs for i in p.vertices});ix={k:i for i,k in enumerate(vs)}
         th=mesh('throw',[me.vertices[k].co+me.vertices[k].normal*(.030+.006*N.noise(me.vertices[k].co*7)) for k in vs],[[ix[k] for k in p.vertices] for p in fs],olive,True);q=th.modifiers.new('t','SOLIDIFY');q.thickness=.008;q.offset=1;th.modifiers.new('s','SUBSURF').render_levels=1
-        q=o.modifiers.new('t','SOLIDIFY');q.thickness=.022;q.offset=1;o.modifiers.move(1,0)
+        q=o.modifiers.new('t','SOLIDIFY');q.thickness=.022;q.offset=1
     for o in colliders:bpy.data.objects.remove(o)
 # ===== دريسنج بإضاءة داخلية =====
 gsm=bpy.data.materials.new('smoked_glass');gsm.use_nodes=True;t=gsm.node_tree;t.nodes.clear();o=t.nodes.new('ShaderNodeOutputMaterial');mx=t.nodes.new('ShaderNodeMixShader');tr=t.nodes.new('ShaderNodeBsdfTransparent');tr.inputs[0].default_value=(.74,.68,.61,1);gs=t.nodes.new('ShaderNodeBsdfGlossy');gs.inputs['Roughness'].default_value=.01;fr=t.nodes.new('ShaderNodeFresnel')
