@@ -662,6 +662,214 @@
   "type": "resolution_2K",
   "url": "https://www.blenderkit.com/api/v1/downloads/b53acec2-353f-4d03-8351-c799748d6903/"
  },
+ "door_flush": {
+  "name": "Concealed Door (W x H) 700mm x 2100mm",
+  "id": "0431d596-e0d1-4685-a5c0-0535f1ff94bf",
+  "lic": "royalty_free",
+  "faces": 3356,
+  "dim": [
+   0.7473,
+   0.3333,
+   2.115
+  ],
+  "type": "blend",
+  "url": "https://www.blenderkit.com/api/v1/downloads/aa09ccc2-c6b0-46db-9750-51da3dd671b4/"
+ },
+ "door_walnut": {
+  "name": "Minimalist Wooden Door with Rig",
+  "id": "2781fa16-cc7a-4d4b-9bf6-3c56eef2b969",
+  "lic": "royalty_free",
+  "faces": 926,
+  "dim": [
+   0.9531,
+   0.1151,
+   2.1136
+  ],
+  "type": "resolution_2K",
+  "url": "https://www.blenderkit.com/api/v1/downloads/6f6bec27-694d-4977-ac36-a9b1b48a067e/"
+ },
+ "shower_panel": {
+  "name": "Frosted Shower Panel",
+  "id": "88fc48cd-03a8-40d3-9e3e-ea2380d261be",
+  "lic": "royalty_free",
+  "faces": 46,
+  "dim": [
+   1.7012,
+   2.9741,
+   1.7599
+  ],
+  "type": "blend",
+  "url": "https://www.blenderkit.com/api/v1/downloads/ce49f052-3d97-4dbc-9891-cebcbd269ce3/"
+ },
+ "floor_drain": {
+  "name": "Metal drain (15cm x 15cm)",
+  "id": "b5fe3ccf-07b3-4dfa-9c15-a3d08ae3ff91",
+  "lic": "royalty_free",
+  "faces": 66695,
+  "dim": [
+   0.15,
+   0.15,
+   0.0103
+  ],
+  "type": "blend",
+  "url": "https://www.blenderkit.com/api/v1/downloads/cd31dbbb-96fd-4a54-b0dc-885a34298061/"
+ },
+ "downlight": {
+  "name": "Spot",
+  "id": "b4737410-956b-4bb7-8422-21bf5c3f9a93",
+  "lic": "royalty_free",
+  "faces": 2145,
+  "dim": [
+   0.0831,
+   0.0831,
+   0.037
+  ],
+  "type": "blend",
+  "url": "https://www.blenderkit.com/api/v1/downloads/1d27cedf-ca0c-4da8-a920-807d8d7510d5/"
+ },
+ "towel_rack": {
+  "name": "Towel rack",
+  "id": "8fa83504-6863-4d7a-aedc-22f1b2d6be1d",
+  "lic": "royalty_free",
+  "faces": 21390,
+  "dim": [
+   0.6,
+   0.8983,
+   0.1801
+  ],
+  "type": "resolution_2K",
+  "url": "https://www.blenderkit.com/api/v1/downloads/34a9c68f-4a89-448c-8fa3-d1cfc622287f/"
+ },
+ "clothes_fold": {
+  "name": "Folded Clothes Stack",
+  "id": "994f76b2-e72e-4bf2-9a3c-651dff9bcd0b",
+  "lic": "royalty_free",
+  "faces": 29912,
+  "dim": [
+   0.4107,
+   0.298,
+   0.1939
+  ],
+  "type": "resolution_2K",
+  "url": "https://www.blenderkit.com/api/v1/downloads/7023b5bc-bd14-4faa-bba2-82272dec6e52/"
+ },
+ "singlet_beige": {
+  "name": "Beige Singlet",
+  "id": "59ccbb1f-e3bc-44c7-9254-198c6217ab05",
+  "lic": "royalty_free",
+  "faces": 6408,
+  "dim": [
+   0.3644,
+   0.2903,
+   0.5813
+  ],
+  "type": "resolution_2K",
+  "url": "https://www.blenderkit.com/api/v1/downloads/be853162-878a-4331-88e2-f7d5b4f63d5e/"
+ },
+ "singlet_white": {
+  "name": "White Singlet",
+  "id": "1ad3e625-e6bd-4646-b69b-8e9a11278315",
+  "lic": "royalty_free",
+  "faces": 6408,
+  "dim": [
+   0.3644,
+   0.2903,
+   0.5813
+  ],
+  "type": "resolution_2K",
+  "url": "https://www.blenderkit.com/api/v1/downloads/d73ed0ca-af1e-4e01-8d05-0f2818e9f273/"
+ },
+ "pouf": {
+  "name": "Pica Ottoman",
+  "id": "0ab0135e-c441-401d-a8bb-298f2377f3c3",
+  "lic": "royalty_free",
+  "faces": 15152,
+  "dim": [
+   0.4017,
+   0.4017,
+   0.4604
+  ],
+  "type": "resolution_2K",
+  "url": "https://www.blenderkit.com/api/v1/downloads/7a3599c6-1f98-4e25-a715-b49137f616e4/"
+ },
+ "board": {
+  "name": "Cutting board",
+  "id": "be4074e5-0616-4492-a68b-cb1b036dd49d",
+  "lic": "royalty_free",
+  "faces": 1166,
+  "dim": [
+   0.2937,
+   0.15,
+   0.019
+  ],
+  "type": "blend",
+  "url": "https://www.blenderkit.com/api/v1/downloads/3a406f15-9783-4da3-8945-8ea2372bb1f5/"
+ },
+ "window_tall": {
+  "name": "Window AL Double Tall Closed",
+  "id": "aa3d9f4e-c72f-4f67-b8dc-79bd716313b1",
+  "lic": "royalty_free",
+  "faces": 11897,
+  "dim": [
+   0.4279,
+   2.3,
+   2.202
+  ],
+  "type": "resolution_2K",
+  "url": "https://www.blenderkit.com/api/v1/downloads/fff9fa24-1b2d-44d5-aa6e-14b4b9e1b28b/"
+ },
+ "window_wide": {
+  "name": "Window AL Double Short",
+  "id": "af2a1e32-6b4d-4fb2-976c-f95374714efe",
+  "lic": "royalty_free",
+  "faces": 1104,
+  "dim": [
+   2.3,
+   0.4497,
+   1.5
+  ],
+  "type": "resolution_2K",
+  "url": "https://www.blenderkit.com/api/v1/downloads/8d3bbf80-9055-4476-a382-7dda9fccd9f1/"
+ },
+ "window_slide": {
+  "name": "Sliding window",
+  "id": "79502872-3300-434e-a339-bd8d14d519ff",
+  "lic": "royalty_free",
+  "faces": 278,
+  "dim": [
+   1.501,
+   0.1,
+   1.0
+  ],
+  "type": "blend",
+  "url": "https://www.blenderkit.com/api/v1/downloads/ebdd6b69-9d1e-4ce6-932e-6bee04af11ba/"
+ },
+ "art_sun": {
+  "name": "Mountain & Sun Wall Decor 25 x 20 x 2",
+  "id": "9c8f03da-6d03-417e-a94d-390864fb9a66",
+  "lic": "royalty_free",
+  "faces": 60,
+  "dim": [
+   0.25,
+   0.2,
+   0.02
+  ],
+  "type": "resolution_2K",
+  "url": "https://www.blenderkit.com/api/v1/downloads/4133a98f-7218-4ea0-80da-47f7f164f4b0/"
+ },
+ "mat_marble2": {
+  "name": "Black Marquina Marble",
+  "id": "8e4b93c8-bc78-442c-b253-923c4764e344",
+  "lic": "royalty_free",
+  "faces": null,
+  "dim": [
+   null,
+   null,
+   null
+  ],
+  "type": "resolution_2K",
+  "url": "https://www.blenderkit.com/api/v1/downloads/66e87e6d-5bd1-4792-809b-59af0b9616a7/"
+ },
  "mat_marble": {
   "name": "Black and Gold Marble Veining",
   "id": "12eae15e-9f74-40e9-877d-2a2dd5dcfcd5",
