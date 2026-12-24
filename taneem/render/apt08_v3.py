@@ -146,7 +146,7 @@ def porc(name,uv=True,size=1.2):
     else:
         mp=t.nodes.new('ShaderNodeMapping');mp.inputs['Scale'].default_value=(1/size,1/size,2/size);L(c.outputs['Object'],mp.inputs[0]);L(mp.outputs[0],i.inputs[0]);i.projection='BOX';i.projection_blend=.05
     L(i.outputs[0],b.inputs['Base Color']);r=t.nodes.new('ShaderNodeMapRange');r.inputs[1].default_value=.4;r.inputs[2].default_value=.9;r.inputs[3].default_value=.40;r.inputs[4].default_value=.24;L(i.outputs[0],r.inputs[0]);L(r.outputs[0],b.inputs['Roughness'])
-    p=t.nodes.new('ShaderNodeBump');p.inputs['Distance'].default_value=.0004;p.inputs['Strength'].default_value=.35;L(i.outputs[0],p.inputs['Height']);L(p.outputs[0],b.inputs['Normal']);return m
+    p=t.nodes.new('ShaderNodeBump');p.inputs['Distance'].default_value=.0004 if uv else .00012;p.inputs['Strength'].default_value=.35 if uv else .15;L(i.outputs[0],p.inputs['Height']);L(p.outputs[0],b.inputs['Normal']);return m
 por=porc('porcelain_60x120');slab=porc('porcelain_slab',False);grout=flat('grout',(.50,.46,.40),.95)
 _lum={}
 def lum(tex):
@@ -327,7 +327,7 @@ def bake():
         nr=[v.normal.copy() for v in m.vertices];kk=float(arg.get('wrk',1))
         for v,q in zip(m.vertices,nr):
             c_=v.co;wp=Vector((N.noise(c_*1.7),N.noise(c_*1.7+Vector((9,3,1))),0));u=Vector((c_.x*1.5+c_.y*.7,c_.y*3.1-c_.x*1.2,c_.z*1.6))+wp*1.3
-            v.co=c_+q*kk*(.017*rg(u)*(.35+.65*max(0,N.noise(c_*1.3+Vector((4,4,0)))+.4))+.0045*rg(u*2.7+wp)+.004*N.noise(c_*6))
+            v.co=c_+q*kk*(.35+.65*min(1,max(0,q.z*1.6)))*(.017*rg(u)*(.35+.65*max(0,N.noise(c_*1.3+Vector((4,4,0)))+.4))+.0045*rg(u*2.7+wp)+.004*N.noise(c_*6))
         m.shade_smooth()
         # شال زيتي مطوي على طرف السرير يتبع نفس تموجات اللحاف
         me=o.data;fs=[p for p in me.polygons if X0+.12<p.center.x+.03*math.sin(p.center.y*2.3)<X0+.62];vs=sorted({i for p in fs for i in p.vertices});ix={k:i for i,k in enumerate(vs)}
@@ -476,7 +476,7 @@ def bed1():
     rugf(6.2,1.64,2.7,2.5,rugm);curtain('y',4.28,4.92,.315,5);curtain('y',6.70,7.30,.315,6);curtain('y',4.85,5.75,.245,7,sheer)
     plant(4.62,.72,.72,30,which='_c') if VIEW!='d' else plant(4.62,.72,.72,30,which='_c')
     picture('art1.png',(6.55,3.185,1.05),(7.2,3.185,1.88),'yy') if 0 else None
-    ac(7.2,3.19,'-y',2.35);track(4.75,2.35,7.55,2.35,(.06,.34,.66,.94),((.44,.56),),30);track(4.75,.95,7.55,.95,(.06,.34,.66,.94),((.44,.56),),30)
+    ac(7.2,3.19,'-y',2.18);track(4.75,2.35,7.55,2.35,(.06,.34,.66,.94),((.44,.56),),30);track(4.75,.95,7.55,.95,(.06,.34,.66,.94),((.44,.56),),30)
 # ===== غرفة النوم الثانية (مكان المجلس) =====
 def bed2():
     bed(3.385,1.62,1.40,wide=2.2);bake()
@@ -541,7 +541,11 @@ _bk=bake
 def bake():
     _bk();cush.clear();duv.clear();colliders.clear();s.frame_set(1)
 for q,f_ in(('L',living),('K',kitchen),('1',bed1),('2',bed2),('E',lambda:bathroom(5.0,1,2.19,3.39,4.8)),('G',lambda:bathroom(5.4,1,1.79,7.29,8.39,False,7)),('S',lambda:bathroom(2.1,-1,1.9,3.99,5.39,seed=11))):
-    if q in ROOMS:f_()
+    if q in ROOMS:
+        was=set(C.objects);f_()
+        if 'blend' in arg: # كل أوضة في مجموعة لوحدها عشان التعديل اليدوي
+            g=bpy.data.collections.new({'L':'Living_Dining','K':'Kitchen','1':'Bedroom_1','2':'Bedroom_2','E':'Bath_Ensuite','G':'Bath_Guest','S':'Bath_Bedroom_2'}[q]);C.children.link(g)
+            for o in [o for o in C.objects if o not in was]:g.objects.link(o);C.objects.unlink(o)
 # الشمس والسماء: الشبابيك على الواجهة الجانبية
 SKY={'n':305,'h':305,'d':305}
 SUN={'n':(.72,-.8,-.34),'h':(.72,-.8,-.34),'d':(-.5,-.8,-.36),'s':(1,.33,-.36),'b':(1,.33,-.36)}
@@ -549,11 +553,11 @@ sd=Vector(SUN.get(VIEW,(1,-.42,-.30))).normalized();light('SUN',(0,0,3),float(ar
 w=bpy.data.worlds.new('w');s.world=w;w.use_nodes=True;t=w.node_tree;bg=t.nodes['Background'];e=t.nodes.new('ShaderNodeTexEnvironment');e.image=img(LIB+'/HDRI/sunset_jhbcentral_4k.hdr' if LIB else R+'ph/h/sunset_jhbcentral.hdr');m=t.nodes.new('ShaderNodeMapping');m.inputs['Rotation'].default_value=(0,0,math.radians(float(arg.get('sky',SKY.get(VIEW,150)))));c=t.nodes.new('ShaderNodeTexCoord');t.links.new(c.outputs['Generated'],m.inputs[0]);t.links.new(m.outputs[0],e.inputs[0]);t.links.new(e.outputs[0],bg.inputs[0]);bg.inputs[1].default_value=float(arg.get('env',4))
 
 for m_ in(gl,gsm,glb):symglass(m_)
-VS={'a':((4.95,7.35,1.35),(1.75,10.3),20),'b':((4.75,10.45,1.35),(1.75,6.2),21),'k':((4.45,5.25,1.40),(6.65,6.45),22),'n':((4.45,2.85,1.30),(7.2,1.25),18),'d':((6.05,2.95,1.35),(3.75,1.15),20),'m':((.45,2.98,1.35),(2.75,1.15),17),'c':((2.95,.55,1.35),(1.05,3.4),18),'e':((5.10,3.62,1.40),(6.55,4.50),14),'g':((5.50,7.40,1.35),(6.75,8.12),15),'s':((1.15,10.5,1.0),(2.95,8.75),32),'h':((5.35,2.75,1.0),(7.45,1.45),34)}
+VS={'a':((4.95,7.35,1.35),(1.75,10.3),20),'b':((4.75,10.45,1.35),(1.75,6.2),21),'k':((4.45,5.25,1.40),(6.65,6.45),22),'n':((4.62,2.80,1.35),(7.2,1.35),18),'d':((6.05,2.95,1.35),(3.75,1.15),20),'m':((.45,2.98,1.35),(2.75,1.02),17),'c':((2.95,.55,1.35),(1.05,3.4),18),'e':((5.10,3.62,1.40),(6.55,4.50),14),'g':((5.50,7.40,1.35),(6.75,8.12),15),'s':((1.15,10.5,1.0),(2.95,8.75),32),'h':((5.35,2.75,1.0),(7.45,1.45),34)}
 FOC={'a':3.0,'b':3.6,'k':2.2,'n':2.9,'d':2.6,'m':2.5,'c':2.8,'e':1.5,'g':1.3,'s':1.25,'h':2.2}
 for k,(p,q,ln) in VS.items():
     if VIEW in(k,'all'):
-        cc=bpy.data.cameras.new('cam_'+k);co=bpy.data.objects.new('cam_'+k,cc);C.objects.link(co);s.camera=co;co.location=(p[0],-p[1],p[2]);co.rotation_euler=(Vector((q[0],-q[1],p[2]))-co.location).to_track_quat('-Z','Y').to_euler();co.rotation_euler.x=math.radians(90);cc.shift_y=-.05 if k not in 'eg' else -.09;cc.lens=ln;cc.clip_start=.02;cc.dof.use_dof=True;cc.dof.focus_distance=FOC[k];cc.dof.aperture_fstop=float(arg.get('f',2.8 if k in 'sh' else 2.0));cc.dof.aperture_blades=9
+        cc=bpy.data.cameras.new('cam_'+k);co=bpy.data.objects.new('cam_'+k,cc);C.objects.link(co);s.camera=co;co.location=(p[0],-p[1],p[2]);co.rotation_euler=(Vector((q[0],-q[1],p[2]))-co.location).to_track_quat('-Z','Y').to_euler();co.rotation_euler.x=math.radians(90);cc.shift_y=-.09 if k in 'eg' else -.01 if k=='n' else -.05;cc.lens=ln;cc.clip_start=.02;cc.dof.use_dof=True;cc.dof.focus_distance=FOC[k];cc.dof.aperture_fstop=float(arg.get('f',2.8 if k in 'sh' else 2.0));cc.dof.aperture_blades=9
         if k in 'sh':co.rotation_euler.x=math.radians(82);cc.shift_y=0
 r=s.render;r.engine='CYCLES';cy=s.cycles;cy.samples=SPP;cy.use_adaptive_sampling=True;cy.adaptive_threshold=float(arg.get('th',.018));cy.use_denoising=True;cy.denoiser='OPENIMAGEDENOISE';cy.max_bounces=12;cy.diffuse_bounces=6;cy.transparent_max_bounces=24;cy.sample_clamp_indirect=6;cy.caustics_reflective=False;cy.blur_glossy=.5
 if arg.get('dev')=='GPU':
@@ -563,7 +567,7 @@ if arg.get('dev')=='GPU':
     if 'tile' in arg:cy.use_auto_tile=True;cy.tile_size=int(arg['tile'])
 if 'vs' in arg:cy.texture_limit_render=arg['vs']
 if 't' in arg:r.threads_mode='FIXED';r.threads=int(arg['t'])
-r.resolution_x=W;r.resolution_y=int(W*10/16);vs=s.view_settings;vs.view_transform='AgX';vs.look='AgX - Medium High Contrast';vs.exposure=float(arg.get('ev',.45))+{'k':.55,'d':.25,'e':.2,'g':.2}.get(VIEW,0);vs.use_white_balance=True;vs.white_balance_temperature=float(arg.get('wb',6000));vs.white_balance_tint=8;r.filepath=os.path.abspath(OUT);r.image_settings.file_format='PNG'
+r.resolution_x=W;r.resolution_y=int(W*10/16);vs=s.view_settings;vs.view_transform='AgX';vs.look='AgX - Medium High Contrast';vs.exposure=float(arg.get('ev',.45))+{'k':.95,'d':.25,'e':.2,'g':.2}.get(VIEW,0);vs.use_white_balance=True;vs.white_balance_temperature=float(arg.get('wb',6000));vs.white_balance_tint=8;r.filepath=os.path.abspath(OUT);r.image_settings.file_format='PNG'
 if 'blend' in arg:
     bpy.ops.outliner.orphans_purge(do_recursive=True);bpy.ops.wm.save_as_mainfile(filepath=os.path.abspath(arg['blend']),compress=True)
 if 'nor' not in arg:bpy.ops.render.render(write_still=True)
