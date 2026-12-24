@@ -70,6 +70,23 @@ def bar(name,k,out,led=None):
         if led and 'lamp' in sl.material.name.lower():sl.link='OBJECT';sl.material=led
         elif not led:sl.link='OBJECT';sl.material=metalb
     return o
+ORIG='E:/تنيم/3D/Taneem View/interior/apt08/Apt08_final.blend'
+def orig(rx,skip='sled frame'):
+    """قطع من ملف الشقة الأصلي في مكانها بالظبط"""
+    if not os.path.exists(ORIG):print('NO ORIG');return []
+    with bpy.data.libraries.load(ORIG,link=False) as (A,B):B.objects=[n for n in A.objects if re.search(rx,n) and not re.search(skip,n)]
+    L=[o for o in B.objects if o]
+    for o in list(L):
+        p=o.parent
+        while p and p not in L:L.append(p);p=p.parent
+    for o in L:
+        if not o.users_collection:C.objects.link(o)
+        o.hide_render=o.hide_viewport=False;o.animation_data_clear()
+    bpy.context.view_layer.update();print('ORIG',rx[:30],len(L));return L
+def clearglass(m):
+    """زجاج يعدّي ضوء الشمس والسما من غير ضل غلط"""
+    t=m.node_tree;out=next(n for n in t.nodes if n.type=='OUTPUT_MATERIAL');src=out.inputs[0].links[0].from_socket;lp=t.nodes.new('ShaderNodeLightPath');mx=t.nodes.new('ShaderNodeMath');mx.operation='MAXIMUM';tr=t.nodes.new('ShaderNodeBsdfTransparent');tr.inputs[0].default_value=(.93,.95,.94,1);mi=t.nodes.new('ShaderNodeMixShader')
+    t.links.new(lp.outputs['Is Shadow Ray'],mx.inputs[0]);t.links.new(lp.outputs['Is Diffuse Ray'],mx.inputs[1]);t.links.new(mx.outputs[0],mi.inputs[0]);t.links.new(src,mi.inputs[1]);t.links.new(tr.outputs[0],mi.inputs[2]);t.links.new(mi.outputs[0],out.inputs[0])
 # ===== وحدات المطبخ: قطع حقيقية من موديل kitchen_walnut بتتركب على مقاس الحوائط =====
 def islands():
     o=grab(BKP('kitchen_walnut'),lambda x:x=='Kitchen cabinet')[0];me=o.data;M=o.matrix_basis;co=[M@v.co for v in me.vertices];pa=list(range(len(co)))
@@ -131,10 +148,10 @@ def kitchen():
     put('hood_insert',5.96,S_-.02,1.440,'N')
     # الأجهزة على الرخام
     put('microwave_b',5.93,E_-.02,.90,'W');put('coffee_black',5.36,S_-.05,.90,'N');put('knives',6.42,S_-.05,.90,'N');put('decor_ribbed',6.88,S_-.06,.90,'N',.8);put('board',5.52,S_-.03,.90,'N',1.0) if 0 else None
-    track(5.62,5.75,6.5,5.75)
+    track(6.5,5.25,6.5,6.25);track(5.55,6.45,6.25,6.45,e=16)
 # ===== أبواب وشبابيك =====
-def door(face,u,at,w):
-    M=put('door_flush',u,at,0,face,size=(w+.012,None,D+.006),only='Edging|Door Leaf|^Hinge')
+def door(face,u,at,w,latch):
+    M=put('door_flush',u,at,0,face,size=(w+.004,None,D+.006),only='Edging|Door Leaf')
     r=M[0]
     while r.parent:r=r.parent
     # وش الباب على نفس مستوى الحائط والمقبض بس هو البارز
@@ -147,14 +164,19 @@ def door(face,u,at,w):
             me.uv_layers.active=l;l.active_render=True;[o.modifiers.remove(q) for q in list(o.modifiers) if q.type=='NODES'] ;o.data.materials.clear();o.data.materials.append(wood)
     rec('door_'+face,M)
     # أوكرة وردة مربعة سودا
-    sg={'S':1,'N':-1,'E':-1,'W':1}[face];o_={'S':-1,'N':1,'E':-1,'W':1}[face];paint(put('door_square',u+sg*(-w/2+.115),at+o_*.115,.97,face,only='^handle'),metalb)
+    sg={'S':1,'N':-1,'E':-1,'W':1}[face];o_={'S':-1,'N':1,'E':-1,'W':1}[face];h=put('door_square',u+latch*(w/2-.115),at+o_*.115,1.0,face,only='^handle');paint(h,metalb)
+    if latch==sg:
+        r=h[0];q=u+latch*(w/2-.115)
+        while r.parent:r=r.parent
+        X=face in'NS';r.matrix_world=Matrix.Translation((2*q,0,0) if X else (0,-2*q,0))@Matrix.Diagonal((-1,1,1,1) if X else (1,-1,1,1))@r.matrix_world
 def doors():
-    for f,u,at,w in(('S',4.155,3.39,.79),('N',4.155,3.19,.79),('S',5.495,3.39,.71),('N',5.495,3.19,.71),('S',2.85,3.99,.90),('N',2.85,3.80,.90),('W',7.93,5.19,.76),('E',7.93,5.40,.76),('W',9.76,5.19,.90),('E',4.65,2.30,.70),('W',4.65,2.10,.70)):door(f,u,at,w)
+    # المقاسات وناحية القفل من ملف الشقة الأصلي
+    for f,u,at,w,l in(('S',4.15,3.39,.90,1),('N',4.15,3.19,.90,1),('S',5.49,3.39,.80,-1),('N',5.49,3.19,.80,-1),('S',2.85,3.99,1.0,-1),('N',2.85,3.80,1.0,-1),('W',7.93,5.19,.80,1),('E',7.93,5.40,.80,1),('W',9.78,5.19,1.0,-1),('E',4.49,2.30,.80,1),('W',4.49,2.10,.80,1)):door(f,u,at,w,l)
 def plates(face,u,at,sockets=1):
     put('switch_black',u,at,1.215,face,up='y');put('switch_black',u,at,1.120,face,up='y')
     if sockets:paint(put('socket_uk',u,at,1.025,face,up='y'),blackplate)
 def switches():
-    for f,u,at in(('S',4.70,3.39),('N',4.70,3.19),('N',6.0,3.19),('N',2.285,3.80),('W',10.34,5.19),('W',7.42,5.19),('E',4.16,2.30)):plates(f,u,at)
+    for f,u,at in(('S',4.70,3.39),('N',4.70,3.19),('N',4.985,3.19),('N',2.25,3.80),('W',9.18,5.19),('W',8.43,5.19),('E',4.99,2.30)):plates(f,u,at)
     for u in(5.50,6.42):paint(put('socket_uk',u,7.078,1.14,'N',up='y'),blackplate)
     paint(put('socket_uk',2.62,10.876,.72,'N',up='y'),blackplate)
 def joints(face,at,a,b,skip=(),pitch=1.2):
@@ -165,19 +187,12 @@ def joints(face,at,a,b,skip=(),pitch=1.2):
         u=a+(b-a)*i/n
         if not any(p-.06<u<q+.06 for p,q in skip):P_(u-.003,u+.003,0,H-.01)
 def walls_detail():
-    joints('S',5.59,.44,3.6);joints('W',5.19,7.29,10.88,((7.55,8.31),(9.31,10.21),(8.35,9.15)));joints('S',3.39,3.6,4.8,((3.76,4.55),));joints('W',4.8,3.39,4.99);joints('E',3.6,3.39,5.59,((4.7,4.8),))
-    joints('N',10.88,3.82,5.19);joints('N',3.19,4.21,7.99,((5.14,5.85),(6.3,7.15)));joints('W',7.99,.2,3.19);joints('E',3.6,2.45,3.19)
+    joints('S',5.59,.44,3.6);joints('W',5.19,7.29,10.88,((7.53,8.33),(9.28,10.28),(8.37,8.49),(9.12,9.24)));joints('S',3.39,3.6,4.8,((3.7,4.6),));joints('W',4.8,3.39,4.99);joints('E',3.6,3.39,5.59,((4.7,4.8),))
+    joints('N',10.88,3.82,5.19);joints('N',3.19,4.21,7.99,((5.09,5.89),(4.9,5.05)));joints('W',7.99,.2,3.19);joints('E',3.6,2.45,3.19)
     joints('S',.2,1.62,3.4,((2.0,2.7),));joints('W',3.4,.2,3.8);joints('E',.2,1.62,3.19)
 def windows():
-    fr=metalb
-    def one(ax,a,b,z0,z1,tall):
-        r=put('window_slide',(a+b)/2,.03,z0,'S' if ax=='y' else 'E',size=(b-a,.10,z1-z0)) if not tall else tallw(ax,a,b,z0,z1)
-        paint(r,fr,'branca')
-    def tallw(ax,a,b,z0,z1):
-        PRE['r']=Matrix.Rotation(math.pi/2,4,'Y');return put('window_slide',(a+b)/2,.03,z0,'S' if ax=='y' else 'E',up='r',size=(b-a,.10,z1-z0))
+    W=orig(r'^Window \| ');[clearglass(m) for m in {x for o in W if o.type=='MESH' for x in o.data.materials if x and 'Glass' in x.name}]
     for ax,a,b,z0,z1 in WINS:
-        n=2 if b-a>1.5 else 1
-        for i in range(n):one(ax,a+(b-a)*i/n,a+(b-a)*(i+1)/n,z0,z1,z0<.1)
         light('AREA',(-.03,-(a+b)/2,(z0+z1)/2) if ax=='x' else ((a+b)/2,.03,(z0+z1)/2),1,(1,1,1),(0,math.radians(-90),0) if ax=='x' else (math.radians(-90),0,0),shape='RECTANGLE',**(dict(size=z1-z0,size_y=b-a) if ax=='x' else dict(size=b-a,size_y=z1-z0))).data.cycles.is_portal=True
 # ===== ستائر بيج سادة من موديل الستارة =====
 _cv={}
@@ -234,38 +249,37 @@ def dressing(u,back,face,w):
 # ===== الصالة والسفرة =====
 def living():
     tiles('tv_panel',(1.42,-10.878,0),(1,0,0),(0,0,1),2.4,2.9,seed=9)
-    paint(put('tvunit',2.62,10.875,.30,'N',up='y',size=(2.35,.34,.30)),wood,'^Black wood');put('tv',2.62,10.86,.602,'N')
-    for o in load(BKP('living_sofa_beige_velvet'),(2.72,-8.72,0),0,1,drop=lambda o:re.match('cushion.0(09|11|12)|throw.003',o.name)):
+    paint(put('tvunit',2.70,10.875,.28,'N',up='y',size=(3.4,.42,.32)),wood,'^Black wood');put('tv',2.70,10.865,1.02,'N',.86)
+    for o in load(BKP('living_sofa_beige_velvet'),(2.76,-8.63,0),0,1,drop=lambda o:re.match('cushion.0(09|11|12)|throw.003',o.name)):
         m_={'cushion.013':olivev,'cushion.010':rust}.get(o.name[:11])
         if m_:o.data.materials.clear();o.data.materials.append(m_)
-    rug(2.7,9.45,3.2,2.3);stand('coffee_travertine',2.62,9.80,.02);stand('decor_ribbed',2.62,9.80,.372,20,.8);stand('decor_candles',2.42,9.62,.372,30)
-    load(BKP('lounge_chair_william'),(.98,-9.45,0),22,1);stand('plant_bird2',1.0,10.36,0,0,.88);stand('plant_tropic',4.66,10.42,0,40,.72)
-    stand('decor_vases',1.60,10.70,.602,0,.52);P3('carved_wooden_plate',3.62,10.72,.602,0,.9)
-    for a,b,q in((5.98,6.42,1),(7.47,7.92,-1),(8.94,9.39,1),(10.40,10.80,-1)):curtain('x',a,b,.325,flip=q)
-    stand('floorlamp',.70,8.72,0,0,1.08);light('POINT',(.70,-8.72,1.42),8,(1,.64,.38),shadow_soft_size=.04)
-    stand('table_round',2.55,6.85);stand('decor_vases',2.55,6.85,.733,15,.8)
-    for dx,dy,r_ in((0,.76,0),(.76,0,90),(-.76,0,270),(0,-.76,180)):
-        for o in load(BKP('dining_chair_upholstered'),(2.55+dx,-6.85-dy,0),r_+180,1):
+    rug(2.7,9.70,3.4,1.8);stand('coffee_travertine',2.70,9.92,.0)
+    for o in orig(r'^Decor \| Coffee table'):o.location.z+=.0
+    orig(r'^Decor \| (Dining bowl|Ledge|Living plant|TV unit)|^Dining \| Floating ledge|^Living \| Lounge chair William 1|^Skirting shadow \| Living')
+    for a,b,q in((5.95,6.39,1),(7.51,7.95,-1),(8.90,9.32,1),(10.36,10.78,-1)):curtain('x',a,b,.325,flip=q)
+    stand('floorlamp',.56,9.05,0,0,1.12);light('POINT',(.56,-9.05,1.46),8,(1,.64,.38),shadow_soft_size=.11)
+    paint(stand('table_round',2.55,6.87,size=(1.0,1.0,.75)),wood,'marble')
+    for dx,dy,r_ in((0,.68,0),(.68,0,90),(-.68,0,270),(0,-.68,180)):
+        for o in load(BKP('dining_chair_upholstered'),(2.55+dx,-6.87-dy,0),r_+180,1):
             for sl in o.material_slots:
                 m=sl.material
                 if 'Cushion' in m.name:sl.link='OBJECT';sl.material=olive
                 elif m.name.startswith('Leg'):sl.link='OBJECT';sl.material=metalb
-    put('art_ink',2.35,5.59,1.15,'S',1.25,up='y');put('art_ink',3.45,5.59,1.15,'S',1.25,up='y') if 0 else None;put('art_sun',8.82,5.19,1.25,'W',2.4,up='y')
-    put('ac_split',1.15,5.59,2.42,'S',up='y');track(1.75,6.0,1.75,10.3);track(3.65,6.0,3.65,10.3);track(4.2,3.65,4.2,5.3)
+    put('ac_split',1.15,5.59,2.42,'S',up='y');track(1.45,6.87,3.65,6.87);track(.8,7.785,4.6,7.785);track(.55,9.87,4.85,9.87);track(4.195,3.85,4.195,5.05)
 def bed1():
     put('bed_soft',1.695,7.90,0,'W',drop='^Frame|^Plane');bedlight(7.95,.78,2.61)
     for u in(.47,2.92):put('nightstand_float',u,7.985,.24,'W',.70,up='y',drop='^Book')
     lampon(7.86,.38,.487);lampon(7.86,2.83,.487);dressing(1.45,3.605,'E',1.96)
     rug(6.25,1.695,2.9,2.5);stand('pouf',5.15,2.55,0);stand('plant_bird2',4.72,.98,0,60,.72)
     curtain('y',4.28,4.92,.325);curtain('y',6.70,7.30,.325,flip=-1);curtain('y',4.90,6.72,.24,True)
-    put('art_ink',6.75,3.19,1.2,'N',1.05,up='y');put('ac_split',7.35,3.19,2.42,'N',up='y');track(4.75,2.35,7.55,2.35);track(4.75,.95,7.55,.95)
+    put('ac_split',7.35,3.19,2.42,'N',up='y');track(4.9,.7,4.9,2.7);track(7.15,.42,7.55,.42,e=10);track(7.15,2.97,7.55,2.97,e=10)
 def bed2():
     put('bed_gamma',1.62,3.31,0,'W');bedlight(3.355,.72,2.52,.82)
     for u in(.44,2.80):put('nightstand_float',u,3.395,.24,'W',.64,up='y',drop='^Book')
     lampon(3.27,.35,.466,.8);lampon(3.27,2.71,.466,.8);dressing(1.19,3.795,'N',1.95)
     rug(1.75,1.62,2.3,2.4);stand('pouf',.75,2.35,0);stand('plant_bird2',.95,.95,0,120,.70)
     curtain('y',.98,1.55,.325);curtain('x',.98,1.55,.325,flip=-1)
-    put('art_ink',2.35,.2,1.2,'S',1.0,up='y');put('ac_split',2.35,.2,2.45,'S',up='y');track(.95,1.62,3.1,1.62,e=26)
+    put('ac_split',2.35,.2,2.45,'S',up='y');track(1.795,.75,1.795,2.85,e=26)
 # ===== الحمامات =====
 def bathtiles(xa,xb,y0,yw,Zc,gaps,seed):
     """نفس البورسلين على كل الحوائط، gaps: فتحات الأبواب (حائط، من، إلى)"""

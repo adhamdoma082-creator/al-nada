@@ -146,9 +146,9 @@ def porc(name,uv=True,size=1.2):
     if uv:L(c.outputs['UV'],i.inputs[0])
     else:
         mp=t.nodes.new('ShaderNodeMapping');mp.inputs['Scale'].default_value=(1/size,1/size,2/size);L(c.outputs['Object'],mp.inputs[0]);L(mp.outputs[0],i.inputs[0]);i.projection='BOX';i.projection_blend=.05
-    L(i.outputs[0],b.inputs['Base Color']);r=t.nodes.new('ShaderNodeMapRange');r.inputs[1].default_value=.4;r.inputs[2].default_value=.9;r.inputs[3].default_value=.40;r.inputs[4].default_value=.24;L(i.outputs[0],r.inputs[0]);L(r.outputs[0],b.inputs['Roughness'])
+    L(i.outputs[0],b.inputs['Base Color']);r=t.nodes.new('ShaderNodeMapRange');r.inputs[1].default_value=.4;r.inputs[2].default_value=.9;r.inputs[3].default_value=.30;r.inputs[4].default_value=.15;L(i.outputs[0],r.inputs[0]);L(r.outputs[0],b.inputs['Roughness'])
     p=t.nodes.new('ShaderNodeBump');p.inputs['Distance'].default_value=.0004 if uv else .00012;p.inputs['Strength'].default_value=.35 if uv else 0;L(i.outputs[0],p.inputs['Height']);L(p.outputs[0],b.inputs['Normal']);return m
-por=porc('porcelain_60x120');slab=porc('porcelain_slab',False);grout=flat('grout',(.30,.262,.215),.95)
+por=porc('porcelain_60x120');slab=porc('porcelain_slab',False);grout=flat('grout',(.36,.31,.25),.95)
 _lum={}
 def lum(tex):
     # متوسط وتباين صورة القماش عشان اللون المطلوب يطلع مظبوط مهما كانت الصورة
@@ -195,12 +195,12 @@ def tiles(name,o,u,v,W_,H_,tw=1.2,th=.6,gap=.003,seed=1):
         j+=1
     mesh(name,V,F,por,uv=U);mesh(name+'_grout',[o,o+u*W_,o+u*W_+v*H_,o+v*H_],[(0,1,2,3)],grout)
 # حوائط بملمس الكتان زي صورة الموقع، بنفس درجة جوتن 1928
-if LIB:wall=fabric('wall_linen_1928',(.70,.655,.575),.42,sheen=.05,var=.11,bump=.0007)
+if LIB:wall=fabric('wall_linen_1928',(.70,.655,.575),.40,sheen=.05,var=.20,bump=.0016)
 tiles('floor',(0,-11.1,0),(0,1,0),(-1,0,0),0,0) if 0 else None
 tiles('floor',(8.2,-11.1,0),(0,1,0),(-1,0,0),11.1,8.2,seed=5)
 pb('floor_slab',(0,0,-.1,8.2,11.1,-.004),grout)
 # ===== الجدران: لون واحد للشقة كلها =====
-for k in [(.2,10.88,0,5.4,11.1,T),(3.4,.2,0,3.6,3.99,T),(.2,3.8,0,2.4,3.99,T),(3.3,3.8,0,3.4,3.99,T),(2.4,3.8,D,3.3,3.99,T),(3.6,3.19,0,3.76,3.39,T),(4.55,3.19,0,5.14,3.39,T),(5.85,3.19,0,8,3.39,T),(3.76,3.19,D,4.55,3.39,T),(5.14,3.19,D,5.85,3.39,T),(7.99,.2,0,8.2,3.39,T),(7.19,3.39,0,7.4,8.6,T),(4.8,3.39,0,5,4.99,T),(5,4.8,0,7.19,4.99,T),(5.19,7.09,0,7.19,7.29,T),(5.19,7.29,0,5.4,11.1,T),(5.4,8.39,0,7.19,8.6,T),(2.1,3.99,0,2.3,5.4,T),(.2,5.39,0,3.40,5.59,T),(3.40,4.8,0,3.6,5.59,T)]:pb('wall',k,wall)
+for k in [(.2,10.88,0,5.4,11.1,T),(3.4,.2,0,3.6,3.99,T),(.2,3.8,0,2.35,3.99,T),(3.35,3.8,0,3.4,3.99,T),(2.35,3.8,D,3.35,3.99,T),(3.6,3.19,0,3.7,3.39,T),(4.6,3.19,0,5.09,3.39,T),(5.89,3.19,0,8,3.39,T),(3.7,3.19,D,4.6,3.39,T),(5.09,3.19,D,5.89,3.39,T),(7.99,.2,0,8.2,3.39,T),(7.19,3.39,0,7.4,8.6,T),(4.8,3.39,0,5,4.99,T),(5,4.8,0,7.19,4.99,T),(5.19,7.09,0,7.19,7.29,T),(5.19,7.29,0,5.4,11.1,T),(5.4,8.39,0,7.19,8.6,T),(2.1,3.99,0,2.3,5.4,T),(.2,5.39,0,3.40,5.59,T),(3.40,4.8,0,3.6,5.59,T)]:pb('wall',k,wall)
 # الشبابيك
 lw=[(6.35,7.55),(9.3,10.5)]
 for k in [(0,1.0,0,.2,6.35,T),(0,7.55,0,.2,9.3,T),(0,10.5,0,.2,11.1,T),(1.0,0,0,4.8,.2,T),(6.8,0,0,8.2,.2,T),(0,0,2.9,.2,1.0,T),(.2,0,2.9,1.0,.2,T),(4.8,0,2.9,6.8,.2,T)]+[(0,a,0,.2,b,1.2) for a,b in lw]+[(0,a,2.4,.2,b,T) for a,b in lw]:pb('ext_wall',k,wall)
@@ -220,7 +220,9 @@ def sky(name,hdr,strength,az=None):
     if az is not None:
         i=e.image.copy();i.scale(1024,512);a=np.array(i.pixels[:]).reshape(512,1024,4)[:,:,:3].sum(2);bpy.data.images.remove(i);y,x=np.unravel_index(a.argmax(),a.shape);q=2*math.pi*((x+.5)/1024-.5);azs=math.degrees(math.atan2(math.sin(q),-math.cos(q)));rot=azs-az;print('SUN',name,'elev',round((y+.5)/512*180-90,1),'rot',round(rot,1))
     m=t.nodes.new('ShaderNodeMapping');m.inputs['Rotation'].default_value=(0,0,math.radians(rot));c=t.nodes.new('ShaderNodeTexCoord');t.links.new(c.outputs['Generated'],m.inputs[0]);t.links.new(m.outputs[0],e.inputs[0]);t.links.new(e.outputs[0],bg.inputs[0]);bg.inputs[1].default_value=strength;return w
-s.world=sky('Day_sky','kloofendal_43d_clear_puresky',1.0,200);night_w=sky('Night_sky','rogland_clear_night',1.0)
+s.world=sky('Day_sky','kloofendal_43d_clear_puresky',3.5,200);night_w=sky('Night_sky','rogland_clear_night',1.0)
+# شمس بنفس اتجاه شمس السما المصورة (الصورة بتقص شدتها) وفي مشهد النهار بس
+C=bpy.data.collections.new('Sun_Day');s.collection.children.link(C);SA,SE=math.radians(200),math.radians(43.1);light('SUN',(-6,-8,8),float(arg.get('sun',14)),(1,.90,.77),(-Vector((math.cos(SE)*math.cos(SA),math.cos(SE)*math.sin(SA),math.sin(SE)))).to_track_quat('-Z','Y').to_euler(),angle=math.radians(.53))
 
 VS={'a':((4.95,7.35,1.35),(1.75,10.3),20),'b':((4.75,9.55,1.35),(1.75,6.2),21),'k':((4.45,5.25,1.40),(6.65,6.45),22),'n':((4.62,2.80,1.35),(7.2,1.35),18),'d':((6.05,2.95,1.35),(3.75,1.15),20),'m':((.45,2.98,1.35),(2.75,1.02),17),'c':((2.95,.55,1.35),(1.05,3.4),18),'e':((5.10,3.62,1.40),(6.55,4.50),14),'g':((5.50,7.40,1.35),(6.75,8.12),15),'s':((1.78,10.35,1.0),(2.95,8.75),32),'h':((5.35,2.75,1.0),(7.45,1.45),34)}
 FOC={'a':3.0,'b':3.6,'k':2.2,'n':2.9,'d':2.6,'m':2.5,'c':2.8,'e':1.5,'g':1.3,'s':1.25,'h':2.2}
@@ -228,6 +230,8 @@ for k,(p,q,ln) in VS.items():
     if VIEW in(k,'all'):
         cc=bpy.data.cameras.new('cam_'+k);co=bpy.data.objects.new('cam_'+k,cc);C.objects.link(co);s.camera=co;co.location=(p[0],-p[1],p[2]);co.rotation_euler=(Vector((q[0],-q[1],p[2]))-co.location).to_track_quat('-Z','Y').to_euler();co.rotation_euler.x=math.radians(90);cc.shift_y=-.09 if k in 'eg' else -.01 if k=='n' else -.05;cc.lens=ln;cc.clip_start=.02;cc.dof.use_dof=True;cc.dof.focus_distance=FOC[k];cc.dof.aperture_fstop=float(arg.get('f',2.8 if k in 'sh' else 2.0));cc.dof.aperture_blades=9
         if k in 'sh':co.rotation_euler.x=math.radians(82);cc.shift_y=0
+C=bpy.data.collections['Living_Dining']
+for o in orig(r'^CAM 02 '):o.name='cam_l'
 r=s.render;r.engine='CYCLES';cy=s.cycles;cy.samples=SPP;cy.use_adaptive_sampling=True;cy.adaptive_threshold=float(arg.get('th',.018));cy.use_denoising=True;cy.denoiser='OPENIMAGEDENOISE';cy.max_bounces=12;cy.diffuse_bounces=6;cy.transparent_max_bounces=24;cy.sample_clamp_indirect=6;cy.caustics_reflective=False;cy.blur_glossy=.5
 if arg.get('dev')=='GPU':
     pf=bpy.context.preferences.addons['cycles'].preferences;pf.compute_device_type='OPTIX';pf.get_devices()
@@ -236,7 +240,7 @@ if arg.get('dev')=='GPU':
     if 'tile' in arg:cy.use_auto_tile=True;cy.tile_size=int(arg['tile'])
 if 'vs' in arg:cy.texture_limit_render=arg['vs']
 if 't' in arg:r.threads_mode='FIXED';r.threads=int(arg['t'])
-r.resolution_x=W;r.resolution_y=int(W*10/16);vs=s.view_settings;vs.view_transform='AgX';vs.look='AgX - Medium High Contrast';vs.exposure=float(arg.get('ev',.45))+{'k':.95,'d':.25,'e':.2,'g':.2}.get(VIEW,0);vs.use_white_balance=True;vs.white_balance_temperature=float(arg.get('wb',6000));vs.white_balance_tint=8;r.filepath=os.path.abspath(OUT);r.image_settings.file_format='PNG'
+r.resolution_x=W;r.resolution_y=int(W*10/16);vs=s.view_settings;vs.view_transform='AgX';vs.look='AgX - Medium High Contrast';vs.exposure=float(arg.get('ev',1.0))+{'k':.95,'d':.25,'e':.2,'g':.2}.get(VIEW,0);vs.use_white_balance=True;vs.white_balance_temperature=float(arg.get('wb',6000));vs.white_balance_tint=8;r.filepath=os.path.abspath(OUT);r.image_settings.file_format='PNG'
 if 'blend' in arg:
     # يفتح جاهز للمعاينة: السقف مخفي في الفيو بس، ووضع Material Preview، وتخفيف للعرض من غير ما يأثر على الرندر
     lc=bpy.context.view_layer.layer_collection.children.get('Ceiling')
@@ -247,7 +251,7 @@ if 'blend' in arg:
             for sp in ar.spaces:
                 if sp.type=='VIEW_3D':sp.shading.type='MATERIAL';sp.clip_start=.05;sp.overlay.show_extras=False;sp.overlay.show_floor=False;sp.region_3d.view_location=(4,-5.5,0);sp.region_3d.view_distance=15;sp.region_3d.view_rotation=Euler((math.radians(35),0,0)).to_quaternion()
     print('SCREENS',len(bpy.data.screens))
-    s.name='Taneem_Day';night_w.use_fake_user=True;bpy.ops.outliner.orphans_purge(do_recursive=True);s2=s.copy();s2.name='Taneem_Night';s2.use_fake_user=True;s2.world=night_w;s2.view_settings.exposure=1.2;print('SCENES',[q.name for q in bpy.data.scenes]);bpy.ops.wm.save_as_mainfile(filepath=os.path.abspath(arg['blend']),compress=True)
+    s.name='Taneem_Day';night_w.use_fake_user=True;bpy.ops.outliner.orphans_purge(do_recursive=True);s2=s.copy();s2.name='Taneem_Night';s2.use_fake_user=True;s2.collection.children.unlink(bpy.data.collections['Sun_Day']);s2.world=night_w;s2.view_settings.exposure=1.2;print('SCENES',[q.name for q in bpy.data.scenes]);bpy.ops.wm.save_as_mainfile(filepath=os.path.abspath(arg['blend']),compress=True)
 if 'nor' not in arg:bpy.ops.render.render(write_still=True)
 
 print('DONE',VIEW,round(_t.time()-_T0,1),'s')
