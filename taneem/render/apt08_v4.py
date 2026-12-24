@@ -148,7 +148,7 @@ def porc(name,uv=True,size=1.2):
         mp=t.nodes.new('ShaderNodeMapping');mp.inputs['Scale'].default_value=(1/size,1/size,2/size);L(c.outputs['Object'],mp.inputs[0]);L(mp.outputs[0],i.inputs[0]);i.projection='BOX';i.projection_blend=.05
     L(i.outputs[0],b.inputs['Base Color']);r=t.nodes.new('ShaderNodeMapRange');r.inputs[1].default_value=.4;r.inputs[2].default_value=.9;r.inputs[3].default_value=.40;r.inputs[4].default_value=.24;L(i.outputs[0],r.inputs[0]);L(r.outputs[0],b.inputs['Roughness'])
     p=t.nodes.new('ShaderNodeBump');p.inputs['Distance'].default_value=.0004 if uv else .00012;p.inputs['Strength'].default_value=.35 if uv else 0;L(i.outputs[0],p.inputs['Height']);L(p.outputs[0],b.inputs['Normal']);return m
-por=porc('porcelain_60x120');slab=porc('porcelain_slab',False);grout=flat('grout',(.50,.46,.40),.95)
+por=porc('porcelain_60x120');slab=porc('porcelain_slab',False);grout=flat('grout',(.30,.262,.215),.95)
 _lum={}
 def lum(tex):
     # متوسط وتباين صورة القماش عشان اللون المطلوب يطلع مظبوط مهما كانت الصورة
@@ -179,7 +179,7 @@ drape=fabric('curtain_beige',(.66,.585,.475),.45,.965,.8);terry=pbr('terry','cur
 led=lambda n,e,c=(1,.70,.42):emit(n,c,e)
 cove=led('curtain_led',22);bedled=led('bed_led',75);dressled=led('dressing_led',16,(1,.76,.52));diff=emit('track_diffuser',(1,.86,.70),18)
 # ===== بلاط 60×120 بفواصل حقيقية =====
-def tiles(name,o,u,v,W_,H_,tw=1.2,th=.6,gap=.002,seed=1):
+def tiles(name,o,u,v,W_,H_,tw=1.2,th=.6,gap=.003,seed=1):
     o,u,v=Vector(o),Vector(u),Vector(v);n=u.cross(v)*(1 if abs(u.cross(v).z)>.5 else -1);r=random.Random(seed);V=[];F=[];U=[]
     j=0
     while j*th<H_-1e-4:
@@ -189,7 +189,7 @@ def tiles(name,o,u,v,W_,H_,tw=1.2,th=.6,gap=.002,seed=1):
             if a1>a0 and b1>b0:
                 fx,fy=r.random()<.5,r.random()<.5;k=len(V);lift=r.uniform(0,.00025)
                 for a,b in((a0,b0),(a1,b0),(a1,b1),(a0,b1)):
-                    V.append(o+u*a+v*b+n*(.0012+lift));s_=(a-i*tw)/tw;t_=(b-j*th)/th;U.append((1-s_ if fx else s_,1-t_ if fy else t_))
+                    V.append(o+u*a+v*b+n*(.002+lift));s_=(a-i*tw)/tw;t_=(b-j*th)/th;U.append((1-s_ if fx else s_,1-t_ if fy else t_))
                 F.append((k,k+1,k+2,k+3))
             i+=1
         j+=1
@@ -211,13 +211,16 @@ WINS+=[('y',4.8,6.8,.0,2.9),('x',.08,1.0,.0,2.9),('y',.08,1.0,.0,2.9)]
 pb('slab_top',(0,0,T,8.2,11.1,T+.1),ceil)
 for k in [(.44,5.45,H,8.2,11.1,T),(2.2,3.9,H,8.2,5.45,T),(3.5,.44,H,8.2,3.9,T),(.44,.44,H,3.5,3.9,T),(.2,1.62,H,.44,3.9,T),(1.62,.2,H,3.5,.44,T)]:pb('ceiling',k,ceil)
 for k in [(5.0,3.39,2.6,7.19,4.8,2.66),(.2,3.99,2.6,2.1,5.39,2.66),(5.4,7.29,2.6,7.19,8.39,2.66)]:pb('bath_ceiling',k,ceil)
-for k in [(.42,5.62,2.98,.437,10.86,3.0),(3.62,.42,2.98,7.97,.437,3.0),(.42,.44,2.98,.437,1.68,3.0),(.44,.42,2.98,1.68,.437,3.0)]:pb('curtain_led',k,cove)
 exec(open(HERE+'apt08_rooms.py',encoding='utf8').read())
 # الشمس والسماء: الشبابيك على الواجهة الجانبية
-SKY={'n':305,'h':305,'d':305}
-SUN={'n':(.72,-.8,-.34),'h':(.72,-.8,-.34),'d':(-.5,-.8,-.36),'s':(1,.33,-.36),'b':(1,.33,-.36)}
-sd=Vector(SUN.get(VIEW,(1,-.42,-.30))).normalized();light('SUN',(0,0,3),float(arg.get('sun',9)),(1,.66,.40),sd.to_track_quat('-Z','Y').to_euler(),angle=math.radians(.8))
-w=bpy.data.worlds.new('w');s.world=w;w.use_nodes=True;t=w.node_tree;bg=t.nodes['Background'];e=t.nodes.new('ShaderNodeTexEnvironment');e.image=img(LIB+'/HDRI/sunset_jhbcentral_4k.hdr' if LIB else R+'ph/h/sunset_jhbcentral.hdr');m=t.nodes.new('ShaderNodeMapping');m.inputs['Rotation'].default_value=(0,0,math.radians(float(arg.get('sky',SKY.get(VIEW,150)))));c=t.nodes.new('ShaderNodeTexCoord');t.links.new(c.outputs['Generated'],m.inputs[0]);t.links.new(m.outputs[0],e.inputs[0]);t.links.new(e.outputs[0],bg.inputs[0]);bg.inputs[1].default_value=float(arg.get('env',4))
+def sky(name,hdr,strength,az=None):
+    """سماء مصورة بس: الشمس والظل جايين من الصورة نفسها. az: اتجاه الشمس المطلوب بالدرجات"""
+    import numpy as np
+    w=bpy.data.worlds.new(name);w.use_nodes=True;t=w.node_tree;bg=t.nodes['Background'];e=t.nodes.new('ShaderNodeTexEnvironment');e.image=img(f'{LIB}/HDRI/{hdr}_4k.hdr');rot=0
+    if az is not None:
+        i=e.image.copy();i.scale(1024,512);a=np.array(i.pixels[:]).reshape(512,1024,4)[:,:,:3].sum(2);bpy.data.images.remove(i);y,x=np.unravel_index(a.argmax(),a.shape);q=2*math.pi*((x+.5)/1024-.5);azs=math.degrees(math.atan2(math.sin(q),-math.cos(q)));rot=azs-az;print('SUN',name,'elev',round((y+.5)/512*180-90,1),'rot',round(rot,1))
+    m=t.nodes.new('ShaderNodeMapping');m.inputs['Rotation'].default_value=(0,0,math.radians(rot));c=t.nodes.new('ShaderNodeTexCoord');t.links.new(c.outputs['Generated'],m.inputs[0]);t.links.new(m.outputs[0],e.inputs[0]);t.links.new(e.outputs[0],bg.inputs[0]);bg.inputs[1].default_value=strength;return w
+s.world=sky('Day_sky','kloofendal_43d_clear_puresky',1.0,200);night_w=sky('Night_sky','rogland_clear_night',1.0)
 
 VS={'a':((4.95,7.35,1.35),(1.75,10.3),20),'b':((4.75,10.45,1.35),(1.75,6.2),21),'k':((4.45,5.25,1.40),(6.65,6.45),22),'n':((4.62,2.80,1.35),(7.2,1.35),18),'d':((6.05,2.95,1.35),(3.75,1.15),20),'m':((.45,2.98,1.35),(2.75,1.02),17),'c':((2.95,.55,1.35),(1.05,3.4),18),'e':((5.10,3.62,1.40),(6.55,4.50),14),'g':((5.50,7.40,1.35),(6.75,8.12),15),'s':((1.15,10.5,1.0),(2.95,8.75),32),'h':((5.35,2.75,1.0),(7.45,1.45),34)}
 FOC={'a':3.0,'b':3.6,'k':2.2,'n':2.9,'d':2.6,'m':2.5,'c':2.8,'e':1.5,'g':1.3,'s':1.25,'h':2.2}
@@ -244,6 +247,7 @@ if 'blend' in arg:
             for sp in ar.spaces:
                 if sp.type=='VIEW_3D':sp.shading.type='MATERIAL';sp.clip_start=.05;sp.overlay.show_extras=False;sp.overlay.show_floor=False;sp.region_3d.view_location=(4,-5.5,0);sp.region_3d.view_distance=15;sp.region_3d.view_rotation=Euler((math.radians(35),0,0)).to_quaternion()
     print('SCREENS',len(bpy.data.screens))
+    s.name='Taneem_Day';s2=s.copy();s2.name='Taneem_Night';s2.world=night_w;s2.view_settings.exposure=1.2
     bpy.ops.outliner.orphans_purge(do_recursive=True);bpy.ops.wm.save_as_mainfile(filepath=os.path.abspath(arg['blend']),compress=True)
 if 'nor' not in arg:bpy.ops.render.render(write_still=True)
 
