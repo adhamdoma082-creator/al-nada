@@ -1,0 +1,691 @@
+{
+ "bed_husk": {
+  "name": "B&B Italia Husk bed",
+  "id": "1f808834-5cf9-4ca2-afab-a74a6ecf81de",
+  "lic": "royalty_free",
+  "faces": 1210774,
+  "dim": [
+   3.4734,
+   3.0944,
+   1.1054
+  ],
+  "type": "blend",
+  "url": "https://www.blenderkit.com/api/v1/downloads/6e93228b-5529-486d-807e-d5af6ea2be48/"
+ },
+ "bed_soft": {
+  "name": "Soft modern bed",
+  "id": "135e5300-a568-477f-9826-006eaa48f089",
+  "lic": "royalty_free",
+  "faces": 803237,
+  "dim": [
+   1.9049,
+   2.2599,
+   0.9069
+  ],
+  "type": "resolution_2K",
+  "url": "https://www.blenderkit.com/api/v1/downloads/c07c1eaa-9578-48c5-8214-965974fa2eff/"
+ },
+ "bed_gamma": {
+  "name": "Double-size bed Flow Gaudi",
+  "id": "a3c4d119-4447-4b78-a1ca-d6f57309c9d0",
+  "lic": "royalty_free",
+  "faces": 82072,
+  "dim": [
+   1.9246,
+   2.2554,
+   1.0146
+  ],
+  "type": "blend",
+  "url": "https://www.blenderkit.com/api/v1/downloads/445d9e92-3fe4-4337-9888-5c6e6114eba6/"
+ },
+ "fridge_black": {
+  "name": "Royal Refrigerator",
+  "id": "9ecfebfa-84f5-460e-9306-0b4146eca395",
+  "lic": "royalty_free",
+  "faces": 23057,
+  "dim": [
+   0.5459,
+   0.6086,
+   1.6602
+  ],
+  "type": "blend",
+  "url": "https://www.blenderkit.com/api/v1/downloads/436e5ff5-0e98-4276-acdb-47c0452eac0e/"
+ },
+ "washer_grey": {
+  "name": "Midea washing machine",
+  "id": "edc2d583-9249-431b-a07a-320ba92dcaf3",
+  "lic": "royalty_free",
+  "faces": 22473,
+  "dim": [
+   0.6412,
+   0.7307,
+   0.8959
+  ],
+  "type": "resolution_2K",
+  "url": "https://www.blenderkit.com/api/v1/downloads/9bad5c0c-e440-4227-9681-7a6e60483994/"
+ },
+ "oven_black": {
+  "name": "Vondom electric oven",
+  "id": "662647e4-f9d4-4b28-ba67-e02f90c16522",
+  "lic": "royalty_free",
+  "faces": 24314,
+  "dim": [
+   0.594,
+   0.592,
+   0.595
+  ],
+  "type": "blend",
+  "url": "https://www.blenderkit.com/api/v1/downloads/fc3ded8b-a9c6-42c6-a5b7-99d73acfc601/"
+ },
+ "hood_insert": {
+  "name": "Cooker Hood",
+  "id": "edfb7c9b-cfb4-45e9-823e-b59c82c4ba02",
+  "lic": "royalty_free",
+  "faces": 895,
+  "dim": [
+   0.6,
+   0.295,
+   0.3693
+  ],
+  "type": "blend",
+  "url": "https://www.blenderkit.com/api/v1/downloads/9854842c-c941-4378-9af4-554d5420a65d/"
+ },
+ "hob_induction": {
+  "name": "Whirlpool Induction Cooktop",
+  "id": "d6c15e4b-e621-408b-98a6-65498d25daea",
+  "lic": "royalty_free",
+  "faces": 9003,
+  "dim": [
+   0.59,
+   0.51,
+   0.0045
+  ],
+  "type": "blend",
+  "url": "https://www.blenderkit.com/api/v1/downloads/6eb63892-80a5-4b19-a48c-3a238be10699/"
+ },
+ "tap_black": {
+  "name": "Delta Trinsic Kitchen Faucet",
+  "id": "a9c9c33b-d7b9-4528-b804-fc572049d458",
+  "lic": "royalty_free",
+  "faces": 44664,
+  "dim": [
+   0.1082,
+   0.2739,
+   0.3848
+  ],
+  "type": "resolution_2K",
+  "url": "https://www.blenderkit.com/api/v1/downloads/328f19d2-48b4-4536-88a0-52f39ab47260/"
+ },
+ "sink_black": {
+  "name": "Modern kitchen sink",
+  "id": "cd8b6a37-9c62-4d11-8178-025fc24717c3",
+  "lic": "royalty_free",
+  "faces": 137,
+  "dim": [
+   0.9188,
+   0.4811,
+   0.1945
+  ],
+  "type": "blend",
+  "url": "https://www.blenderkit.com/api/v1/downloads/112b0674-1434-475a-8691-80dbdc86c110/"
+ },
+ "sink_black1": {
+  "name": "Sink",
+  "id": "14e29d99-fea6-46fa-9ada-4fcd78dd601b",
+  "lic": "royalty_free",
+  "faces": 2372,
+  "dim": [
+   0.7947,
+   0.5588,
+   0.6235
+  ],
+  "type": "blend",
+  "url": "https://www.blenderkit.com/api/v1/downloads/47fee4d1-29a5-4c00-ba07-211c453bcda8/"
+ },
+ "microwave_black": {
+  "name": "Microwave",
+  "id": "47a66a71-53f4-4007-857f-248cd2e1fe18",
+  "lic": "royalty_free",
+  "faces": 696,
+  "dim": [
+   0.8418,
+   0.4289,
+   0.4368
+  ],
+  "type": "resolution_2K",
+  "url": "https://www.blenderkit.com/api/v1/downloads/b810be3c-537e-4b72-a755-d01a51eb98d3/"
+ },
+ "microwave_b": {
+  "name": "Microwave",
+  "id": "ace4ab37-7b63-42d1-985e-3c6bafc0ae9f",
+  "lic": "royalty_free",
+  "faces": 189,
+  "dim": [
+   0.5495,
+   0.4886,
+   0.3293
+  ],
+  "type": "resolution_2K",
+  "url": "https://www.blenderkit.com/api/v1/downloads/a416247e-5a24-4551-b188-32a126bfa36c/"
+ },
+ "coffee_black": {
+  "name": "VertuoNext Coffee Maker",
+  "id": "b0b13b75-fdfb-4e1c-a2fd-c97fa8047b2d",
+  "lic": "royalty_free",
+  "faces": 8451,
+  "dim": [
+   0.1996,
+   0.5182,
+   0.3101
+  ],
+  "type": "resolution_2K",
+  "url": "https://www.blenderkit.com/api/v1/downloads/98eb2f83-03ca-4151-84e8-ff2ae2a8fce1/"
+ },
+ "kitchen_grey": {
+  "name": "Modern Gray Kitchen",
+  "id": "e350969d-2be8-414b-95be-c6b7979c687d",
+  "lic": "royalty_free",
+  "faces": 43003,
+  "dim": [
+   3.8722,
+   0.6572,
+   2.4486
+  ],
+  "type": "resolution_2K",
+  "url": "https://www.blenderkit.com/api/v1/downloads/82920b7b-6cd6-4232-8718-a1554df7c801/"
+ },
+ "kitchen_beige_L": {
+  "name": "Modern Realistic Beige Kitchen",
+  "id": "7a9aa47a-0b4f-4490-af44-be01e633bc47",
+  "lic": "royalty_free",
+  "faces": 23771,
+  "dim": [
+   3.08,
+   2.62,
+   2.43
+  ],
+  "type": "resolution_2K",
+  "url": "https://www.blenderkit.com/api/v1/downloads/e944387f-baf5-41be-bd1a-8307c1514521/"
+ },
+ "kitchen_wood": {
+  "name": "Modern Realistic Wooden Kitchen",
+  "id": "f2d4b221-8441-4ff2-9d79-2355ac0e4548",
+  "lic": "royalty_free",
+  "faces": 40474,
+  "dim": [
+   2.98,
+   0.6315,
+   2.3931
+  ],
+  "type": "resolution_2K",
+  "url": "https://www.blenderkit.com/api/v1/downloads/b9e141a7-19f9-40c3-a8ed-12e69ca6cca7/"
+ },
+ "kitchen_black": {
+  "name": "Modern Black Kitchen with island",
+  "id": "656aec9c-dfce-4776-8abc-cc88fce96f62",
+  "lic": "royalty_free",
+  "faces": 36164,
+  "dim": [
+   2.85,
+   2.8836,
+   2.4002
+  ],
+  "type": "resolution_2K",
+  "url": "https://www.blenderkit.com/api/v1/downloads/3e422e4a-9a8b-47d5-b377-5670583a5048/"
+ },
+ "kitchen_walnut": {
+  "name": "Kitchen cabinet",
+  "id": "846c4a11-7eed-42fe-b973-144bc7396192",
+  "lic": "royalty_free",
+  "faces": 384357,
+  "dim": [
+   3.7605,
+   1.9977,
+   2.8091
+  ],
+  "type": "resolution_2K",
+  "url": "https://www.blenderkit.com/api/v1/downloads/9e6313ce-762e-4af5-a7cc-155677cfc8f9/"
+ },
+ "wallcab": {
+  "name": "Kitchen cabinet itatiaia-B",
+  "id": "e9dc832d-f859-4e60-a31f-dd129ce86e09",
+  "lic": "royalty_free",
+  "faces": 1604,
+  "dim": [
+   0.8005,
+   0.3397,
+   0.3303
+  ],
+  "type": "blend",
+  "url": "https://www.blenderkit.com/api/v1/downloads/fc710e88-e7f6-4f3e-a7a2-95c6b791e72d/"
+ },
+ "toilet": {
+  "name": "Wall hung toilet",
+  "id": "10a15cbc-78ec-458f-a883-43f43b7a58db",
+  "lic": "royalty_free",
+  "faces": 7766,
+  "dim": [
+   0.3494,
+   0.8701,
+   0.512
+  ],
+  "type": "resolution_2K",
+  "url": "https://www.blenderkit.com/api/v1/downloads/499f803d-818e-47e1-8965-03253526a7e4/"
+ },
+ "vanity_walnut": {
+  "name": "Single Bathroom Vanity",
+  "id": "5e0af98f-8210-4c47-88db-8bef466d3d16",
+  "lic": "royalty_free",
+  "faces": 52594,
+  "dim": [
+   1.2231,
+   1.2757,
+   0.5017
+  ],
+  "type": "resolution_2K",
+  "url": "https://www.blenderkit.com/api/v1/downloads/81ee5aae-1a90-410f-8fc6-231c29039e11/"
+ },
+ "vanity_white": {
+  "name": "Modern Bathroom Vanity with Sink",
+  "id": "1536883a-48bd-4917-8f1b-9a1e52646b97",
+  "lic": "royalty_free",
+  "faces": 3885,
+  "dim": [
+   0.7687,
+   1.354,
+   0.5027
+  ],
+  "type": "blend",
+  "url": "https://www.blenderkit.com/api/v1/downloads/d1ba5bb0-f404-41fb-939b-de60589da9fb/"
+ },
+ "shower_black": {
+  "name": "Black shower system",
+  "id": "e439b1f1-5437-49f4-bba0-3504c6fee93b",
+  "lic": "royalty_free",
+  "faces": 18144,
+  "dim": [
+   0.2827,
+   1.9398,
+   0.5849
+  ],
+  "type": "resolution_2K",
+  "url": "https://www.blenderkit.com/api/v1/downloads/71c3af6e-2da4-4956-9818-3b5c55db0046/"
+ },
+ "shower_cabin": {
+  "name": "Shower Corner (Shower Cabinet)",
+  "id": "a77134a1-c341-46ae-8677-6220df1a8fe3",
+  "lic": "royalty_free",
+  "faces": 26157,
+  "dim": [
+   0.8378,
+   1.0811,
+   2.0912
+  ],
+  "type": "blend",
+  "url": "https://www.blenderkit.com/api/v1/downloads/3e32b460-d401-4e55-956c-0aef22c75fe0/"
+ },
+ "nightstand_float": {
+  "name": "Minimalist Japandi Floating Nightstand",
+  "id": "e1126ded-5cbe-44b5-b207-92a9fbda8491",
+  "lic": "royalty_free",
+  "faces": 13066,
+  "dim": [
+   0.7,
+   0.4705,
+   0.35
+  ],
+  "type": "resolution_2K",
+  "url": "https://www.blenderkit.com/api/v1/downloads/f432f495-b665-4f20-9e3a-2220da4373fc/"
+ },
+ "tablelamp": {
+  "name": "Table Lamp Pletz Bethel",
+  "id": "6d02f0d3-8901-4063-b5b4-61f18e6f81d3",
+  "lic": "royalty_free",
+  "faces": 1415,
+  "dim": [
+   0.2539,
+   0.2539,
+   0.4686
+  ],
+  "type": "resolution_2K",
+  "url": "https://www.blenderkit.com/api/v1/downloads/a4077929-7378-4122-90aa-84ca7798766a/"
+ },
+ "floorlamp": {
+  "name": "Floor Lamp",
+  "id": "d407e6eb-cde8-44c6-984d-abca45983d50",
+  "lic": "royalty_free",
+  "faces": 4096,
+  "dim": [
+   0.4446,
+   0.4158,
+   1.4094
+  ],
+  "type": "blend",
+  "url": "https://www.blenderkit.com/api/v1/downloads/09df616e-192d-4231-83f1-de8e1b16d6cd/"
+ },
+ "curtain": {
+  "name": "Curtain Parametric",
+  "id": "c098e227-89ff-4aed-8589-416988acd77e",
+  "lic": "royalty_free",
+  "faces": 64994,
+  "dim": [
+   3.2667,
+   0.5848,
+   2.8352
+  ],
+  "type": "resolution_2K",
+  "url": "https://www.blenderkit.com/api/v1/downloads/93b23958-c812-424d-94d2-7fe5cf47dedf/"
+ },
+ "curtain_b": {
+  "name": "Curtain Parametric",
+  "id": "87a318b4-939e-46ba-aceb-b3911b3957f9",
+  "lic": "royalty_free",
+  "faces": 18083,
+  "dim": [
+   3.2667,
+   0.5548,
+   2.8352
+  ],
+  "type": "resolution_2K",
+  "url": "https://www.blenderkit.com/api/v1/downloads/b310944b-6721-4732-92f8-07d21f429aa0/"
+ },
+ "rug_arc": {
+  "name": "Shaggy Rug Evora",
+  "id": "337b684e-cffc-4a96-86ce-b623c66d7d4b",
+  "lic": "royalty_free",
+  "faces": 1,
+  "dim": [
+   2.2235,
+   3.2273,
+   0.01
+  ],
+  "type": "blend",
+  "url": "https://www.blenderkit.com/api/v1/downloads/d2de2e26-bfec-4917-81a4-0f09f34c20b6/"
+ },
+ "rug_fur": {
+  "name": "Shaggy carpet",
+  "id": "9d500aa7-1ddf-453b-b259-74a8e5c4c986",
+  "lic": "royalty_free",
+  "faces": 1849,
+  "dim": [
+   2.4107,
+   3.5655,
+   0.005
+  ],
+  "type": "blend",
+  "url": "https://www.blenderkit.com/api/v1/downloads/dc448ba6-8a4c-4dd3-a10f-35fd356007db/"
+ },
+ "coffee_travertine": {
+  "name": "Glass and Travertine coffee Table",
+  "id": "48b70831-68dc-4da0-9580-e44d5e833573",
+  "lic": "royalty_free",
+  "faces": 1112,
+  "dim": [
+   0.8,
+   0.8,
+   0.35
+  ],
+  "type": "resolution_2K",
+  "url": "https://www.blenderkit.com/api/v1/downloads/a757ee50-eb8d-4d60-a4f7-8902b288a917/"
+ },
+ "tvunit": {
+  "name": "Floating tv stand 70 inches m8",
+  "id": "a34d4253-62bd-42cf-97fa-8e137ad12ba8",
+  "lic": "royalty_free",
+  "faces": 214,
+  "dim": [
+   1.8,
+   0.272,
+   0.248
+  ],
+  "type": "blend",
+  "url": "https://www.blenderkit.com/api/v1/downloads/161b58c9-56e6-4fdc-8eb8-1f8fb2f66797/"
+ },
+ "tv": {
+  "name": "LG C9 Smart OLED TV",
+  "id": "5a53fa89-03f6-4185-be1d-248ab2ba2034",
+  "lic": "royalty_free",
+  "faces": 1010,
+  "dim": [
+   1.72,
+   0.252,
+   1.047
+  ],
+  "type": "blend",
+  "url": "https://www.blenderkit.com/api/v1/downloads/c85dab3f-3354-43bc-8970-d0e5eacebb80/"
+ },
+ "plant_bird1": {
+  "name": "Plants Bird Of ParadiseBird Vase",
+  "id": "b2089c42-d9b2-4a0d-bb8f-aa01f0c16ff8",
+  "lic": "royalty_free",
+  "faces": 24338,
+  "dim": [
+   1.2004,
+   1.5349,
+   2.5904
+  ],
+  "type": "resolution_2K",
+  "url": "https://www.blenderkit.com/api/v1/downloads/33db20b9-e58b-4c5f-af37-a9ce167d3b35/"
+ },
+ "plant_bird2": {
+  "name": "Indoor Plant Bird Of ParadiseBird",
+  "id": "77b47434-8dd0-4c9e-be18-866196fcde27",
+  "lic": "royalty_free",
+  "faces": 30954,
+  "dim": [
+   0.927,
+   1.0619,
+   2.1321
+  ],
+  "type": "resolution_2K",
+  "url": "https://www.blenderkit.com/api/v1/downloads/d9c45892-4acf-4444-ad92-34b54347b33b/"
+ },
+ "plant_tropic": {
+  "name": "Large Tropical Indoor Plant with Pot",
+  "id": "61f4b9da-0c31-42cf-a19d-be8aa5a55a71",
+  "lic": "royalty_free",
+  "faces": 38114,
+  "dim": [
+   1.1854,
+   1.2549,
+   2.1963
+  ],
+  "type": "resolution_2K",
+  "url": "https://www.blenderkit.com/api/v1/downloads/3aead5d7-05a1-4239-b647-f97d8e382c26/"
+ },
+ "decor_ribbed": {
+  "name": "Ceramic Vase Decor Set",
+  "id": "816eabb6-6360-4de2-a9eb-f0fc4ec6a573",
+  "lic": "royalty_free",
+  "faces": 23065,
+  "dim": [
+   0.3282,
+   0.3062,
+   0.4835
+  ],
+  "type": "blend",
+  "url": "https://www.blenderkit.com/api/v1/downloads/cd0cd8c0-bddf-4aee-be27-fb0710fb4e14/"
+ },
+ "decor_vases": {
+  "name": "Set of 2 clay vases",
+  "id": "744c3e8d-03a0-4978-949c-1291146cf95e",
+  "lic": "royalty_free",
+  "faces": 2196,
+  "dim": [
+   0.5094,
+   0.2089,
+   0.3616
+  ],
+  "type": "resolution_2K",
+  "url": "https://www.blenderkit.com/api/v1/downloads/40a94661-0290-48b6-bde3-d8d5cc98efc5/"
+ },
+ "decor_candles": {
+  "name": "Candles set",
+  "id": "b7e0e27b-878e-42a8-ac8b-5a5249cc9eae",
+  "lic": "royalty_free",
+  "faces": 6466,
+  "dim": [
+   0.18,
+   0.1744,
+   0.0992
+  ],
+  "type": "resolution_2K",
+  "url": "https://www.blenderkit.com/api/v1/downloads/80701d35-553c-4541-9f04-7c81bda69b09/"
+ },
+ "track": {
+  "name": "Magnetic LED",
+  "id": "4f01dbdd-526c-4aa4-a856-8fbc790b1cb4",
+  "lic": "royalty_free",
+  "faces": 6733,
+  "dim": [
+   1.6469,
+   0.0951,
+   0.1852
+  ],
+  "type": "blend",
+  "url": "https://www.blenderkit.com/api/v1/downloads/c159e1d6-2a76-4023-b0bf-3bb6b1175e5a/"
+ },
+ "ac_split": {
+  "name": "Air Conditioner Split Midea",
+  "id": "43388545-a9fd-4788-9d2c-ea75bf11a180",
+  "lic": "royalty_free",
+  "faces": 28618,
+  "dim": [
+   0.7936,
+   0.3082,
+   0.2232
+  ],
+  "type": "blend",
+  "url": "https://www.blenderkit.com/api/v1/downloads/01f08c29-611d-4a09-b4c7-818ce5340993/"
+ },
+ "wardrobe_glass": {
+  "name": "Closet with sliding doors",
+  "id": "1b850647-0264-4b75-8ad8-394b50aa8aed",
+  "lic": "royalty_free",
+  "faces": 84,
+  "dim": [
+   1.9549,
+   0.6096,
+   2.8017
+  ],
+  "type": "blend",
+  "url": "https://www.blenderkit.com/api/v1/downloads/84850546-9252-445c-b9e5-c548d01091f1/"
+ },
+ "wardrobe_open": {
+  "name": "Wardrobe classic",
+  "id": "5ce068b8-441e-4bcd-9040-1b1e48c312d0",
+  "lic": "royalty_free",
+  "faces": 602,
+  "dim": [
+   2.0,
+   0.6,
+   2.06
+  ],
+  "type": "resolution_2K",
+  "url": "https://www.blenderkit.com/api/v1/downloads/f8f913a2-7851-4a7e-a11c-92dc0fdc0f97/"
+ },
+ "wardrobe_open2": {
+  "name": "Wardrobe",
+  "id": "f60d5825-09c4-4527-aea0-2a1e68d36e30",
+  "lic": "royalty_free",
+  "faces": 879,
+  "dim": [
+   1.86,
+   0.4,
+   2.05
+  ],
+  "type": "blend",
+  "url": "https://www.blenderkit.com/api/v1/downloads/77e96cc7-329a-4eb1-9fde-e5cb75553336/"
+ },
+ "table_round": {
+  "name": "Round marble table",
+  "id": "6476ff0e-f900-4af2-9ba6-c7f27102c348",
+  "lic": "royalty_free",
+  "faces": 157,
+  "dim": [
+   1.2,
+   1.2,
+   0.73
+  ],
+  "type": "resolution_2K",
+  "url": "https://www.blenderkit.com/api/v1/downloads/25534d68-207f-4826-b65e-e1c22e568447/"
+ },
+ "art_ink": {
+  "name": "Black and white japanese aquarelle",
+  "id": "ac3bd868-acae-407d-80b9-fa6d693e0c6e",
+  "lic": "cc_zero",
+  "faces": 13958,
+  "dim": [
+   0.6716,
+   0.765,
+   0.0346
+  ],
+  "type": "resolution_2K",
+  "url": "https://www.blenderkit.com/api/v1/downloads/5aefcf48-726f-498f-8fd3-84347a212538/"
+ },
+ "knives": {
+  "name": "Set of knives",
+  "id": "7ef1c566-8a65-4b2f-beba-cb6bf5c0c422",
+  "lic": "royalty_free",
+  "faces": 807823,
+  "dim": [
+   0.1665,
+   0.136,
+   0.3475
+  ],
+  "type": "resolution_2K",
+  "url": "https://www.blenderkit.com/api/v1/downloads/c2413473-ec4e-4373-8294-d4122161159a/"
+ },
+ "kettle": {
+  "name": "Partridge Lifting Beam Pot",
+  "id": "8dc0e067-e3a1-41db-a18c-a41f3617796c",
+  "lic": "royalty_free",
+  "faces": 1976,
+  "dim": [
+   0.166,
+   0.2084,
+   0.1961
+  ],
+  "type": "blend",
+  "url": "https://www.blenderkit.com/api/v1/downloads/01cc4798-3d7f-4b23-b9b6-2509ffbab0c9/"
+ },
+ "hanger": {
+  "name": "Hanger",
+  "id": "23ffebc4-8a49-401a-801f-96e492e6166e",
+  "lic": "royalty_free",
+  "faces": 362,
+  "dim": [
+   0.38,
+   0.1179,
+   0.007
+  ],
+  "type": "resolution_2K",
+  "url": "https://www.blenderkit.com/api/v1/downloads/b53acec2-353f-4d03-8351-c799748d6903/"
+ },
+ "mat_marble": {
+  "name": "Black and Gold Marble Veining",
+  "id": "12eae15e-9f74-40e9-877d-2a2dd5dcfcd5",
+  "lic": "royalty_free",
+  "faces": null,
+  "dim": [
+   null,
+   null,
+   null
+  ],
+  "type": "blend",
+  "url": "https://www.blenderkit.com/api/v1/downloads/41b251e9-49a3-4e5c-9aa1-fdff479571c0/"
+ },
+ "mat_wood": {
+  "name": "Wood Veneer Walnut",
+  "id": "644431cf-ed0a-4997-ab0f-89e32d7dae7b",
+  "lic": "royalty_free",
+  "faces": null,
+  "dim": [
+   null,
+   null,
+   null
+  ],
+  "type": "resolution_2K",
+  "url": "https://www.blenderkit.com/api/v1/downloads/b6402875-2912-469e-841c-cd2f800998ac/"
+ }
+}
