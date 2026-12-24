@@ -146,7 +146,7 @@ def porc(name,uv=True,size=1.2):
     else:
         mp=t.nodes.new('ShaderNodeMapping');mp.inputs['Scale'].default_value=(1/size,1/size,2/size);L(c.outputs['Object'],mp.inputs[0]);L(mp.outputs[0],i.inputs[0]);i.projection='BOX';i.projection_blend=.05
     L(i.outputs[0],b.inputs['Base Color']);r=t.nodes.new('ShaderNodeMapRange');r.inputs[1].default_value=.4;r.inputs[2].default_value=.9;r.inputs[3].default_value=.40;r.inputs[4].default_value=.24;L(i.outputs[0],r.inputs[0]);L(r.outputs[0],b.inputs['Roughness'])
-    p=t.nodes.new('ShaderNodeBump');p.inputs['Distance'].default_value=.0004 if uv else .00012;p.inputs['Strength'].default_value=.35 if uv else .15;L(i.outputs[0],p.inputs['Height']);L(p.outputs[0],b.inputs['Normal']);return m
+    p=t.nodes.new('ShaderNodeBump');p.inputs['Distance'].default_value=.0004 if uv else .00012;p.inputs['Strength'].default_value=.35 if uv else 0;L(i.outputs[0],p.inputs['Height']);L(p.outputs[0],b.inputs['Normal']);return m
 por=porc('porcelain_60x120');slab=porc('porcelain_slab',False);grout=flat('grout',(.50,.46,.40),.95)
 _lum={}
 def lum(tex):
