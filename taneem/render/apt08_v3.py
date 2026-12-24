@@ -148,13 +148,20 @@ def porc(name,uv=True,size=1.2):
     L(i.outputs[0],b.inputs['Base Color']);r=t.nodes.new('ShaderNodeMapRange');r.inputs[1].default_value=.4;r.inputs[2].default_value=.9;r.inputs[3].default_value=.40;r.inputs[4].default_value=.24;L(i.outputs[0],r.inputs[0]);L(r.outputs[0],b.inputs['Roughness'])
     p=t.nodes.new('ShaderNodeBump');p.inputs['Distance'].default_value=.0004;p.inputs['Strength'].default_value=.35;L(i.outputs[0],p.inputs['Height']);L(p.outputs[0],b.inputs['Normal']);return m
 por=porc('porcelain_60x120');slab=porc('porcelain_slab',False);grout=flat('grout',(.50,.46,.40),.95)
-def fabric(name,col,size=.35,mix_=.9,b_=1,sheen=.25,var=.16):
+_lum={}
+def lum(tex):
+    # متوسط وتباين صورة القماش عشان اللون المطلوب يطلع مظبوط مهما كانت الصورة
+    if tex not in _lum:
+        import numpy as np
+        i=bpy.data.images.load(lib_tex(tex,'Diffuse') if LIB else R+f'ph/t/{tex}/Diffuse.jpg');i.scale(256,256);a=np.array(i.pixels[:]).reshape(-1,4)[:,:3];bpy.data.images.remove(i)
+        a=np.where(a<=.04045,a/12.92,((a+.055)/1.055)**2.4)@np.array([.3,.59,.11]);d=max(3*a.std(),.12*a.mean());_lum[tex]=(float(a.mean()-d),float(a.mean()+d))
+    return _lum[tex]
+def fabric(name,col,size=.35,mix_=.9,b_=1,sheen=.25,var=.16,tex=None,bump=.0018):
     """كتان: اللون ثابت وصورة النسيج بتغمّق وتفتّح حواليه، فالخيط يبان من غير ما اللون يبهت"""
-    m=pbr(name,'rough_linen',size,rough=(.8,1),nstr=b_,bump=.0018,hsv=(.5,0,1));t=m.node_tree;L=t.links.new;q=t.nodes['Principled BSDF'];src=q.inputs['Base Color'].links[0].from_socket
-    g=t.nodes.new('ShaderNodeMapRange');g.inputs[1].default_value=LIN-.22;g.inputs[2].default_value=LIN+.22;g.inputs[3].default_value=1-var*1.6;g.inputs[4].default_value=1+var*1.6;L(src,g.inputs[0])
+    tex=tex if LIB and tex else 'rough_linen';lo,hi=lum(tex);m=pbr(name,tex,size,rough=(.7,1),nstr=b_,bump=bump,hsv=(.5,0,1));t=m.node_tree;L=t.links.new;q=t.nodes['Principled BSDF'];src=q.inputs['Base Color'].links[0].from_socket
+    g=t.nodes.new('ShaderNodeMapRange');g.inputs[1].default_value=lo;g.inputs[2].default_value=hi;g.inputs[3].default_value=1-var*1.6;g.inputs[4].default_value=1+var*1.6;L(src,g.inputs[0])
     v=t.nodes.new('ShaderNodeVectorMath');v.operation='SCALE';v.inputs[0].default_value=col;L(g.outputs[0],v.inputs['Scale']);L(v.outputs[0],q.inputs['Base Color'])
     q.inputs['Sheen Weight'].default_value=sheen;q.inputs['Sheen Roughness'].default_value=.5;q.inputs['Sheen Tint'].default_value=(*[min(1,.35+c) for c in col],1);return m
-LIN=float(arg.get('lin',.41))
 def velvet(name,col,m=None):
     """قطيفة: وبر مفروش في اتجاهات مختلفة (بقع فاتحة وغامقة) + لمعة أطراف"""
     if m is None:m=flat(name,col)
@@ -165,7 +172,8 @@ def velvet(name,col,m=None):
     v=t.nodes.new('ShaderNodeVectorMath');v.operation='SCALE';v.inputs[0].default_value=col;L(g.outputs[0],v.inputs['Scale']);L(v.outputs[0],q.inputs['Base Color'])
     h=t.nodes.new('ShaderNodeMapRange');h.inputs[1].default_value=.3;h.inputs[2].default_value=.7;h.inputs[3].default_value=.15;h.inputs[4].default_value=.75;L(a.outputs[0],h.inputs[0]);L(h.outputs[0],q.inputs['Sheen Weight'])
     q.inputs['Roughness'].default_value=.75;q.inputs['Sheen Roughness'].default_value=.33;q.inputs['Sheen Tint'].default_value=(1,.88,.72,1);return m
-fab=fabric('linen_ivory',(.70,.64,.55),.30,.88);sand=fabric('linen_sand',(.52,.43,.32));olive=fabric('linen_olive',(.088,.088,.052));rust=fabric('linen_rust',(.27,.105,.055));sheet=fabric('cotton_white',(.80,.78,.74),.5,.95,.4);taupe=fabric('linen_taupe',(.34,.28,.22));char=fabric('linen_charcoal',(.06,.055,.05))
+fab=fabric('boucle_ivory',(.62,.56,.47),.30,tex='wool_boucle',bump=.004);sand=fabric('velvet_sand',(.44,.355,.26),.5,tex='velour_velvet',sheen=.6);olive=fabric('knit_olive',(.088,.088,.052),.35,tex='knitted_fleece',bump=.004);rust=fabric('velvet_rust',(.27,.105,.055),.5,tex='velour_velvet',sheen=.6);olivev=fabric('velvet_olive',(.088,.088,.052),.5,tex='velour_velvet',sheen=.6)
+sheet=fabric('cotton_white',(.74,.71,.66),.35,tex='waffle_pique_cotton',sheen=.3,var=.08,bump=.0015);poplin=fabric('poplin_white',(.76,.74,.70),.5,tex='stretch_poplin',sheen=.3,var=.07,bump=.0006);taupe=fabric('linen_taupe',(.30,.245,.19),.35,tex='rough_linen');char=fabric('linen_charcoal',(.06,.055,.05))
 drape=fabric('curtain_beige',(.66,.585,.475),.45,.965,.8);terry=pbr('terry','curly_teddy_natural',.16,tint=(.76,.72,.65,.7),rough=(.9,1),bump=.0015)
 led=lambda n,e,c=(1,.70,.42):emit(n,c,e)
 cove=led('curtain_led',22);bedled=led('bed_led',75);dressled=led('dressing_led',16,(1,.76,.52));diff=emit('track_diffuser',(1,.86,.70),18)
@@ -276,6 +284,14 @@ colliders=[];duv=[]
 def collide(o):
     q=o.modifiers.new('col','COLLISION');o.collision.thickness_outer=.012;o.collision.cloth_friction=30;colliders.append(o)
 # ===== السرير: لحاف بمحاكاة قماش، وليد مخفي خلف الظهر =====
+_cu={}
+def pillow(name,x,y,z,wd,h,mat,rot=-90,dp=.24,flip=1,tilt=0):
+    if name not in _cu:
+        with bpy.data.libraries.load(BK('living_sofa_beige_velvet')) as (A,B):B.objects=[q for q in A.objects if q==name]
+        o=B.objects[0];M_=o.matrix_basis.to_3x3().to_4x4();me=o.data.copy();me.transform(M_);P=[v.co for v in me.vertices];a=Vector(map(min,zip(*P)));b=Vector(map(max,zip(*P)))
+        for v in me.vertices:v.co-=Vector(((a.x+b.x)/2,(a.y+b.y)/2,a.z))
+        _cu[name]=(me,b-a)
+    me,d=_cu[name];me=me.copy();me.materials.clear();me.materials.append(mat);o=bpy.data.objects.new('pillow',me);C.objects.link(o);o.location=(x,-y,z);o.rotation_euler=(math.radians(tilt),0,math.radians(rot));o.scale=(flip*wd/d.x,dp/d.y,h/d.z);return o
 def bed(hx,cy,w,l=2.02,wide=2.5):
     y0,y1=cy-w/2,cy+w/2
     # ظهر السرير: ألواح منجدة مفصولة عن الحائط
@@ -290,9 +306,12 @@ def bed(hx,cy,w,l=2.02,wide=2.5):
     a0,a1=X0-.30,X1-.50;b0,b1=y0-.34,y1+.34;s_=.026;nx,ny=int((a1-a0)/s_),int((b1-b0)/s_);rr=random.Random(3)
     v=[(a0+(a1-a0)*i/nx,-(b0+(b1-b0)*j/ny),.60+rr.gauss(0,.004)+.012*math.sin(i*.21+j*.09)*math.sin(j*.17)) for j in range(ny+1) for i in range(nx+1)];f=[(j*(nx+1)+i+nx+1,j*(nx+1)+i+nx+2,j*(nx+1)+i+1,j*(nx+1)+i) for j in range(ny) for i in range(nx)]
     o=mesh('duvet',v,f,sheet,True);q=o.modifiers.new('cloth','CLOTH').settings;q.quality=7;q.mass=.35;q.tension_stiffness=q.compression_stiffness=16;q.shear_stiffness=6;q.bending_stiffness=.9;q.air_damping=2.5;q.shrink_min=-.05;m=o.modifiers['cloth'];m.collision_settings.distance_min=.012;m.collision_settings.use_self_collision=False;m.point_cache.frame_end=60;duv.append((o,X0,X1))
-    for sy,mt_,dx,h,wd in((-1,sheet,.13,.46,.68),(1,sheet,.13,.46,.68),(-1,taupe,.29,.42,.58),(1,taupe,.29,.42,.58)):
+    if LIB:
+        for sy in(-1,1):pillow('cushion.013',X1-.13,cy+sy*w*.245,.548,min(.72,w*.47),.47,poplin,-90+sy*2,.25,sy);pillow('cushion.013',X1-.31,cy+sy*w*.225,.55,min(.60,w*.42),.42,taupe,-90-sy*5,.23,-sy)
+        pillow('cushion.011',X1-.50,cy+.05,.555,.56,.29,olivev,-86,.22)
+    for sy,mt_,dx,h,wd in() if LIB else ((-1,sheet,.13,.46,.68),(1,sheet,.13,.46,.68),(-1,taupe,.29,.42,.58),(1,taupe,.29,.42,.58)):
         cushion((X1-dx,-(cy+sy*w*.245),.55+h*.49),(.15,wd,h),(0,math.radians(17+dx*22),random.uniform(-.05,.05)),press=.9,mat=mt_,shrink=-.05)
-    cushion((X1-.44,-cy,.55+.155),(.12,.50,.30),(0,math.radians(30),.04),press=.9,mat=olive,shrink=-.05)
+    if not LIB:cushion((X1-.44,-cy,.55+.155),(.12,.50,.30),(0,math.radians(30),.04),press=.9,mat=olive,shrink=-.05)
 def bake():
     if not(cush or duv):return
     for f in range(1,56):s.frame_set(f)
@@ -301,9 +320,18 @@ def bake():
         m=bpy.data.meshes.new_from_object(o.evaluated_get(dg));o.modifiers.clear();o.data=m;m.shade_smooth();print('SIM',o.name,[round(x,2) for x in o.dimensions])
         q=o.modifiers.new('s','SUBSURF');q.levels=0;q.render_levels=1
     for o,X0,X1 in duv:
+        # كسرات القماش: ثنيات حادة متعرجة بمقاسات مختلفة فوق نتيجة محاكاة القماش
+        from mathutils import noise as N
+        o.modifiers.clear();o.modifiers.new('s','SUBSURF').levels=2;m=bpy.data.meshes.new_from_object(o.evaluated_get(bpy.context.evaluated_depsgraph_get()));o.modifiers.clear();o.data=m
+        def rg(p):return (1-min(1,abs(N.noise(p))*2.6))**2
+        nr=[v.normal.copy() for v in m.vertices];kk=float(arg.get('wrk',1))
+        for v,q in zip(m.vertices,nr):
+            c_=v.co;wp=Vector((N.noise(c_*1.7),N.noise(c_*1.7+Vector((9,3,1))),0));u=Vector((c_.x*1.5+c_.y*.7,c_.y*3.1-c_.x*1.2,c_.z*1.6))+wp*1.3
+            v.co=c_+q*kk*(.017*rg(u)*(.35+.65*max(0,N.noise(c_*1.3+Vector((4,4,0)))+.4))+.0045*rg(u*2.7+wp)+.004*N.noise(c_*6))
+        m.shade_smooth()
         # شال زيتي مطوي على طرف السرير يتبع نفس تموجات اللحاف
-        me=o.data;fs=[p for p in me.polygons if X0+.12<p.center.x<X0+.62];vs=sorted({i for p in fs for i in p.vertices});ix={k:i for i,k in enumerate(vs)}
-        th=mesh('throw',[me.vertices[k].co+me.vertices[k].normal*(.030) for k in vs],[[ix[k] for k in p.vertices] for p in fs],olive,True);q=th.modifiers.new('t','SOLIDIFY');q.thickness=.008;q.offset=1;th.modifiers.new('s','SUBSURF').render_levels=1
+        me=o.data;fs=[p for p in me.polygons if X0+.12<p.center.x+.03*math.sin(p.center.y*2.3)<X0+.62];vs=sorted({i for p in fs for i in p.vertices});ix={k:i for i,k in enumerate(vs)}
+        th=mesh('throw',[me.vertices[k].co+me.vertices[k].normal*(.030+.006*N.noise(me.vertices[k].co*7)) for k in vs],[[ix[k] for k in p.vertices] for p in fs],olive,True);q=th.modifiers.new('t','SOLIDIFY');q.thickness=.008;q.offset=1;th.modifiers.new('s','SUBSURF').render_levels=1
         q=o.modifiers.new('t','SOLIDIFY');q.thickness=.022;q.offset=1;o.modifiers.move(1,0)
     for o in colliders:bpy.data.objects.remove(o)
 # ===== دريسنج بإضاءة داخلية =====
@@ -353,10 +381,15 @@ def living():
     pb('tv',(1.82,10.80,1.08,3.42,10.84,1.99),black,.004);pb('tv_screen',(1.828,10.797,1.088,3.412,10.801,1.982),blackglass)
     for i in range(4):a=.95+i*.8375;pb('tv_unit_front',(a+.0015,10.42,.30,a+.836,10.44,.62),walnut,.0015)
     pb('tv_unit',(.95,10.44,.285,4.3,10.87,.635),walnut,.002)
-    for o in load(HERE+'sofa/GlamVelvetSofa.gltf',(2.75,-8.78,0),0,1.12):
+    if LIB:
+        for o in load(BK('living_sofa_beige_velvet'),(2.72,-8.72,0),0,1,drop=lambda o:re.match('cushion.0(09|11|12)|throw.003',o.name)):
+            m_={'cushion.013':olivev,'cushion.010':rust}.get(o.name[:11])
+            if m_:o.data.materials.clear();o.data.materials.append(m_)
+        P3('decorative_book_set_01',2.40,9.62,.37,25,.8)
+    for o in () if LIB else load(HERE+'sofa/GlamVelvetSofa.gltf',(2.75,-8.78,0),0,1.12):
         for sl in o.material_slots:
             if not re.search('leg|foot|feet',sl.material.name.lower()):velvet('',(.50,.37,.235),sl.material)
-    for o in load(PH('throw_pillows_01'),(3.25,-8.62,.47),-6,.72):o.data.materials.clear();o.data.materials.append(rust)
+    for o in () if LIB else load(PH('throw_pillows_01'),(3.25,-8.62,.47),-6,.72):o.data.materials.clear();o.data.materials.append(rust)
     rugf(2.7,9.55,3.2,1.75,rugm)
     tx,ty=2.62,-9.80;lathe([(.23,.012),(.24,.03),(.24,.30),(.23,.31)],tx,ty,walnut);lathe([(.42,.31),(.445,.315),(.45,.33),(.45,.355),(.445,.365),(.43,.37)],tx,ty,slab)
     P3('wooden_bowl_01',2.44,9.86,.37,30,.75);dk(P3('ceramic_vase_01',2.78,9.72,.37,0,.6))
