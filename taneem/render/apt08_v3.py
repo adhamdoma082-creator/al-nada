@@ -361,7 +361,7 @@ def living():
     lathe([(.47,.722),(.50,.732),(.505,.745),(.50,.758),(.49,.762)],2.55,-6.85,walnut);lathe([(.24,0),(.24,.016),(.06,.05),(.04,.1),(.04,.68),(.12,.722)],2.55,-6.85,black)
     dk(P3('ceramic_vase_03',2.55,6.85,.762,20,.8),(.42,.36,.28),name='clay_sand')
     for dx,dy,r_ in((0,.62,0),(.64,0,90),(-.64,0,270),(0,-.62,180)) if LIB else ():
-        for o in load(BK('dining_chair_upholstered'),(2.55+dx,-6.85-dy,0),r_+float(arg.get('cr',0)),1):
+        for o in load(BK('dining_chair_upholstered'),(2.55+dx,-6.85-dy,0),r_+float(arg.get('cr',180)),1):
             for sl in o.material_slots:
                 m=sl.material
                 if 'Cushion' in m.name or m.name.startswith('Leg'):
@@ -518,7 +518,7 @@ if arg.get('dev')=='GPU':
     if 'tile' in arg:cy.use_auto_tile=True;cy.tile_size=int(arg['tile'])
 if 'vs' in arg:cy.texture_limit_render=arg['vs']
 if 't' in arg:r.threads_mode='FIXED';r.threads=int(arg['t'])
-r.resolution_x=W;r.resolution_y=int(W*10/16);vs=s.view_settings;vs.view_transform='AgX';vs.look='AgX - Medium High Contrast';vs.exposure=float(arg.get('ev',.75));vs.use_white_balance=True;vs.white_balance_temperature=float(arg.get('wb',5500));vs.white_balance_tint=8;r.filepath=os.path.abspath(OUT);r.image_settings.file_format='PNG'
+r.resolution_x=W;r.resolution_y=int(W*10/16);vs=s.view_settings;vs.view_transform='AgX';vs.look='AgX - Medium High Contrast';vs.exposure=float(arg.get('ev',.75))+{'k':.55,'d':.15}.get(VIEW,0);vs.use_white_balance=True;vs.white_balance_temperature=float(arg.get('wb',5500));vs.white_balance_tint=8;r.filepath=os.path.abspath(OUT);r.image_settings.file_format='PNG'
 if 'blend' in arg:
     bpy.ops.outliner.orphans_purge(do_recursive=True);bpy.ops.wm.save_as_mainfile(filepath=os.path.abspath(arg['blend']),compress=True)
 if 'nor' not in arg:bpy.ops.render.render(write_still=True)
