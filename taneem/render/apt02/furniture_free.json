@@ -1,0 +1,262 @@
+[
+ {
+  "code": "S1",
+  "name": "Modern Curved Sectional Sofa",
+  "source": "BlenderKit",
+  "id": "7743a8cd-340f-45d3-9c1f-451a7bfa57b4",
+  "license": "royalty_free",
+  "dim": [
+   3.73,
+   2.0,
+   0.92
+  ],
+  "free": true
+ },
+ {
+  "code": "S2",
+  "name": "Hallandale Sofa",
+  "source": "BlenderKit",
+  "id": "1b1d2340-f0d5-4b64-a122-c3f412b3c5c3",
+  "license": "royalty_free",
+  "dim": [
+   2.36,
+   1.08,
+   0.9
+  ],
+  "free": true
+ },
+ {
+  "code": "S3",
+  "name": "Peru 3-Seater Sofa",
+  "source": "BlenderKit",
+  "id": "ebc31617-aa69-439a-bf88-9b1c2c83f932",
+  "license": "royalty_free",
+  "dim": [
+   2.27,
+   0.94,
+   0.84
+  ],
+  "free": true
+ },
+ {
+  "code": "S4",
+  "name": "Modern Luxury Couch",
+  "source": "BlenderKit",
+  "id": "5f0150f1-7fe3-4fc3-898b-aa28654782e0",
+  "license": "royalty_free",
+  "dim": [
+   2.35,
+   0.81,
+   0.81
+  ],
+  "free": true
+ },
+ {
+  "code": "S5",
+  "name": "Teddy sofa",
+  "source": "BlenderKit",
+  "id": "3d7685c4-6df0-4e4e-98d9-c25d8ae6bb41",
+  "license": "royalty_free",
+  "dim": [
+   3.06,
+   1.05,
+   0.75
+  ],
+  "free": true
+ },
+ {
+  "code": "S6",
+  "name": "Amazon Brand – Rivet Cyprus Mid-Century Modern Loveseat, 72\"W, Light Grey",
+  "source": "Amazon Berkeley Objects",
+  "id": "B07B4DB8K9",
+  "license": "CC BY 4.0",
+  "dim": [
+   1.88,
+   0.91,
+   0.75
+  ],
+  "free": true
+ },
+ {
+  "code": "L1",
+  "name": "Loafer lounge chair",
+  "source": "BlenderKit",
+  "id": "00877e69-4373-4cb9-92fb-67a40bb1d3c5",
+  "license": "royalty_free",
+  "dim": [
+   0.71,
+   0.68,
+   0.76
+  ],
+  "free": true
+ },
+ {
+  "code": "L2",
+  "name": "Turoy Swivel Chair",
+  "source": "BlenderKit",
+  "id": "17d449e7-315d-4020-9783-5518ed226f0b",
+  "license": "royalty_free",
+  "dim": [
+   0.87,
+   0.85,
+   0.76
+  ],
+  "free": true
+ },
+ {
+  "code": "C1",
+  "name": "Modern coffee table",
+  "source": "BlenderKit",
+  "id": "d2bbe87c-1b54-4eeb-b4d1-e2d8576ebfd1",
+  "license": "royalty_free",
+  "dim": [
+   1.15,
+   1.15,
+   0.46
+  ],
+  "free": true
+ },
+ {
+  "code": "C2",
+  "name": "Center table wood and copper",
+  "source": "BlenderKit",
+  "id": "c907bfff-caac-4a17-a2fa-75fde9f3f4e4",
+  "license": "royalty_free",
+  "dim": [
+   1.09,
+   1.09,
+   0.35
+  ],
+  "free": true
+ },
+ {
+  "code": "C3",
+  "name": "Coffee Table (Glass Table)",
+  "source": "BlenderKit",
+  "id": "3d32a368-3b80-499a-958d-20838ac6275a",
+  "license": "royalty_free",
+  "dim": [
+   1.0,
+   0.6,
+   0.38
+  ],
+  "free": true
+ },
+ {
+  "code": "N1",
+  "name": "Pliso Round Chandelier",
+  "source": "BlenderKit",
+  "id": "a8a67cd8-190a-43e7-b8a9-17047a4cd9df",
+  "license": "royalty_free",
+  "dim": [
+   0.8,
+   0.8,
+   0.52
+  ],
+  "free": true
+ },
+ {
+  "code": "N2",
+  "name": "Arco Floor Lamp",
+  "source": "BlenderKit",
+  "id": "7288eb83-ab86-482d-9711-9bb0278db504",
+  "license": "royalty_free",
+  "dim": [
+   2.13,
+   0.31,
+   2.32
+  ],
+  "free": true
+ },
+ {
+  "code": "V1",
+  "name": "Plant",
+  "source": "BlenderKit",
+  "id": "9543b250-fb90-421f-a230-90a707622840",
+  "license": "royalty_free",
+  "dim": [
+   0.66,
+   1.11,
+   1.85
+  ],
+  "free": true
+ },
+ {
+  "code": "V2",
+  "name": "Deco Vase",
+  "source": "BlenderKit",
+  "id": "c2d6ddaf-d853-4002-92bb-0def6e834d5a",
+  "license": "royalty_free",
+  "dim": [
+   0.16,
+   0.16,
+   0.53
+  ],
+  "free": true
+ },
+ {
+  "code": "P1",
+  "name": "Schefflera Arboricola Umbrella",
+  "source": "BlenderKit",
+  "id": "be27d7ea-5fa9-43f2-98d2-6462bdb5397c",
+  "license": "royalty_free",
+  "dim": [
+   0.98,
+   1.01,
+   1.83
+  ],
+  "free": true
+ },
+ {
+  "code": "R1",
+  "name": "Amazon Brand – Rivet Contemporary Striated Jute Area Rug, 10' 6\" x 8', Oatmeal",
+  "source": "Amazon Berkeley Objects",
+  "id": "B07B4SDLJM",
+  "license": "CC BY 4.0",
+  "dim": [
+   3.2,
+   2.43,
+   0.05
+  ],
+  "free": true
+ },
+ {
+  "code": "R2",
+  "name": "Amazon Brand – Rivet Contemporary Linear Distressed Wool Area Rug, 5 x 8 Foot, Grey",
+  "source": "Amazon Berkeley Objects",
+  "id": "B0735RJPDH",
+  "license": "CC BY 4.0",
+  "dim": [
+   2.46,
+   1.63,
+   0.01
+  ],
+  "free": true
+ },
+ {
+  "code": "J1",
+  "name": "Amazon Brand – Stone & Beam Abstract Grey and Gold Print on Canvas Wall Art, 43\" x 43\"",
+  "source": "Amazon Berkeley Objects",
+  "id": "B073NZT5CF",
+  "license": "CC BY 4.0",
+  "dim": [
+   1.09,
+   0.05,
+   1.09
+  ],
+  "free": true
+ },
+ {
+  "code": "J2",
+  "name": "Amazon Brand – Rivet Black and White Abstract Canvas Print Wall Art, 24\" x 36\"",
+  "source": "Amazon Berkeley Objects",
+  "id": "B073P1CJGC",
+  "license": "CC BY 4.0",
+  "dim": [
+   0.61,
+   0.04,
+   0.91
+  ],
+  "free": true
+ }
+]
