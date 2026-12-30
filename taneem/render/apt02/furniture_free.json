@@ -75,7 +75,8 @@
    0.91,
    0.75
   ],
-  "free": true
+  "free": true,
+  "path": "9/B07B4DB8K9.glb"
  },
  {
   "code": "L1",
@@ -218,7 +219,8 @@
    2.43,
    0.05
   ],
-  "free": true
+  "free": true,
+  "path": "M/B07B4SDLJM.glb"
  },
  {
   "code": "R2",
@@ -231,7 +233,8 @@
    1.63,
    0.01
   ],
-  "free": true
+  "free": true,
+  "path": "H/B0735RJPDH.glb"
  },
  {
   "code": "J1",
@@ -244,7 +247,8 @@
    0.05,
    1.09
   ],
-  "free": true
+  "free": true,
+  "path": "F/B073NZT5CF.glb"
  },
  {
   "code": "J2",
@@ -256,6 +260,59 @@
    0.61,
    0.04,
    0.91
+  ],
+  "free": true,
+  "path": "C/B073P1CJGC.glb"
+ },
+ {
+  "code": "D1",
+  "name": "Coffee Table",
+  "source": "BlenderKit",
+  "id": "653a2837-95c8-4c75-89de-0bfe4bf56cf7",
+  "license": "royalty_free",
+  "dim": [
+   0.5,
+   0.5,
+   0.45
+  ],
+  "free": true
+ },
+ {
+  "code": "G1",
+  "name": "Round marble table",
+  "source": "BlenderKit",
+  "id": "f2ce7f0d-230f-45aa-9963-c405a241cf6f",
+  "license": "royalty_free",
+  "dim": [
+   1.2,
+   1.2,
+   0.73
+  ],
+  "free": true
+ },
+ {
+  "code": "H3",
+  "name": "Black and white dining chair",
+  "source": "BlenderKit",
+  "id": "d5724ab1-bc64-4169-a8dc-21da1c295651",
+  "license": "royalty_free",
+  "dim": [
+   0.61,
+   0.57,
+   0.82
+  ],
+  "free": true
+ },
+ {
+  "code": "I1",
+  "name": "Off-White Wall Panel Unit",
+  "source": "BlenderKit",
+  "id": "71f897b6-104a-447a-90b7-ef5aa92b46b1",
+  "license": "royalty_free",
+  "dim": [
+   4.0,
+   0.42,
+   3.0
   ],
   "free": true
  }
