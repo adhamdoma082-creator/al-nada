@@ -1,0 +1,596 @@
+[
+ {
+  "code": "A1",
+  "item": "الكنبة",
+  "name": "Sofa Bond",
+  "asset_base_id": "26d0eaab-8104-47c5-80ab-f31cbdb2e663",
+  "free": false,
+  "license": "royalty_free",
+  "dim": [
+   3.28,
+   1.92,
+   0.76
+  ],
+  "thumb": "https://public.blenderkit.com/thumbnails/assets/15e042116728412d9189b98d8d8c1377/files/thumbnail_df25c3f9-c0f0-455d-a13d-da8290c194cf.png.512x512_q85_crop-%2C.png",
+  "faces": 427275,
+  "faces_render": 5242155,
+  "tex": 4096,
+  "quality": 10.0
+ },
+ {
+  "code": "A2",
+  "item": "الكنبة",
+  "name": "Sofa",
+  "asset_base_id": "fe00a3f5-046e-4607-b2e7-979ea30de16e",
+  "free": true,
+  "license": "royalty_free",
+  "dim": [
+   2.25,
+   1.05,
+   0.87
+  ],
+  "thumb": "https://public.blenderkit.com/thumbnails/assets/2dc8517c383e46808322dd3acfecfae9/files/thumbnail_1a223fb8-d475-48c0-bcd5-a7813a4eff84.png.512x512_q85_crop-%2C.png",
+  "faces": 2078,
+  "faces_render": 33248,
+  "tex": 3000,
+  "quality": 7.666666666666667
+ },
+ {
+  "code": "A3",
+  "item": "الكنبة",
+  "name": "Sofa Set",
+  "asset_base_id": "49af1ee9-8457-41db-92d2-e15e405d2cc1",
+  "free": false,
+  "license": "royalty_free",
+  "dim": [
+   2.8,
+   1.97,
+   0.69
+  ],
+  "thumb": "https://public.blenderkit.com/thumbnails/assets/49c8c35e89134635a2b125e0f44b725c/files/thumbnail_9a4baca4-00eb-4cf8-91fa-cd632df2c61b.png.512x512_q85_crop-%2C.png",
+  "faces": 16780,
+  "faces_render": 232480,
+  "tex": 2048,
+  "quality": 8.0
+ },
+ {
+  "code": "B1",
+  "item": "كرسي اللاونج",
+  "name": "Modern Lounge Chair and coffee table",
+  "asset_base_id": "175e1253-1d01-45d3-b3a5-c0346b94ca9c",
+  "free": false,
+  "license": "royalty_free",
+  "dim": [
+   0.83,
+   1.13,
+   0.74
+  ],
+  "thumb": "https://public.blenderkit.com/thumbnails/assets/51081774fd074ff5a143fa7b6f5cec97/files/thumbnail_b83dcf8c-6cb0-4634-92fe-29a178795172.png.512x512_q85_crop-%2C.png",
+  "faces": 3628,
+  "faces_render": 901888,
+  "tex": 2048,
+  "quality": 8.5
+ },
+ {
+  "code": "B2",
+  "item": "كرسي اللاونج",
+  "name": "Nattuzi couture",
+  "asset_base_id": "3d34aa90-3bfd-4838-bbbc-f9df33f21ece",
+  "free": true,
+  "license": "royalty_free",
+  "dim": [
+   0.83,
+   0.76,
+   0.73
+  ],
+  "thumb": "https://public.blenderkit.com/thumbnails/assets/243ed92f9e094002a13dbf6bda2ad80c/files/thumbnail_adfe71ef-1531-4b74-b736-ad63ddc4e568.jpg.512x512_q85_crop-%2C.jpg",
+  "faces": 122247,
+  "faces_render": 488988,
+  "tex": 2048,
+  "quality": 8.0
+ },
+ {
+  "code": "B3",
+  "item": "كرسي اللاونج",
+  "name": "S-Shaped Chair",
+  "asset_base_id": "3a636b0e-0877-484a-a5de-7eeafccafab5",
+  "free": true,
+  "license": "royalty_free",
+  "dim": [
+   0.59,
+   0.66,
+   0.81
+  ],
+  "thumb": "https://public.blenderkit.com/thumbnails/assets/62081571a240403e85612ae0ec79e6ed/files/thumbnail_846de018-4653-4d43-924d-139d95cdbe98.png.512x512_q85_crop-%2C.png",
+  "faces": 13126,
+  "faces_render": 209776,
+  "tex": 2048,
+  "quality": 7.0
+ },
+ {
+  "code": "C1",
+  "item": "ترابيزة القهوة",
+  "name": "Coffee Table with Glass & Marble Top",
+  "asset_base_id": "2f392982-086b-4afa-87ec-7586af035634",
+  "free": false,
+  "license": "royalty_free",
+  "dim": [
+   1.47,
+   1.06,
+   0.97
+  ],
+  "thumb": "https://public.blenderkit.com/thumbnails/assets/72570c9b5dc8454fa5cf03c5a6e1779a/files/thumbnail_7138ddcc-10e9-454f-83e5-d2bc943789b0.png.512x512_q85_crop-%2C.jpg",
+  "faces": 25601,
+  "faces_render": 192656,
+  "tex": 5269,
+  "quality": 7.0
+ },
+ {
+  "code": "C2",
+  "item": "ترابيزة القهوة",
+  "name": "Modern Oval Coffee Table",
+  "asset_base_id": "807f9e7b-5db6-470a-bdd4-59fd57773949",
+  "free": true,
+  "license": "royalty_free",
+  "dim": [
+   1.22,
+   0.71,
+   0.43
+  ],
+  "thumb": "https://public.blenderkit.com/thumbnails/assets/5f59f02ba9c4413f84e9ffbcb63980fe/files/thumbnail_85c05a09-cfae-4422-a367-e9dcb848209c.png.512x512_q85_crop-%2C.png",
+  "faces": 673,
+  "faces_render": 673,
+  "tex": 2048,
+  "quality": 5.0
+ },
+ {
+  "code": "C3",
+  "item": "ترابيزة القهوة",
+  "name": "Dark wood coffee table set",
+  "asset_base_id": "619889b7-172d-4745-8ff7-79c77ab82203",
+  "free": false,
+  "license": "cc_zero",
+  "dim": [
+   1.48,
+   1.26,
+   0.59
+  ],
+  "thumb": "https://public.blenderkit.com/thumbnails/assets/cafec9ccbda84789957a1a486a9f2533/files/thumbnail_f079022f-085d-43ec-af91-9167a33a7d02.jpg.512x512_q85_crop-%2C.jpg",
+  "faces": 8348,
+  "faces_render": 8348,
+  "tex": 6048,
+  "quality": 7.0
+ },
+ {
+  "code": "D1",
+  "item": "ترابيزة جانبية",
+  "name": "Coffee Table",
+  "asset_base_id": "653a2837-95c8-4c75-89de-0bfe4bf56cf7",
+  "free": true,
+  "license": "royalty_free",
+  "dim": [
+   0.5,
+   0.5,
+   0.45
+  ],
+  "thumb": "https://public.blenderkit.com/thumbnails/assets/8971279ab54f4ca08cd75cbd82f31dd6/files/thumbnail_28dc4c5f-5b7b-46f7-a9ae-74e0af56be32.png.512x512_q85_crop-%2C.png",
+  "faces": 18780,
+  "faces_render": 18780,
+  "tex": 4096,
+  "quality": 9.0
+ },
+ {
+  "code": "D2",
+  "item": "ترابيزة جانبية",
+  "name": "Rustic Black Metal Side Table",
+  "asset_base_id": "d30b267d-b079-4016-812c-6665b32e016b",
+  "free": true,
+  "license": "royalty_free",
+  "dim": [
+   0.7,
+   0.69,
+   0.74
+  ],
+  "thumb": "https://public.blenderkit.com/thumbnails/assets/25196b81b47649a5a0d109f1ff93ce19/files/thumbnail_42e11c5b-13fe-4446-bd7f-c600809261c7.jpg.512x512_q85_crop-%2C.jpg",
+  "faces": 1816,
+  "faces_render": 7264,
+  "tex": 2048,
+  "quality": 8.0
+ },
+ {
+  "code": "D3",
+  "item": "ترابيزة جانبية",
+  "name": "Table",
+  "asset_base_id": "ddd8e1fa-e510-4fdc-ba58-abdc33faef53",
+  "free": true,
+  "license": "royalty_free",
+  "dim": [
+   0.45,
+   0.45,
+   0.53
+  ],
+  "thumb": "https://public.blenderkit.com/thumbnails/assets/8836c4611d844de58ef53ac308b7aac8/files/thumbnail_d2265c59-1c2e-41d8-87df-d3f96020a901.jpg.512x512_q85_crop-%2C.jpg",
+  "faces": 3136,
+  "faces_render": 3136,
+  "tex": 4096,
+  "quality": 4.0
+ },
+ {
+  "code": "E1",
+  "item": "السجادة",
+  "name": "Round Abstract Art Rug",
+  "asset_base_id": "e9c7e6bd-4f59-470c-a25b-51b067100036",
+  "free": false,
+  "license": "royalty_free",
+  "dim": [
+   1.99,
+   1.99,
+   0.0
+  ],
+  "thumb": "https://public.blenderkit.com/thumbnails/assets/3940d1a72497467c9fdbce53c5cf9fa6/files/thumbnail_c78861d7-2b58-4801-9073-058927d3f4e6.png.512x512_q85_crop-%2C.png",
+  "faces": 96,
+  "faces_render": 1536,
+  "tex": 1254,
+  "quality": 8.0
+ },
+ {
+  "code": "E2",
+  "item": "السجادة",
+  "name": "Carpet",
+  "asset_base_id": "462156c6-9393-4c78-9f80-26cae78ce477",
+  "free": false,
+  "license": "royalty_free",
+  "dim": [
+   2.51,
+   3.61,
+   0.01
+  ],
+  "thumb": "https://public.blenderkit.com/thumbnails/assets/84651b07ef3549279d68b2a9241b8feb/files/thumbnail_ad4495c7-7490-4e31-85a1-aed588a36813.jpg.512x512_q85_crop-%2C.jpg",
+  "faces": 656,
+  "faces_render": 656,
+  "tex": 3600,
+  "quality": 5.0
+ },
+ {
+  "code": "E3",
+  "item": "السجادة",
+  "name": "White and beige Rug",
+  "asset_base_id": "57501350-9368-4b75-b46d-c370fd70c1a0",
+  "free": true,
+  "license": "royalty_free",
+  "dim": [
+   1.5,
+   2.15,
+   0.01
+  ],
+  "thumb": "https://public.blenderkit.com/thumbnails/assets/fb2e553ca2bc4932bd39994819f1a019/files/thumbnail_d599d304-4349-4421-b1df-d1900e4c718e.jpg.512x512_q85_crop-%2C.jpg",
+  "faces": 1,
+  "faces_render": 2,
+  "tex": 1200,
+  "quality": 6.0
+ },
+ {
+  "code": "F1",
+  "item": "النجفة",
+  "name": "chandelier",
+  "asset_base_id": "0ecb6e11-7666-4245-9a13-1137efcae1fb",
+  "free": false,
+  "license": "royalty_free",
+  "dim": [
+   0.81,
+   0.81,
+   1.03
+  ],
+  "thumb": "https://public.blenderkit.com/thumbnails/assets/25cea3baf9504386ab0855e6d9bff5d0/files/thumbnail_29aef2dd-07f6-4a3b-8aee-1b034cb62cb3.jpg.512x512_q85_crop-%2C.jpg",
+  "faces": 755972,
+  "faces_render": 755972,
+  "tex": 1024,
+  "quality": 6.0
+ },
+ {
+  "code": "F2",
+  "item": "النجفة",
+  "name": "Three-Tier Crystal Chandelier, Gold",
+  "asset_base_id": "f263ecce-752f-480b-b563-276cea1502ba",
+  "free": true,
+  "license": "royalty_free",
+  "dim": [
+   0.39,
+   0.39,
+   1.3
+  ],
+  "thumb": "https://public.blenderkit.com/thumbnails/assets/86fe192c7ce14abd9c80cc04be88233a/files/thumbnail_718fd59a-6061-4a8d-a823-88e83d2916f5.jpg.512x512_q85_crop-%2C.jpg",
+  "faces": 106918,
+  "faces_render": 908872,
+  "tex": null,
+  "quality": 6.0
+ },
+ {
+  "code": "F3",
+  "item": "النجفة",
+  "name": "Ceiling Pendant Lamp",
+  "asset_base_id": "ddad9546-a79e-4a7c-81b5-cadee4b824f9",
+  "free": true,
+  "license": "royalty_free",
+  "dim": [
+   3.07,
+   1.28,
+   1.45
+  ],
+  "thumb": "https://public.blenderkit.com/thumbnails/assets/d4bab0352ae74ee9b5875d244b85a77f/files/thumbnail_e3063f34-bc09-49a6-aee2-aa088297ff63.jpg.512x512_q85_crop-%2C.jpg",
+  "faces": 33406,
+  "faces_render": 461950,
+  "tex": null,
+  "quality": 9.0
+ },
+ {
+  "code": "G1",
+  "item": "ترابيزة السفرة",
+  "name": "Round marble table",
+  "asset_base_id": "f2ce7f0d-230f-45aa-9963-c405a241cf6f",
+  "free": true,
+  "license": "royalty_free",
+  "dim": [
+   1.2,
+   1.2,
+   0.73
+  ],
+  "thumb": "https://public.blenderkit.com/thumbnails/assets/6476ff0ef9004af29ba6c7f27102c348/files/thumbnail_81f60203-26b8-48fb-a02c-781d185b7eff.jpg.512x512_q85_crop-%2C.jpg",
+  "faces": 157,
+  "faces_render": 157,
+  "tex": 2560,
+  "quality": 9.0
+ },
+ {
+  "code": "G2",
+  "item": "ترابيزة السفرة",
+  "name": "Table set",
+  "asset_base_id": "8a510ef7-80fc-4b99-8369-d4b8dbd744bc",
+  "free": true,
+  "license": "royalty_free",
+  "dim": [
+   1.5,
+   1.5,
+   0.79
+  ],
+  "thumb": "https://public.blenderkit.com/thumbnails/assets/e948b16a75dd4d70998f9ac464fcd120/files/thumbnail_df89f1bd-7ec6-420a-b871-a88d46784360.jpg.512x512_q85_crop-%2C.jpg",
+  "faces": 5421,
+  "faces_render": 5421,
+  "tex": 4096,
+  "quality": 7.0
+ },
+ {
+  "code": "G3",
+  "item": "ترابيزة السفرة",
+  "name": "Dining-table",
+  "asset_base_id": "6c933167-1d1a-4b21-be85-ba67b0094427",
+  "free": false,
+  "license": "royalty_free",
+  "dim": [
+   1.12,
+   1.12,
+   0.75
+  ],
+  "thumb": "https://public.blenderkit.com/thumbnails/assets/45cce7874e7b41bbaaa0de3b7cd13555/files/thumbnail_258a6a49-9a9d-40d4-b0b4-c883f0a96e51.jpg.512x512_q85_crop-%2C.jpg",
+  "faces": 1450,
+  "faces_render": 23200,
+  "tex": 3840,
+  "quality": 10.0
+ },
+ {
+  "code": "H1",
+  "item": "كرسي السفرة",
+  "name": "Dining chair",
+  "asset_base_id": "bd9ea1db-d069-4404-b4f7-ac24d8260e2b",
+  "free": false,
+  "license": "royalty_free",
+  "dim": [
+   0.59,
+   0.54,
+   0.75
+  ],
+  "thumb": "https://public.blenderkit.com/thumbnails/assets/4345d90c921247d3b36566fc249b2f06/files/thumbnail_45f8f397-f884-4c8e-9d88-564a863501b4.jpg.512x512_q85_crop-%2C.jpg",
+  "faces": 2040,
+  "faces_render": 35520,
+  "tex": 2048,
+  "quality": 6.0
+ },
+ {
+  "code": "H2",
+  "item": "كرسي السفرة",
+  "name": "Upholstered Chair",
+  "asset_base_id": "aa29a4b3-0256-48f0-b318-4d58f8601db7",
+  "free": true,
+  "license": "royalty_free",
+  "dim": [
+   0.52,
+   0.56,
+   0.81
+  ],
+  "thumb": "https://public.blenderkit.com/thumbnails/assets/c246a37af7ae418bbca387a6b048af37/files/thumbnail_c26bff9b-7373-4fa5-ae1c-78edec98f02e.jpg.512x512_q85_crop-%2C.jpg",
+  "faces": 12320,
+  "faces_render": 77060,
+  "tex": null,
+  "quality": 10.0
+ },
+ {
+  "code": "H3",
+  "item": "كرسي السفرة",
+  "name": "Black and white dining chair",
+  "asset_base_id": "d5724ab1-bc64-4169-a8dc-21da1c295651",
+  "free": true,
+  "license": "royalty_free",
+  "dim": [
+   0.61,
+   0.57,
+   0.82
+  ],
+  "thumb": "https://public.blenderkit.com/thumbnails/assets/43192628180b4d36845cb5aed1cc1e68/files/thumbnail_dacc103c-d95e-41ba-ac8a-4eb0c49865de.jpg.512x512_q85_crop-%2C.jpg",
+  "faces": 7918,
+  "faces_render": 126688,
+  "tex": 4096,
+  "quality": 9.0
+ },
+ {
+  "code": "I1",
+  "item": "حائط التليفزيون",
+  "name": "Off-White Wall Panel Unit",
+  "asset_base_id": "71f897b6-104a-447a-90b7-ef5aa92b46b1",
+  "free": true,
+  "license": "royalty_free",
+  "dim": [
+   4.0,
+   0.42,
+   3.0
+  ],
+  "thumb": "https://public.blenderkit.com/thumbnails/assets/2a2b359b3d81427ab773fae32920b2a4/files/thumbnail_ec91dd8b-5429-4e1d-8620-972b2f034e6c.png.512x512_q85_crop-%2C.png",
+  "faces": 17501,
+  "faces_render": 215357,
+  "tex": 2048,
+  "quality": 8.0
+ },
+ {
+  "code": "I2",
+  "item": "حائط التليفزيون",
+  "name": "Walnut TV Console Cabinet",
+  "asset_base_id": "970c6da7-0ecb-4c5b-ad77-6e4e1f0e3e1c",
+  "free": true,
+  "license": "royalty_free",
+  "dim": [
+   2.03,
+   0.43,
+   0.51
+  ],
+  "thumb": "https://public.blenderkit.com/thumbnails/assets/1c87242a6e3449c88ee3adfcfd6de684/files/thumbnail_c520396a-f1b0-4681-be70-2a875dbaa6a7.png.512x512_q85_crop-%2C.png",
+  "faces": 780,
+  "faces_render": 780,
+  "tex": 2048,
+  "quality": 9.0
+ },
+ {
+  "code": "I3",
+  "item": "حائط التليفزيون",
+  "name": "LineaStone TV Console",
+  "asset_base_id": "33f453e2-ebb1-4ea8-842b-658a9a4b98a1",
+  "free": true,
+  "license": "royalty_free",
+  "dim": [
+   2.4,
+   0.36,
+   0.5
+  ],
+  "thumb": "https://public.blenderkit.com/thumbnails/assets/7748a1a3872b480a9144eaa777940d73/files/thumbnail_7ab41afc-0ef4-48d4-8952-b7c08f89e177.jpg.512x512_q85_crop-%2C.jpg",
+  "faces": 889,
+  "faces_render": 14224,
+  "tex": 4096,
+  "quality": 8.0
+ },
+ {
+  "code": "J1",
+  "item": "اللوحة",
+  "name": "Golden Arch Abstract Painting",
+  "asset_base_id": "886c70b2-6b18-46e1-9b42-a813c68e1333",
+  "free": false,
+  "license": "royalty_free",
+  "dim": [
+   0.54,
+   0.7,
+   0.04
+  ],
+  "thumb": "https://public.blenderkit.com/thumbnails/assets/f2c2d589b9ef4a16985d4a5dde0a6dff/files/thumbnail_db1b1a28-c2f5-451b-be26-301f0d705c6f.png.512x512_q85_crop-%2C.jpg",
+  "faces": 1212,
+  "faces_render": 19392,
+  "tex": 1254,
+  "quality": 7.0
+ },
+ {
+  "code": "J2",
+  "item": "اللوحة",
+  "name": "Abstract Wall Art",
+  "asset_base_id": "c818da8e-97a1-4197-b85a-2e061aa7af0c",
+  "free": false,
+  "license": "royalty_free",
+  "dim": [
+   0.7,
+   0.7,
+   0.04
+  ],
+  "thumb": "https://public.blenderkit.com/thumbnails/assets/93165a68ff314be8a77e7319d2cac3bf/files/thumbnail_3dea423b-de9c-45c5-9917-3e40b3f956e9.png.512x512_q85_crop-%2C.png",
+  "faces": 1212,
+  "faces_render": 19392,
+  "tex": 1254,
+  "quality": 8.0
+ },
+ {
+  "code": "J3",
+  "item": "اللوحة",
+  "name": "Terracotta Abstract Painting",
+  "asset_base_id": "96f692ab-6549-43d9-9d64-6d3f75897893",
+  "free": false,
+  "license": "royalty_free",
+  "dim": [
+   0.54,
+   0.7,
+   0.04
+  ],
+  "thumb": "https://public.blenderkit.com/thumbnails/assets/56a1e40486894be688a6a5c89470d034/files/thumbnail_4640dd9c-d791-4474-adb5-35e2024e84fd.png.512x512_q85_crop-%2C.jpg",
+  "faces": 1212,
+  "faces_render": 19392,
+  "tex": 1254,
+  "quality": 7.0
+ },
+ {
+  "code": "K1",
+  "item": "فازة وديكور",
+  "name": "Dried flower",
+  "asset_base_id": "d9feda45-f931-40cf-bbaa-71092cddabef",
+  "free": false,
+  "license": "royalty_free",
+  "dim": [
+   0.65,
+   0.5,
+   1.01
+  ],
+  "thumb": "https://public.blenderkit.com/thumbnails/assets/a5dc9709bc734c1daa36739f5bf359fb/files/thumbnail_78065d64-389e-4772-ba7b-22b3e47cc8bb.png.512x512_q85_crop-%2C.png",
+  "faces": 167489,
+  "faces_render": 167489,
+  "tex": 4096,
+  "quality": 10.0
+ },
+ {
+  "code": "K2",
+  "item": "فازة وديكور",
+  "name": "Whispers of Spring Decor Set",
+  "asset_base_id": "473a7e2a-1e41-4161-a9d5-c4a76f55ccd0",
+  "free": false,
+  "license": "royalty_free",
+  "dim": [
+   0.45,
+   0.36,
+   0.47
+  ],
+  "thumb": "https://public.blenderkit.com/thumbnails/assets/69d23d40906342d39f58d441215468b4/files/thumbnail_1b1935cd-3f47-490f-a10f-fa3331015c44.png.512x512_q85_crop-%2C.jpg",
+  "faces": 107639,
+  "faces_render": 406634,
+  "tex": 4096,
+  "quality": 9.0
+ },
+ {
+  "code": "K3",
+  "item": "فازة وديكور",
+  "name": "Tall Vase with dry branch decoration",
+  "asset_base_id": "93d891dc-da9b-4c5d-8f97-f4f13f341d38",
+  "free": true,
+  "license": "royalty_free",
+  "dim": [
+   0.28,
+   0.3,
+   1.38
+  ],
+  "thumb": "https://public.blenderkit.com/thumbnails/assets/0c66c66ed35b47ada9140f868f88d301/files/thumbnail_e93cfaaa-7598-4431-adf6-3a5adf8d7e07.jpg.512x512_q85_crop-%2C.jpg",
+  "faces": 46820,
+  "faces_render": 48740,
+  "tex": 4096,
+  "quality": 8.571428571428571
+ }
+]
